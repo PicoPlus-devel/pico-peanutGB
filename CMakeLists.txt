@@ -315,6 +315,13 @@ if (NOT PICO_PLATFORM STREQUAL "rp2040"
         HSTX_CORE1_STACK_IN_SCRATCH_X=1
         PICO_CORE1_STACK_SIZE=4096
     )
+    # Picture size Normal / 3x / Fit: the HSTX scan-out magnifies the 160x144
+    # picture where it already is in the framebuffer (hstx_setZoom in
+    # pico_shared/drivers/pico_hdmi/hstx_zoom.h), so no buffer is added. PicoDVI
+    # cannot scale 3x horizontally without a new TMDS table, so HSTX only.
+    target_compile_definitions(${projectname} PUBLIC
+        HSTX_ZOOM=1
+    )
 endif()
 if(NOT PICO_PLATFORM STREQUAL "rp2040")
     message(STATUS "Using PICO_PIO_USE_GPIO_BASE=1 for non-rp2040 platforms.")

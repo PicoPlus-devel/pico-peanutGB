@@ -99,6 +99,14 @@ static char fpsString[3] = "00";
 
 #define LEFTMARGIN 80
 #define FPSLEFTMARGIN 40
+#if HSTX && HSTX_ZOOM
+// With the picture magnified (applyZoom) the frame rate moves into the bezel
+// left of it: Fit leaves columns 0..25 of the framebuffer visible there.
+#define FPSLEFTMARGIN_ZOOMED 8
+static int fpsLeftMargin = FPSLEFTMARGIN;
+#else
+static constexpr int fpsLeftMargin = FPSLEFTMARGIN;
+#endif
 
 #define FPSSTART (((MARGINTOP + 7) / 8) * 8)
 #define FPSEND ((FPSSTART) + 8)
@@ -163,6 +171,118 @@ void loadoverlay()
     }
     Frens::loadOverLay(CHOSEN, overlay);
 }
+#if HSTX && HSTX_ZOOM
+// ---------------------------------------------------------------------------
+// Picture size (HSTX boards only): Normal, 3x or Fit.
+//
+// The HSTX scan-out magnifies the 160x144 picture where it already is in the
+// framebuffer (hstx_setZoom, pico_shared/drivers/pico_hdmi/hstx_zoom.h), so no
+// buffer is added and the drawing code stays as it is. 3x shows every Game Boy
+// pixel on 3x3 screen pixels (480x432) with the bezel around it; Fit fills the
+// screen height (534x480, pixels 3 or 4 wide) with the bezel left and right.
+// The zoom is off while a menu is shown, as the menus draw at the normal layout.
+//
+// A row of the settings menu (menuSetEmulatorOptions) and START+UP / START+DOWN
+// change it. It is kept in a file of its own as "name=value" lines, so the
+// shared settings file stays as it is. Like the other hotkeys, START+UP/DOWN do
+// not write to the card at once: the choice is saved when the settings menu
+// opens and when the game ends.
+// ---------------------------------------------------------------------------
+#define GB_SETTINGS_FILE "/settings_GBx.dat"
+#define GB_LCD_WIDTH 160
+#define GB_LCD_HEIGHT 144
+static const char *const zoomNames[] = {"Normal", "3x", "Fit"};
+static const int zoomModes[] = {HSTX_ZOOM_OFF, HSTX_ZOOM_3X, HSTX_ZOOM_10_3};
+#define ZOOM_CHOICES ((int)(sizeof(zoomModes) / sizeof(zoomModes[0])))
+static int zoomChoice = 0;      // index into zoomModes
+static int zoomChoiceSaved = 0; // what the file holds
+
+static void gb_settings_save()
+{
+    if (zoomChoice == zoomChoiceSaved)
+    {
+        return;
+    }
+    char text[32];
+    int n = snprintf(text, sizeof(text), "zoom=%d\n", zoomChoice);
+    FIL fil;
+    UINT bw;
+    if (f_open(&fil, GB_SETTINGS_FILE, FA_WRITE | FA_CREATE_ALWAYS) == FR_OK)
+    {
+        if (f_write(&fil, text, n, &bw) == FR_OK && bw == (UINT)n)
+        {
+            zoomChoiceSaved = zoomChoice;
+        }
+        f_close(&fil);
+    }
+}
+
+static void gb_settings_load()
+{
+    FIL fil;
+    char text[128];
+    UINT n = 0;
+    if (f_open(&fil, GB_SETTINGS_FILE, FA_READ) != FR_OK)
+    {
+        return;
+    }
+    f_read(&fil, text, sizeof(text) - 1, &n);
+    f_close(&fil);
+    text[n] = 0;
+    // By hand rather than with sscanf, which would pull in newlib's scanf and
+    // locale: about 20 KB of flash and 364 bytes of SRAM for one digit.
+    for (char *line = text; *line;)
+    {
+        if (strncmp(line, "zoom=", 5) == 0 && line[5] >= '0' && line[5] < '0' + ZOOM_CHOICES &&
+            (line[6] == 0 || line[6] == '\r' || line[6] == '\n'))
+        {
+            zoomChoice = line[5] - '0';
+        }
+        line += strcspn(line, "\n"); // to the next line
+        if (*line)
+        {
+            line++;
+        }
+    }
+    zoomChoiceSaved = zoomChoice;
+}
+
+// The picture magnified as chosen (on), or at the normal layout (off: a menu)
+static void applyZoom(bool on)
+{
+    int mode = on ? zoomModes[zoomChoice] : HSTX_ZOOM_OFF;
+    if (!hstx_setZoom(mode, LEFTMARGIN, MARGINTOP, GB_LCD_WIDTH, GB_LCD_HEIGHT))
+    {
+        printf("Picture size %s does not fit, shown as Normal\n", zoomNames[zoomChoice]);
+        mode = HSTX_ZOOM_OFF;
+    }
+    else if (on)
+    {
+        printf("Picture size: %s\n", zoomNames[zoomChoice]);
+    }
+    else
+    {
+        printf("Picture size: Normal for the menu (%s kept)\n", zoomNames[zoomChoice]);
+    }
+    fpsLeftMargin = mode == HSTX_ZOOM_OFF ? FPSLEFTMARGIN : FPSLEFTMARGIN_ZOOMED;
+}
+
+static int opt_zoom_get(void)
+{
+    return zoomChoice;
+}
+
+// SAVE in the settings menu. A running game picks it up when the menu closes.
+static void opt_zoom_set(int choice)
+{
+    zoomChoice = choice;
+    gb_settings_save();
+}
+
+static const MenuEmulatorOption gbOptions[] = {
+    {"Picture size", "Normal, 3x or Fit (Start+Up/Down)", ZOOM_CHOICES, zoomNames, 0, opt_zoom_get, opt_zoom_set},
+};
+#endif
 // ---------------------------------------------------------------------------
 // Audio output
 //
@@ -470,6 +590,18 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
                EXT_AUDIO_SETVOLUME(settings.fruitjamVolumeLevel);
 #endif
             }
+#if HSTX && HSTX_ZOOM
+            else if (pushed & (UP | DOWN))
+            {
+                // Picture size: UP the next, DOWN the previous
+                zoomChoice = (zoomChoice + ((pushed & UP) ? 1 : ZOOM_CHOICES - 1)) % ZOOM_CHOICES;
+                applyZoom(true);
+                if (settings.flags.displayFrameRate)
+                {
+                    loadoverlay(); // wipe the frame rate digits at their old position
+                }
+            }
+#endif
         }
         if (p1 & SELECT)
         {
@@ -594,6 +726,10 @@ int ProcessAfterFrameIsRendered(bool frommenu)
     if (showSettings)
     {
         showSettings = false;
+#if HSTX && HSTX_ZOOM
+        applyZoom(false);   // the menu draws at the normal layout
+        gb_settings_save(); // a size chosen with START+UP/DOWN
+#endif
         FrensSettings::savesettings();
         int rval = showSettingsMenu(true);
         if (rval == 3)
@@ -605,6 +741,12 @@ int ProcessAfterFrameIsRendered(bool frommenu)
         }
         loadoverlay(); // reload overlay to show any changes
         emu_set_dmg_palette_type((dmg_palette_type_t)settings.flags.dmgLCDPalette); // in case palette was changed, GameBoy Specific
+#if HSTX && HSTX_ZOOM
+        if (!reset)
+        {
+            applyZoom(true); // back in the game, at the size chosen in the menu
+        }
+#endif
     }
     return count;
 }
@@ -670,7 +812,7 @@ void __not_in_flash_func(infogb_plot_line)(uint_fast8_t line)
     // Display frame rate
     if (settings.flags.displayFrameRate && line >= FPSSTART && line < FPSEND)
     {
-        WORD *fpsBuffer = currentLineBuf - LEFTMARGIN + FPSLEFTMARGIN;
+        WORD *fpsBuffer = currentLineBuf - LEFTMARGIN + fpsLeftMargin;
         int rowInChar = line % 8;
         for (auto i = 0; i < 2; i++)
         {
@@ -695,7 +837,7 @@ void __not_in_flash_func(infogb_plot_line)(uint_fast8_t line)
         // Keep the same 16 pixels deterministic on every other line, so a
         // recycled buffer cannot carry a stale glyph into it. Also clears the
         // digits when the overlay is switched off.
-        WORD *fpsBuffer = currentLineBuf - LEFTMARGIN + FPSLEFTMARGIN;
+        WORD *fpsBuffer = currentLineBuf - LEFTMARGIN + fpsLeftMargin;
         for (auto i = 0; i < 16; i++)
         {
             *fpsBuffer++ = 0;
@@ -763,6 +905,9 @@ void __not_in_flash_func(process)()
 {
     DWORD pdwPad1, pdwPad2, pdwSystem; // have only meaning in menu
     emu_init_lcd();
+#if HSTX && HSTX_ZOOM
+    applyZoom(true);
+#endif
     while (reset == false)
     {
         Frens::PaceFrames60fps(false);
@@ -780,6 +925,10 @@ void __not_in_flash_func(process)()
 #endif
         ProcessAfterFrameIsRendered(false);
     }
+#if HSTX && HSTX_ZOOM
+    applyZoom(false);   // the rom browser draws at the normal layout
+    gb_settings_save(); // a size chosen with START+UP/DOWN
+#endif
 }
 
 /// @brief
@@ -829,6 +978,10 @@ int main()
     bool showSplash = true;
     g_settings_visibility = g_settings_visibility_gb;
     g_available_screen_modes = g_available_screen_modes_gb;
+#if HSTX && HSTX_ZOOM
+    gb_settings_load();
+    menuSetEmulatorOptions(gbOptions, sizeof(gbOptions) / sizeof(gbOptions[0]));
+#endif
     while (true)
     {
         if (strlen(selectedRom) == 0 || reset == true)
