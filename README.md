@@ -261,6 +261,7 @@ Behaviour depends on where controllers are connected on your board.
 - SELECT + Button1: When metadata pack is installed on SDcard: Toggle between default bezel, random bezel or themed bezel. (according to the selected rom)
 - START + Button1: When playing a DMG Game, toggle between green, color and greyscale palette.
 - START + Button2 : Toggle framerate display
+- **Boards with HSTX video only**: START + UP/START + DOWN: Cycle the picture size between Normal, 3x and Fit (fills the height of the screen). The size can also be set under Picture size in the settings menu.
 - **Pimoroni Pico DV Demo Base only**: SELECT + LEFT: Switch audio output to the connected speakers on the line-out jack of the Pimoroni Pico DV Demo Base. The speaker setting will be remembered when the emulator is restarted.
 - **Fruit Jam Only** 
   - pushbutton 1 (on board): Mute audio of built-in speaker. Audio is still outputted to the audio jack.
