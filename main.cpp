@@ -53,7 +53,7 @@ const int8_t g_settings_visibility_gb[MOPT_COUNT] = {
     [MOPT_FONT_COLOR]              = 1,                    // Font Color
     [MOPT_FONT_BACK_COLOR]         = 1,                    // Font Back Color
     [MOPT_FRUITJAM_VUMETER]        = ENABLE_VU_METER,      // VU Meter
-    [MOPT_FRUITJAM_VOLUME_CONTROL] = (HW_CONFIG == 8),     // Fruit Jam Volume Control
+    [MOPT_FRUITJAM_VOLUME_CONTROL] = (HW_CONFIG == 8 || HW_CONFIG == 19), // Fruit Jam Volume Control
     [MOPT_DMG_PALETTE]             = 1,                    // DMG Palette
     [MOPT_BORDER_MODE]             = 1,                    // Border Mode (Super Game Boy style borders)
     [MOPT_RAPID_FIRE_ON_A]         = 0,                    // Rapid Fire on A
@@ -101,8 +101,15 @@ static char fpsString[3] = "00";
 #define FPSLEFTMARGIN 40
 #if HSTX && HSTX_ZOOM
 // With the picture magnified (applyZoom) the frame rate moves into the bezel
-// left of it: Fit leaves columns 0..25 of the framebuffer visible there.
+// left of it: Fit leaves columns 0..25 of the framebuffer visible there. The LCD
+// (FRENS_LCD) shows only the magnified picture, without the bezel, so there it
+// goes into the top left corner of the picture: lcd_draw_line() draws the
+// digits after the pixels of the line.
+#if FRENS_LCD
+#define FPSLEFTMARGIN_ZOOMED (LEFTMARGIN + 8)
+#else
 #define FPSLEFTMARGIN_ZOOMED 8
+#endif
 static int fpsLeftMargin = FPSLEFTMARGIN;
 #else
 static constexpr int fpsLeftMargin = FPSLEFTMARGIN;
@@ -580,12 +587,12 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
                 }
                 // FrensSettings::savesettings();
             } else if (pushed & LEFT) {
-#if HW_CONFIG == 8
+#if HW_CONFIG == 8 || HW_CONFIG == 19
                settings.fruitjamVolumeLevel = std::max(-63, settings.fruitjamVolumeLevel - 1);
                EXT_AUDIO_SETVOLUME(settings.fruitjamVolumeLevel);
 #endif
             } else if (pushed & RIGHT) {
-#if HW_CONFIG == 8
+#if HW_CONFIG == 8 || HW_CONFIG == 19
                settings.fruitjamVolumeLevel = std::min(23, settings.fruitjamVolumeLevel + 1);
                EXT_AUDIO_SETVOLUME(settings.fruitjamVolumeLevel);
 #endif
@@ -653,9 +660,11 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
                     printf("Using DVIAudio\n");
                 }
 
-#else
+#elif !FRENS_LCD
                 settings.flags.useExtAudio = 0;
 #endif
+                // On the LCD (FRENS_LCD) sound always goes to the DAC: there is no HDMI audio to
+                // switch to.
                 // FrensSettings::savesettings();
             }
 #if ENABLE_VU_METER
@@ -950,7 +959,7 @@ int main()
     printf("Build date: %s\n", __DATE__);
     printf("Build time: %s\n", __TIME__);
     printf("CPU freq: %d kHz\n", clock_get_hz(clk_sys) / 1000);
-#if HSTX
+#if FRENS_HDMI
     printf("HSTX freq: %d kHz\n", clock_get_hz(clk_hstx) / 1000);
 #endif
     printf("Stack size: %d bytes\n", PICO_STACK_SIZE);

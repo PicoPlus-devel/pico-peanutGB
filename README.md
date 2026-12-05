@@ -20,7 +20,7 @@ Put your DMG Game Boy (.gb) or Game Boy Color (.gbc) rom files,  and optional [m
 
 ### Hardware
 
-One of the boards below, a display with an HDMI input and an SD card. A USB game controller is the easiest way to play, but legacy controllers work too — see [Gamepad and keyboard usage](#gamepad-and-keyboard-usage).
+One of the boards below, a display with an HDMI input and an SD card. The Fruit Jam can also use the [Fruit Jam Touch Deck](#fruit-jam-touch-deck) display instead of a monitor. A USB game controller is the easiest way to play, but legacy controllers work too — see [Gamepad and keyboard usage](#gamepad-and-keyboard-usage).
 
 The RP2350 boards play both Game Boy and Game Boy Color games. The RP2040 boards play Game Boy (DMG) games only, with the limitations described [below](#running-on-the-raspberry-pi-pico-rp2040).
 
@@ -34,6 +34,7 @@ The RP2350 boards play both Game Boy and Game Boy Color games. The RP2040 boards
 | [**Pimoroni Pico Plus 2**](https://shop.pimoroni.com/products/pimoroni-pico-plus-2?variant=42092668289107) | Use the breadboard or Pimoroni Pico DV Demo Base setup | Roms are loaded into the onboard PSRAM instead of flash. Fits the [PicoNES PCB](#picones-pcb) v2.6 or v2.8, provided male headers are soldered on. |
 | [**Adafruit Metro RP2350**](https://www.adafruit.com/product/6003), also [with PSRAM](https://www.adafruit.com/product/6267) | [Setup](https://github.com/PicoPlus-devel/pico-infonesPlus/blob/main/README.md#adafruit-metro-rp2350) | With PSRAM fitted, roms are loaded into PSRAM instead of flash. Works fine without it. |
 | [**Adafruit Fruit Jam**](https://www.adafruit.com/product/6200) | [Setup](https://github.com/PicoPlus-devel/pico-infonesPlus/blob/main/README.md#adafruit-fruit-jam) | Nothing else needed but a USB gamepad. Built-in speaker with volume control and a NeoPixel VU meter. Roms are loaded into PSRAM. |
+| [**Adafruit Fruit Jam**](https://www.adafruit.com/product/6200) with the [**Fruit Jam Touch Deck 2.8"**](https://www.adafruit.com/product/6562) | [Fruit Jam Touch Deck](#fruit-jam-touch-deck) | The display plugs onto the Fruit Jam and is used instead of a monitor. Otherwise as the Fruit Jam. |
 | [**Waveshare RP2350-PiZero**](https://www.waveshare.com/rp2350-pizero.htm) | [Setup](https://github.com/PicoPlus-devel/pico-infonesPlus/blob/main/README.md#waveshare-rp2040rp2350-pizero-development-board) | Supports the optional PSRAM chip. [3D printed case](https://github.com/PicoPlus-devel/pico-infonesPlus/blob/main/README.md#3d-printed-case-for-rp2040rp2350-pizero) available. |
 | **Waveshare RP2350-Zero** on the [PicoNES Mini PCB](#picones-mini-pcb) | [Setup](https://github.com/PicoPlus-devel/pico-infonesPlus/blob/main/README.md#pcb-with-waveshare-rp2040rp2350-zero) | PCB required, advanced soldering. |
 | **Waveshare RP2350-USB-A** on the [PicoNES Micro PCB](#picones-micro-pcb) | [Setup](https://github.com/PicoPlus-devel/pico-infonesPlus/blob/main/README.md#pcb-with-waveshare-rp2350-usb-a) | PCB required, USB controller only. The most demanding of the three builds. |
@@ -54,6 +55,15 @@ The RP2350 boards play both Game Boy and Game Boy Color games. The RP2040 boards
 | [**Waveshare RP2040-PiZero**](https://www.waveshare.com/rp2040-pizero.htm) | [Setup](https://github.com/PicoPlus-devel/pico-infonesPlus/blob/main/README.md#waveshare-rp2040rp2350-pizero-development-board) |
 
 The binary specific for your config and optional PCB gerber files can be downloaded from the [releases](https://github.com/PicoPlus-devel/pico-peanutGB/releases/latest) page.
+
+## Fruit Jam Touch Deck
+
+The [Adafruit Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) is a 320x240 display that plugs onto the Fruit Jam and is used instead of a monitor. There is no HDMI output. Flash `PicoPeanutGB_AdafruitFruitJamTouchDeck_arm_piousb.uf2` instead of the Fruit Jam binary.
+
+- The picture is shown at its original size, with the border around it. **Picture size** enlarges it as on HDMI, scaled to the smaller display: **3x** shows the game at 1.5 times its size and **Fit** at the full height of the display. An enlarged picture is shown without the border around it, and the frame rate is then shown in the top left corner of the game picture.
+- Screen Mode, Scanline Type, Display Mode, External Audio and Overscan fix in menu are not offered: the display has no scanlines and no overscan, and sound always comes from the speaker or the headphone jack of the Fruit Jam. SELECT + UP/DOWN has no effect.
+- The touch screen and the buttons of the Touch Deck are not used.
+- The USB-C port of the Fruit Jam appears on a computer as a serial port that carries the emulator's log messages, and in [USB drive mode](#usb-drive-mode) also as a drive.
 
 ## Custom PCBs
 
@@ -249,6 +259,8 @@ Behaviour depends on where controllers are connected on your board.
 | Controllers on the console's own USB port | That port is the one connected to the computer, so a USB controller cannot be used while the card is mounted. Press Button1 on a controller in the NES controller port, or eject the drive on the computer. The console restarts afterwards. |
 | RP2040 boards | As above, and the screen is switched off for as long as the card is mounted. These boards cannot drive the video output while the computer is reading the card. The menu explains this first and lets you go back without mounting anything. |
 
+On the Fruit Jam with the [Touch Deck](#fruit-jam-touch-deck) (HW_CONFIG 19), the USB-C port is also the serial port for log messages. Entering and leaving USB drive mode disconnects and reconnects the port for about a second, as the drive is added to it and removed again.
+
 > [!CAUTION]
 > Eject the drive on the computer rather than pressing Button1. Ejecting makes the computer write out anything it still had cached, and the console leaves USB drive mode on its own once it has. Pressing Button1 while the computer still has the drive open can leave files on the card incomplete.
 
@@ -257,15 +269,15 @@ Behaviour depends on where controllers are connected on your board.
 - SELECT + START, Xbox button: opens the settings menu. From there, you can:
   - Quit the game and return to the SD card menu
   - Adjust settings and resume your game.
-- SELECT + UP/SELECT + DOWN: switches screen modes.
+- SELECT + UP/SELECT + DOWN: switches screen modes. No effect on the [Fruit Jam Touch Deck](#fruit-jam-touch-deck).
 - SELECT + Button1: When metadata pack is installed on SDcard: Toggle between default bezel, random bezel or themed bezel. (according to the selected rom)
 - START + Button1: When playing a DMG Game, toggle between green, color and greyscale palette.
 - START + Button2 : Toggle framerate display
-- **Boards with HSTX video only**: START + UP/START + DOWN: Cycle the picture size between Normal, 3x and Fit (fills the height of the screen). The size can also be set under Picture size in the settings menu.
+- **Boards with HSTX video and the Fruit Jam Touch Deck only**: START + UP/START + DOWN: Cycle the picture size between Normal, 3x and Fit (fills the height of the screen). The size can also be set under Picture size in the settings menu.
 - **Pimoroni Pico DV Demo Base only**: SELECT + LEFT: Switch audio output to the connected speakers on the line-out jack of the Pimoroni Pico DV Demo Base. The speaker setting will be remembered when the emulator is restarted.
 - **Fruit Jam Only** 
   - pushbutton 1 (on board): Mute audio of built-in speaker. Audio is still outputted to the audio jack.
-  - SELECT + UP: Toggle scanlines. 
+  - SELECT + UP: Toggle scanlines. Not with the Touch Deck, which has no scanlines.
   - pushbutton 2 (on board) or SELECT + RIGHT: Toggles the VU meter on or off. (NeoPixel LEDs light up in sync with the music rhythm)
 - **Genesis Mini Controller**: When using a Genesis Mini 3 button controller, press C for SELECT. On the 8-button Genesis controllers, MODE acts as SELECT.
 - **USB-keyboard**: When using an USB-Keyboard
