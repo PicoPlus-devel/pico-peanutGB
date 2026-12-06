@@ -201,8 +201,15 @@ void loadoverlay()
 static const char *const zoomNames[] = {"Normal", "3x", "Fit"};
 static const int zoomModes[] = {HSTX_ZOOM_OFF, HSTX_ZOOM_3X, HSTX_ZOOM_10_3};
 #define ZOOM_CHOICES ((int)(sizeof(zoomModes) / sizeof(zoomModes[0])))
-static int zoomChoice = 0;      // index into zoomModes
-static int zoomChoiceSaved = 0; // what the file holds
+// Without a file, and what DEFAULT in the settings menu selects: Normal on HDMI, Fit on the
+// Touch Deck's small LCD (FRENS_LCD), where only Fit gives the picture the whole screen height.
+#if FRENS_LCD
+#define ZOOM_DEFAULT 2 // Fit
+#else
+#define ZOOM_DEFAULT 0 // Normal
+#endif
+static int zoomChoice = ZOOM_DEFAULT;      // index into zoomModes
+static int zoomChoiceSaved = ZOOM_DEFAULT; // what the file holds
 
 static void gb_settings_save()
 {
@@ -287,7 +294,8 @@ static void opt_zoom_set(int choice)
 }
 
 static const MenuEmulatorOption gbOptions[] = {
-    {"Picture size", "Normal, 3x or Fit (Start+Up/Down)", ZOOM_CHOICES, zoomNames, 0, opt_zoom_get, opt_zoom_set},
+    {"Picture size", "Normal, 3x or Fit (Start+Up/Down)", ZOOM_CHOICES, zoomNames, ZOOM_DEFAULT, opt_zoom_get,
+     opt_zoom_set},
 };
 #endif
 // ---------------------------------------------------------------------------
