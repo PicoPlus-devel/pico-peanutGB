@@ -1,12 +1,18 @@
 # CHANGELOG
 
-**v0.17** adds a larger picture on boards with HSTX video: 3x, or Fit, which fills the height of the screen.
+**v0.17.1** fixes a picture that could freeze on boards with a Raspberry Pi Pico (RP2040).
 
 # General Info
 
 [Binaries for each configuration and PCB design are at the end of this page](#downloads___).
 
 [See the setup section in the pico-infonesPlus readme for how to install and wire up](https://github.com/PicoPlus-devel/pico-infonesPlus#setup)
+
+# v0.17.1 Release notes
+
+## Fixes
+
+- **Boards with a Raspberry Pi Pico (RP2040):** the picture could freeze, for example when the screen saver started.
 
 # v0.17 Release notes
 
