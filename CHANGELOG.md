@@ -1,6 +1,6 @@
 # CHANGELOG
 
-**v0.17** adds a larger picture on boards with HSTX video: 3x, or Fit, which fills the height of the screen.
+**v0.17.1** fixes a picture that could freeze on boards with a Raspberry Pi Pico (RP2040).
 
 # General Info
 
@@ -14,6 +14,12 @@
 
 - **Adafruit Fruit Jam Touch Deck.** The emulator now runs on an Adafruit Fruit Jam with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor. Picture size works on the display as well, and games start at the Fit size. Sound comes from the speaker or the headphone jack of the Fruit Jam. See [Fruit Jam Touch Deck](https://github.com/PicoPlus-devel/pico-peanutGB#fruit-jam-touch-deck).
 - **USB controllers.** A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
+
+# v0.17.1 Release notes
+
+## Fixes
+
+- **Boards with a Raspberry Pi Pico (RP2040):** the picture could freeze, for example when the screen saver started.
 
 # v0.17 Release notes
 
