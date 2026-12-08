@@ -125,10 +125,7 @@ static bool resetGame = false;
 #endif
 
 constexpr uint32_t CPUFreqKHz = CPUKFREQKHZ; // 252000;
-#if !HSTX
-dvi::DVI::LineBuffer *currentLineBuffer_{};
-#endif
-WORD *currentLineBuf{nullptr};
+Frens::Video::Line currentLine_{}; // the line being drawn (px: its first pixel)
 #if WII_PIN_SDA >= 0 and WII_PIN_SCL >= 0
 // Cached Wii pad state updated once per frame in ProcessAfterFrameIsRendered()
 static uint16_t wiipad_raw_cached = 0;
@@ -704,12 +701,7 @@ int ProcessAfterFrameIsRendered(bool frommenu)
 #if NES_PIN_CLK != -1
     nespad_read_start();
 #endif
-    auto count =
-#if !HSTX
-        dvi_->getFrameCounter();
-#else
-        hstx_getframecounter();
-#endif
+    auto count = Frens::Video::frameCount();
     auto onOff = hw_divider_s32_quotient_inlined(count, 60) & 1;
     Frens::blinkLed(onOff);
 #if NES_PIN_CLK != -1
@@ -772,28 +764,11 @@ WORD *__not_in_flash_func(dvi_getlinebuffer)(uint_fast8_t line)
 {
 #if NORENDER
     static WORD tmpbuffer[512];
-    currentLineBuf = tmpbuffer;
-    return currentLineBuf;
+    currentLine_.px = tmpbuffer;
+    return tmpbuffer;
 #endif
-#if !HSTX
-#if FRAMEBUFFERISPOSSIBLE
-    if (Frens::isFrameBufferUsed())
-    {
-        currentLineBuf = &Frens::framebuffer[(line + MARGINTOP) * SCREENWIDTH] + LEFTMARGIN;
-    }
-    else
-    {
-#endif
-        auto b = dvi_->getLineBuffer();
-        currentLineBuf = b->data() + (LEFTMARGIN);
-        currentLineBuffer_ = b;
-#if FRAMEBUFFERISPOSSIBLE
-    }
-#endif
-#else
-    currentLineBuf = hstx_getlineFromFramebuffer(line + MARGINTOP) + LEFTMARGIN;
-#endif
-    return currentLineBuf;
+    Frens::Video::lineBegin(currentLine_, line + MARGINTOP);
+    return currentLine_.px + LEFTMARGIN;
 }
 
 /**
@@ -818,18 +793,12 @@ void __not_in_flash_func(infogb_plot_line)(uint_fast8_t line)
     // DVI_N_LINE_BUFFERS lines down the screen. On the framebuffer paths each
     // line has its own storage and the border holds the bezel, so there is
     // nothing to repair there and blanking would punch a hole in the artwork.
-#if HSTX
-    constexpr bool recycledLineBuffers = false;
-#elif FRAMEBUFFERISPOSSIBLE
-    const bool recycledLineBuffers = !Frens::isFrameBufferUsed();
-#else
-    constexpr bool recycledLineBuffers = true;
-#endif
+    const bool recycledLineBuffers = !Frens::Video::fbActive();
 
     // Display frame rate
     if (settings.flags.displayFrameRate && line >= FPSSTART && line < FPSEND)
     {
-        WORD *fpsBuffer = currentLineBuf - LEFTMARGIN + fpsLeftMargin;
+        WORD *fpsBuffer = currentLine_.px + fpsLeftMargin;
         int rowInChar = line % 8;
         for (auto i = 0; i < 2; i++)
         {
@@ -854,30 +823,24 @@ void __not_in_flash_func(infogb_plot_line)(uint_fast8_t line)
         // Keep the same 16 pixels deterministic on every other line, so a
         // recycled buffer cannot carry a stale glyph into it. Also clears the
         // digits when the overlay is switched off.
-        WORD *fpsBuffer = currentLineBuf - LEFTMARGIN + fpsLeftMargin;
+        WORD *fpsBuffer = currentLine_.px + fpsLeftMargin;
         for (auto i = 0; i < 16; i++)
         {
             *fpsBuffer++ = 0;
         }
     }
-#if !HSTX
-#if FRAMEBUFFERISPOSSIBLE
-    if (!Frens::isFrameBufferUsed())
+#if FRENS_VIDEO_LINE_QUEUE
+    if (!Frens::Video::fbActive())
     {
-#endif
         // whene a scanline is skipped, copy current line buffer to the skipped line.
         if (line - 1 != prevline)
         {
             auto b = dvi_->getLineBuffer();
-            WORD *buffer = b->data();
-            WORD *currentLineBuffer = currentLineBuffer_->data();
-            __builtin_memcpy(buffer, currentLineBuffer, 512 * sizeof(currentLineBuffer[0]));
+            __builtin_memcpy(b->data(), currentLine_.lb->data(), 512 * sizeof(WORD));
             dvi_->setLineBuffer(line - 1, b);
         }
-        dvi_->setLineBuffer(line, currentLineBuffer_);
-#if FRAMEBUFFERISPOSSIBLE
+        dvi_->setLineBuffer(line, currentLine_.lb);
     }
-#endif
 #endif
     prevline = line;
 #endif
