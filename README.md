@@ -202,6 +202,8 @@ It is not advised to use a NES controller because it lacks enough buttons.
 
 (*) On SNES USB-controller press Y once to activate the B-button.
 
+In a game, Button1 is the Game Boy's B and Button2 its A. With the **Button Layout** setting in the settings menu set to **SNES**, a controller with four face buttons uses its left and bottom button instead: Y and B on a SNES controller, X and A on XInput, Square and Cross on DualShock/DualSense, y and b on a Wii Classic controller. The menu and the button combinations are not affected. NES and Genesis controllers keep their buttons. A NES Classic controller on the Wii port cannot be told apart from a Wii Classic controller; use **NES**, the default, with it.
+
 > [!NOTE]
 > An original NES controller has no Button3. Everything reachable with it can also be reached from the settings menu.
 

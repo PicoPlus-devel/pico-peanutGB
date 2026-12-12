@@ -74,6 +74,9 @@ const int8_t g_settings_visibility_gb[MOPT_COUNT] = {
     [MOPT_SERIAL_KEYBOARD]         = 0,                    // Serial keyboard (TI-99/4A only)
     [MOPT_SPRITE_LIMIT]            = 0,                    // Sprite Limit (NES only)
     [MOPT_MENU_OVERSCAN]           = 0,                    // Overscan in menu (menu.cpp force-shows this below the menu colors)
+    [MOPT_GENESIS_PAD]             = 0,                    // Genesis pad type (Genesis only)
+    [MOPT_NES_PALETTE]             = 0,                    // Palette (NES only)
+    [MOPT_BUTTON_LAYOUT]           = 1,                    // NES or SNES: B and A on a SNES pad's B and A, or its Y and B
 };
 const uint8_t g_available_screen_modes_gb[] = {
         0,   // SCANLINE_8_7,
@@ -513,9 +516,17 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
     // pwdPad1 and pwdPad2 are only used in menu and are only set on first push
     *pdwPad1 = *pdwPad2 = *pdwSystem = 0;
     unsigned long pushed;
+
+    // Button Layout = SNES (as in pico-infonesPlus): on a pad with four face buttons
+    // the Game Boy's B and A are the left and bottom button (SNES Y and B) instead
+    // of the bottom and right one. Only the game sees that: v below keeps the NES
+    // layout for the button combinations, so they work in both layouts like the
+    // menu does.
+    const bool snesLayout = settings.flags.snesButtonLayout;
     for (int i = 0; i < 2; i++)
     {
         int nespadbuttons = 0;
+        int nespadgame = 0; // the same for the game
         auto &dst = (i == 0) ? *pdwPad1 : *pdwPad2;
         auto &gp = io::getCurrentGamePadState(i);
         int v = (gp.buttons & io::GamePadState::Button::LEFT ? LEFT : 0) |
@@ -526,6 +537,15 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
                 (gp.buttons & io::GamePadState::Button::B ? B : 0) |
                 (gp.buttons & io::GamePadState::Button::SELECT ? SELECT : 0) |
                 (gp.buttons & io::GamePadState::Button::START ? START : 0) | 0;
+        // g: what the game sees. Button::B and Button::Y are the bottom and left
+        // button of the pads that set snesFaceButtons.
+        int g = v;
+        if (snesLayout && gp.snesFaceButtons)
+        {
+            g = (v & ~(A | B)) |
+                (gp.buttons & io::GamePadState::Button::B ? A : 0) |
+                (gp.buttons & io::GamePadState::Button::Y ? B : 0);
+        }
         if (i == 0)
         {
             if (gamepadType)
@@ -534,10 +554,28 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
             }
 #if NES_PIN_CLK != -1
             nespadbuttons = nespad_states[0];
+            // A NES pad shifts out A and B; a SNES pad its B and Y in their place,
+            // which is the SNES layout. In the NES layout its B and A count by name.
+            if (snesLayout || nespad_padtype[0] != NESPAD_TYPE_SNES)
+            {
+                nespadgame = nespad_states[0];
+            }
+            else
+            {
+                const uint16_t ext = nespad_states_ext[0];
+                nespadgame = ext & (NESPAD_SELECT | NESPAD_START | NESPAD_UP | NESPAD_DOWN | NESPAD_LEFT | NESPAD_RIGHT);
+                if (ext & (1u << 8)) nespadgame |= NESPAD_A;
+                if (ext & (1u << 0)) nespadgame |= NESPAD_B;
+            }
 #endif
 
 #if WII_PIN_SDA >= 0 and WII_PIN_SCL >= 0
             nespadbuttons |= wiipad_raw_cached;
+            // wiipad_read() has b (bottom) in bit 1 and y (left) in bit 9.
+            nespadgame |= snesLayout ? ((wiipad_raw_cached & ~(NESPAD_A | NESPAD_B)) |
+                                        (wiipad_raw_cached & NESPAD_B ? NESPAD_A : 0) |
+                                        (wiipad_raw_cached & (1 << 9) ? NESPAD_B : 0))
+                                     : wiipad_raw_cached;
 #endif
             if (nespadbuttons > 0)
             {
@@ -550,6 +588,17 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
                       (nespadbuttons & NESPAD_B ? B : 0) |
                       (nespadbuttons & NESPAD_SELECT ? SELECT : 0) |
                       (nespadbuttons & NESPAD_START ? START : 0) | 0);
+            }
+            if (nespadgame > 0)
+            {
+                g |= ((nespadgame & NESPAD_UP ? UP : 0) |
+                      (nespadgame & NESPAD_DOWN ? DOWN : 0) |
+                      (nespadgame & NESPAD_LEFT ? LEFT : 0) |
+                      (nespadgame & NESPAD_RIGHT ? RIGHT : 0) |
+                      (nespadgame & NESPAD_A ? A : 0) |
+                      (nespadgame & NESPAD_B ? B : 0) |
+                      (nespadgame & NESPAD_SELECT ? SELECT : 0) |
+                      (nespadgame & NESPAD_START ? START : 0) | 0);
             }
         }
         auto p1 = v;
@@ -691,7 +740,7 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
         }
         if (!fromMenu && i == 0)
         {
-            emu_set_gamepad(~v);
+            emu_set_gamepad(~g);
         }
     }
 }
