@@ -13,6 +13,8 @@
 #include "ff.h"
 #include "tusb.h"
 #include "gamepad.h"
+#include "gpio_gamepad.h"
+#include "pwm_audio.h"
 #include "menu.h"
 #include "nespad.h"
 #include "wiipad.h"
@@ -369,11 +371,15 @@ static inline void audioPushDVI(const uint32_t *samples, int count)
 #else
 static inline int audioBudgetHSTX()
 {
+#if FRENS_LCD && PWM_AUDIO_IS_ENABLED
+    return audioBudgetFor(pwm_audio_queued_frames(), PWM_AUDIO_TARGET_FRAMES);
+#else
     // The DI ring holds DI_RING_BUFFER_SIZE (256) packets of 4 samples;
     // hstx_push_audio_sample() discards a batch once the level reaches
     // HSTX_AUDIO_DI_HIGH_WATERMARK (200 packets). Hold ~64 packets, ~5.8ms.
     int level = (int)hstx_di_queue_get_level() * 4;
     return audioBudgetFor(level, 64 * 4);
+#endif
 }
 
 static inline void audioPushHSTX(const uint32_t *samples, int count)
@@ -529,20 +535,26 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
         int nespadgame = 0; // the same for the game
         auto &dst = (i == 0) ? *pdwPad1 : *pdwPad2;
         auto &gp = io::getCurrentGamePadState(i);
-        int v = (gp.buttons & io::GamePadState::Button::LEFT ? LEFT : 0) |
-                (gp.buttons & io::GamePadState::Button::RIGHT ? RIGHT : 0) |
-                (gp.buttons & io::GamePadState::Button::UP ? UP : 0) |
-                (gp.buttons & io::GamePadState::Button::DOWN ? DOWN : 0) |
-                (gp.buttons & io::GamePadState::Button::A ? A : 0) |
-                (gp.buttons & io::GamePadState::Button::B ? B : 0) |
-                (gp.buttons & io::GamePadState::Button::SELECT ? SELECT : 0) |
-                (gp.buttons & io::GamePadState::Button::START ? START : 0) | 0;
+        // The handheld's own buttons (FRENS_GPIO_GAMEPAD, else none) are player 1's too:
+        // a pad with two game buttons in the NES layout, whatever the Button Layout.
+        const uint32_t local = (i == 0) ? io::readGpioGamePad() : 0;
+        const uint32_t buttons = gp.buttons | local;
+        int v = (buttons & io::GamePadState::Button::LEFT ? LEFT : 0) |
+                (buttons & io::GamePadState::Button::RIGHT ? RIGHT : 0) |
+                (buttons & io::GamePadState::Button::UP ? UP : 0) |
+                (buttons & io::GamePadState::Button::DOWN ? DOWN : 0) |
+                (buttons & io::GamePadState::Button::A ? A : 0) |
+                (buttons & io::GamePadState::Button::B ? B : 0) |
+                (buttons & io::GamePadState::Button::SELECT ? SELECT : 0) |
+                (buttons & io::GamePadState::Button::START ? START : 0) | 0;
         // g: what the game sees. Button::B and Button::Y are the bottom and left
         // button of the pads that set snesFaceButtons.
         int g = v;
         if (snesLayout && gp.snesFaceButtons)
         {
             g = (v & ~(A | B)) |
+                (local & io::GamePadState::Button::A ? A : 0) |
+                (local & io::GamePadState::Button::B ? B : 0) |
                 (gp.buttons & io::GamePadState::Button::B ? A : 0) |
                 (gp.buttons & io::GamePadState::Button::Y ? B : 0);
         }
