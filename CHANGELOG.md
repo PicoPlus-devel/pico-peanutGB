@@ -4,6 +4,8 @@
 
 # General Info
 
+Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck and the PicoPocket handhelds.
+
 [Binaries for each configuration and PCB design are at the end of this page](#downloads___).
 
 [See the setup section in the pico-infonesPlus readme for how to install and wire up](https://github.com/PicoPlus-devel/pico-infonesPlus#setup)
