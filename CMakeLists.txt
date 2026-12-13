@@ -307,9 +307,11 @@ target_compile_definitions(${projectname} PUBLIC
 # short. HSTX builds only: this mirrors the HSTX macro in FrensHelpers.h, and on
 # the PicoDVI path SCRATCH_X already holds the TMDS tables (a full 4KB stack
 # overflows the bank) while core1 is launched from FrensHelpers with its own
-# stack, so there would be nothing to reclaim.
+# stack, so there would be nothing to reclaim. The LCD of HW_CONFIG 19
+# (FRENS_LCD) takes the same core1 stack, and scales the same picture sizes
+# itself, at half the HDMI size.
 if (NOT PICO_PLATFORM STREQUAL "rp2040"
-    AND GPIOHSTXD0 AND GPIOHSTXD1 AND GPIOHSTXD2 AND GPIOHSTXCK)
+    AND ((GPIOHSTXD0 AND GPIOHSTXD1 AND GPIOHSTXD2 AND GPIOHSTXCK) OR FRENS_LCD))
     message(STATUS "HSTX build: core1 stack in SCRATCH_X, frees 4KB of SRAM.")
     target_compile_definitions(${projectname} PUBLIC
         HSTX_CORE1_STACK_IN_SCRATCH_X=1
