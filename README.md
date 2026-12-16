@@ -80,7 +80,7 @@ The [PicoPocket](https://github.com/Megazoids-Hut/PicoPocket) and the [PicoPocke
 - **Buttons:** A and B are the A and B buttons of the Game Boy. X is START and Y is SELECT, so Y + X opens the settings menu.
 - **Colors:** the display of the PicoPocket (2 inch) needs its colors inverted, the display of the PicoPocket Royale (2.8 inch) does not. Colors are not inverted by default. If the picture looks like a photographic negative, set **Invert Colors** in the settings menu to ON. The choice is stored in `/lcd.txt` on the SD card and applies to every emulator and to [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader). The file can also be written on a computer: the line `INVERT=1` inverts the colors, `INVERT=0` does not.
 - **Picture size** works as on the [Fruit Jam Touch Deck](#fruit-jam-touch-deck).
-- **Sound:** through the speaker, and on the PicoPocket Royale also through the headphone jack, at a fixed level. There is no volume setting.
+- **Sound:** through the speaker, and on the PicoPocket Royale also through the headphone jack. *Volume* in the settings menu, or START + LEFT/RIGHT during a game, sets the level.
 - **No PSRAM:** games are copied from the SD card into flash memory before they start.
 
 Support for these handhelds was contributed by Gavin Knight ([DynaMight1124](https://github.com/DynaMight1124)).
@@ -297,6 +297,7 @@ On the Fruit Jam with the [Touch Deck](#fruit-jam-touch-deck) (HW_CONFIG 19), th
 - START + Button2 : Toggle framerate display
 - **Boards with HSTX video and the Fruit Jam Touch Deck only**: START + UP/START + DOWN: Cycle the picture size between Normal, 3x and Fit (fills the height of the screen). The size can also be set under Picture size in the settings menu.
 - **Pimoroni Pico DV Demo Base only**: SELECT + LEFT: Switch audio output to the connected speakers on the line-out jack of the Pimoroni Pico DV Demo Base. The speaker setting will be remembered when the emulator is restarted.
+- **Fruit Jam, Olimex RP2040-PICO-PC and PicoPocket**: START + LEFT/RIGHT: Adjust the volume of the speaker or audio jack. *Volume* in the settings menu sets it as well; a short tune plays while it is selected.
 - **Fruit Jam Only** 
   - pushbutton 1 (on board): Mute audio of built-in speaker. Audio is still outputted to the audio jack.
   - SELECT + UP: Toggle scanlines. Not with the Touch Deck, which has no scanlines.
