@@ -28,7 +28,7 @@ fi
 # HW_CONFIG 3 and 4 are RP2040-only boards. 6, 10, 11 and 12 also build for
 # RP2040 but are not published: 11 is deprecated, and the others are listed
 # under Pico 2 below.
-HWCONFIGS="1 2 3 4"
+HWCONFIGS="1 2 3 4 20 21"
 for HWCONFIG in $HWCONFIGS
 do
 	./bld.sh -c $HWCONFIG || exit 1

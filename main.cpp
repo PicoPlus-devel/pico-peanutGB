@@ -104,7 +104,14 @@ static char fpsString[3] = "00";
 
 #define LEFTMARGIN 80
 #define FPSLEFTMARGIN 40
-#if HSTX && HSTX_ZOOM
+// Picture size (Normal / 3x / Fit): the HSTX scan-out magnifies the picture (HSTX_ZOOM); the RP2040
+// LCD's line engine stretches its columns (LCD_LINES_VIEW_ZOOM) and gets the lines it repeats.
+#if (HSTX && HSTX_ZOOM) || FRENS_LCD_LINES
+#define GB_ZOOM 1
+#else
+#define GB_ZOOM 0
+#endif
+#if GB_ZOOM
 // With the picture magnified (applyZoom) the frame rate moves into the bezel
 // left of it: Fit leaves columns 0..25 of the framebuffer visible there. The LCD
 // (FRENS_LCD) shows only the magnified picture, without the bezel, so there it
@@ -180,15 +187,18 @@ void loadoverlay()
     }
     Frens::loadOverLay(CHOSEN, overlay);
 }
-#if HSTX && HSTX_ZOOM
+#if GB_ZOOM
 // ---------------------------------------------------------------------------
-// Picture size (HSTX boards only): Normal, 3x or Fit.
+// Picture size (HSTX boards and the RP2040 LCD): Normal, 3x or Fit.
 //
 // The HSTX scan-out magnifies the 160x144 picture where it already is in the
 // framebuffer (hstx_setZoom, pico_shared/drivers/pico_hdmi/hstx_zoom.h), so no
 // buffer is added and the drawing code stays as it is. 3x shows every Game Boy
 // pixel on 3x3 screen pixels (480x432) with the bezel around it; Fit fills the
 // screen height (534x480, pixels 3 or 4 wide) with the bezel left and right.
+// On the RP2040 LCD (FRENS_LCD_LINES) the line engine stretches the 160 columns
+// (LCD_LINES_VIEW_ZOOM) and infogb_plot_line() sends a line to one or two rows:
+// 240x216 and 266x240 on the 320x240 screen, without a bezel.
 // The zoom is off while a menu is shown, as the menus draw at the normal layout.
 //
 // A row of the settings menu (menuSetEmulatorOptions) and START+UP / START+DOWN
@@ -201,8 +211,20 @@ void loadoverlay()
 #define GB_LCD_WIDTH 160
 #define GB_LCD_HEIGHT 144
 static const char *const zoomNames[] = {"Normal", "3x", "Fit"};
+#if FRENS_LCD_LINES
+// On the 320x240 LCD, half the HDMI sizes: 3x (480x432) is 240x216, Fit (533x480) 266x240.
+static const struct
+{
+    uint8_t num, den;
+} zoomScale[] = {{1, 1}, {3, 2}, {5, 3}};
+#define ZOOM_CHOICES ((int)(sizeof(zoomScale) / sizeof(zoomScale[0])))
+// The rows the picture takes: GB line g starts at row lcdZoomTop + lcdZoomRow[g] (applyZoom).
+static uint8_t lcdZoomRow[GB_LCD_HEIGHT + 1];
+static int lcdZoomTop = MARGINTOP;
+#else
 static const int zoomModes[] = {HSTX_ZOOM_OFF, HSTX_ZOOM_3X, HSTX_ZOOM_10_3};
 #define ZOOM_CHOICES ((int)(sizeof(zoomModes) / sizeof(zoomModes[0])))
+#endif
 // Without a file, and what DEFAULT in the settings menu selects: Normal on HDMI, Fit on the
 // Touch Deck's small LCD (FRENS_LCD), where only Fit gives the picture the whole screen height.
 #if FRENS_LCD
@@ -264,6 +286,34 @@ static void gb_settings_load()
 }
 
 // The picture magnified as chosen (on), or at the normal layout (off: a menu)
+#if FRENS_LCD_LINES
+static void applyZoom(bool on)
+{
+    const int c = on ? zoomChoice : 0;
+    const int num = zoomScale[c].num, den = zoomScale[c].den;
+    const int w = GB_LCD_WIDTH * num / den, h = GB_LCD_HEIGHT * num / den;
+    // Core0 makes the lines; the engine takes the new view at its next frame.
+    for (int g = 0; g <= GB_LCD_HEIGHT; g++)
+        lcdZoomRow[g] = (uint8_t)((g * num + den - 1) / den);
+    lcdZoomTop = c == 0 ? MARGINTOP : (LCD_LINES_HEIGHT - h) / 2;
+    if (c == 0)
+    {
+        lcd_lines_set_margins(MARGINTOP, MARGINBOTTOM);
+        lcd_lines_set_view(LCD_LINES_VIEW_ORIGINAL);
+    }
+    else
+    {
+        lcd_lines_set_zoom(LEFTMARGIN, GB_LCD_WIDTH, w);
+        lcd_lines_set_margins(lcdZoomTop, LCD_LINES_HEIGHT - lcdZoomTop - h);
+        lcd_lines_set_view(LCD_LINES_VIEW_ZOOM);
+    }
+    if (on)
+        printf("Picture size: %s (%dx%d)\n", zoomNames[zoomChoice], w, h);
+    else
+        printf("Picture size: Normal for the menu (%s kept)\n", zoomNames[zoomChoice]);
+    fpsLeftMargin = c == 0 ? FPSLEFTMARGIN : FPSLEFTMARGIN_ZOOMED;
+}
+#else
 static void applyZoom(bool on)
 {
     int mode = on ? zoomModes[zoomChoice] : HSTX_ZOOM_OFF;
@@ -282,6 +332,7 @@ static void applyZoom(bool on)
     }
     fpsLeftMargin = mode == HSTX_ZOOM_OFF ? FPSLEFTMARGIN : FPSLEFTMARGIN_ZOOMED;
 }
+#endif
 
 static int opt_zoom_get(void)
 {
@@ -337,7 +388,24 @@ static inline int audioBudgetFor(int level, int target)
     return AUDIO_BASE_SAMPLES_PER_FRAME + adj;
 }
 
-#if !HSTX
+#if FRENS_LCD_LINES
+// The RP2040 LCD: its PWM output, the DAC, or nothing (lcd_lines_audio_*). Same level as DVI.
+static inline int audioBudgetLcd()
+{
+    return audioBudgetFor(lcd_lines_audio_level(), lcd_lines_audio_target());
+}
+
+static inline void audioPushLcd(const uint32_t *samples, int count)
+{
+    for (int i = 0; i < count; ++i)
+    {
+        uint32_t packed = samples[i];
+        int16_t l = static_cast<int16_t>(packed >> 16);
+        int16_t r = static_cast<int16_t>(packed & 0xFFFF);
+        lcd_lines_audio_push(l >> 2, r >> 2);
+    }
+}
+#elif !HSTX
 static inline int audioBudgetDVI()
 {
     auto &ring = dvi_->getAudioRingBuffer();
@@ -487,7 +555,9 @@ int __not_in_flash_func(emu_audio_frame_budget)()
     if (audioUseExternal())
         return audioBudgetI2S();
 #endif
-#if !HSTX
+#if FRENS_LCD_LINES
+    return audioBudgetLcd();
+#elif !HSTX
     return audioBudgetDVI();
 #else
     return audioBudgetHSTX();
@@ -504,7 +574,9 @@ void __not_in_flash_func(emu_audio_output)(const uint32_t *samples, int count)
         return;
     }
 #endif
-#if !HSTX
+#if FRENS_LCD_LINES
+    audioPushLcd(samples, count);
+#elif !HSTX
     audioPushDVI(samples, count);
 #else
     audioPushHSTX(samples, count);
@@ -663,7 +735,7 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
                Frens::setVolume(settings.volumeLevel);
 #endif
             }
-#if HSTX && HSTX_ZOOM
+#if GB_ZOOM
             else if (pushed & (UP | DOWN))
             {
                 // Picture size: UP the next, DOWN the previous
@@ -700,6 +772,9 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
             {
 #if !HSTX
                 Frens::screenMode(-1);
+#if FRENS_LCD_LINES
+                applyZoom(true); // the screen mode sets the LCD's view
+#endif
 #else
                 Frens::toggleScanLines();
 #endif
@@ -708,6 +783,9 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
             {
 #if !HSTX
                 Frens::screenMode(+1);
+#if FRENS_LCD_LINES
+                applyZoom(true); // the screen mode sets the LCD's view
+#endif
 #else
                 Frens::toggleScanLines();
 #endif
@@ -773,12 +851,23 @@ int ProcessAfterFrameIsRendered(bool frommenu)
     // Frame rate calculation
     if (settings.flags.displayFrameRate)
     {
-        // calculate fps and round to nearest value (instead of truncating/floor)
-        uint32_t tick_us = Frens::time_us() - start_tick_us;
-        fps = (1000000 - 1) / tick_us + 1;
-        start_tick_us = Frens::time_us();
-        fpsString[0] = '0' + (fps / 10);
-        fpsString[1] = '0' + (fps % 10);
+        // 1-second windowed average, as pico-pcePlus does. A per-frame value jitters by one around
+        // 60 where frames are paced by lines rather than by a vsync (the RP2040 LCDs), and on the
+        // Pico-Eval-Board, which shows the even rows of one frame and the odd rows of the next, the
+        // two values then mix into an unreadable digit.
+        static uint32_t fpsFrames = 0;
+        fpsFrames++;
+        const uint32_t elapsed_us = Frens::time_us() - start_tick_us;
+        if (elapsed_us >= 1000000)
+        {
+            fps = (uint32_t)((fpsFrames * 1000000ull + elapsed_us / 2) / elapsed_us);
+            if (fps > 99)
+                fps = 99; // two digits
+            fpsFrames = 0;
+            start_tick_us = Frens::time_us();
+            fpsString[0] = '0' + (fps / 10);
+            fpsString[1] = '0' + (fps % 10);
+        }
     }
 #if WII_PIN_SDA >= 0 and WII_PIN_SCL >= 0
     // Poll Wii pad once per frame (function called once per rendered frame)
@@ -796,7 +885,7 @@ int ProcessAfterFrameIsRendered(bool frommenu)
     if (showSettings)
     {
         showSettings = false;
-#if HSTX && HSTX_ZOOM
+#if GB_ZOOM
         applyZoom(false);   // the menu draws at the normal layout
         gb_settings_save(); // a size chosen with START+UP/DOWN
 #endif
@@ -811,7 +900,7 @@ int ProcessAfterFrameIsRendered(bool frommenu)
         }
         loadoverlay(); // reload overlay to show any changes
         emu_set_dmg_palette_type((dmg_palette_type_t)settings.flags.dmgLCDPalette); // in case palette was changed, GameBoy Specific
-#if HSTX && HSTX_ZOOM
+#if GB_ZOOM
         if (!reset)
         {
             applyZoom(true); // back in the game, at the size chosen in the menu
@@ -829,6 +918,12 @@ WORD *__not_in_flash_func(dvi_getlinebuffer)(uint_fast8_t line)
     return tmpbuffer;
 #endif
     Frens::Video::lineBegin(currentLine_, line + MARGINTOP);
+#if FRENS_LCD_LINES
+    // The LCD's line engine hands out the same eight buffers to the menus, which fill all 320
+    // columns: clear the columns beside the 160-pixel picture.
+    __builtin_memset(currentLine_.px, 0, LEFTMARGIN * sizeof(WORD));
+    __builtin_memset(currentLine_.px + LEFTMARGIN + 160, 0, (LCD_LINES_WIDTH - LEFTMARGIN - 160) * sizeof(WORD));
+#endif
     return currentLine_.px + LEFTMARGIN;
 }
 
@@ -854,7 +949,9 @@ void __not_in_flash_func(infogb_plot_line)(uint_fast8_t line)
     // DVI_N_LINE_BUFFERS lines down the screen. On the framebuffer paths each
     // line has its own storage and the border holds the bezel, so there is
     // nothing to repair there and blanking would punch a hole in the artwork.
-    const bool recycledLineBuffers = !Frens::Video::fbActive();
+    // Not on the RP2040 LCD's line engine: dvi_getlinebuffer() clears the columns beside the
+    // picture on every line, and the 16 pixels would cut through a magnified picture (applyZoom).
+    const bool recycledLineBuffers = !Frens::Video::fbActive() && !FRENS_LCD_LINES;
 
     // Display frame rate
     if (settings.flags.displayFrameRate && line >= FPSSTART && line < FPSEND)
@@ -890,7 +987,26 @@ void __not_in_flash_func(infogb_plot_line)(uint_fast8_t line)
             *fpsBuffer++ = 0;
         }
     }
-#if FRENS_VIDEO_LINE_QUEUE
+#if FRENS_LCD_LINES
+    // The RP2040 LCD's line engine takes the rows in order. This line goes to its own rows and
+    // to those of skipped lines before it (copies first): one row each at Normal, one or two
+    // magnified (applyZoom).
+    {
+        int prevg = prevline - MARGINTOP;
+        if (prevg >= origline || prevg < -1)
+            prevg = origline - 1;
+        const int first = lcdZoomTop + lcdZoomRow[prevg + 1];
+        const int last = lcdZoomTop + lcdZoomRow[origline + 1] - 1;
+        for (int r = first; r < last; r++)
+        {
+            Frens::Video::Line copy;
+            Frens::Video::lineBegin(copy, r);
+            __builtin_memcpy(copy.px, currentLine_.px, LCD_LINES_WIDTH * sizeof(WORD));
+            Frens::Video::lineEnd(copy, r);
+        }
+        Frens::Video::lineEnd(currentLine_, last);
+    }
+#elif FRENS_VIDEO_LINE_QUEUE
     if (!Frens::Video::fbActive())
     {
         // whene a scanline is skipped, copy current line buffer to the skipped line.
@@ -946,7 +1062,7 @@ void __not_in_flash_func(process)()
 {
     DWORD pdwPad1, pdwPad2, pdwSystem; // have only meaning in menu
     emu_init_lcd();
-#if HSTX && HSTX_ZOOM
+#if GB_ZOOM
     applyZoom(true);
 #endif
     while (reset == false)
@@ -966,7 +1082,7 @@ void __not_in_flash_func(process)()
 #endif
         ProcessAfterFrameIsRendered(false);
     }
-#if HSTX && HSTX_ZOOM
+#if GB_ZOOM
     applyZoom(false);   // the rom browser draws at the normal layout
     gb_settings_save(); // a size chosen with START+UP/DOWN
 #endif
@@ -1019,7 +1135,7 @@ int main()
     bool showSplash = true;
     g_settings_visibility = g_settings_visibility_gb;
     g_available_screen_modes = g_available_screen_modes_gb;
-#if HSTX && HSTX_ZOOM
+#if GB_ZOOM
     gb_settings_load();
     menuSetEmulatorOptions(gbOptions, sizeof(gbOptions) / sizeof(gbOptions[0]));
 #endif
