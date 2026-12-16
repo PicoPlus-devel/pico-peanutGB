@@ -55,7 +55,7 @@ const int8_t g_settings_visibility_gb[MOPT_COUNT] = {
     [MOPT_FONT_COLOR]              = 1,                    // Font Color
     [MOPT_FONT_BACK_COLOR]         = 1,                    // Font Back Color
     [MOPT_FRUITJAM_VUMETER]        = ENABLE_VU_METER,      // VU Meter
-    [MOPT_FRUITJAM_VOLUME_CONTROL] = (HW_CONFIG == 8 || HW_CONFIG == 19), // Fruit Jam Volume Control
+    [MOPT_VOLUME_CONTROL]          = FRENS_VOLUME_CONTROL, // Volume (DAC or PWM output)
     [MOPT_DMG_PALETTE]             = 1,                    // DMG Palette
     [MOPT_BORDER_MODE]             = 1,                    // Border Mode (Super Game Boy style borders)
     [MOPT_RAPID_FIRE_ON_A]         = 0,                    // Rapid Fire on A
@@ -653,14 +653,14 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
                 }
                 // FrensSettings::savesettings();
             } else if (pushed & LEFT) {
-#if HW_CONFIG == 8 || HW_CONFIG == 19
-               settings.fruitjamVolumeLevel = std::max(-63, settings.fruitjamVolumeLevel - 1);
-               EXT_AUDIO_SETVOLUME(settings.fruitjamVolumeLevel);
+#if FRENS_VOLUME_CONTROL
+               settings.volumeLevel = std::max(FRENS_VOLUME_MIN, settings.volumeLevel - 1);
+               Frens::setVolume(settings.volumeLevel);
 #endif
             } else if (pushed & RIGHT) {
-#if HW_CONFIG == 8 || HW_CONFIG == 19
-               settings.fruitjamVolumeLevel = std::min(23, settings.fruitjamVolumeLevel + 1);
-               EXT_AUDIO_SETVOLUME(settings.fruitjamVolumeLevel);
+#if FRENS_VOLUME_CONTROL
+               settings.volumeLevel = std::min(FRENS_VOLUME_MAX, settings.volumeLevel + 1);
+               Frens::setVolume(settings.volumeLevel);
 #endif
             }
 #if HSTX && HSTX_ZOOM
@@ -1040,7 +1040,7 @@ int main()
             reset = false;
             resetGame = false;
             // EXT_AUDIO_MUTE_INTERNAL_SPEAKER(settings.flags.fruitJamEnableInternalSpeaker == 0);
-            EXT_AUDIO_SETVOLUME(settings.fruitjamVolumeLevel);
+            Frens::setVolume(settings.volumeLevel);
             loadoverlay(); // load default overlay
             emu_set_dmg_palette_type((dmg_palette_type_t)settings.flags.dmgLCDPalette);
             uint8_t *rom = reinterpret_cast<unsigned char *>(ROM_FILE_ADDR);
