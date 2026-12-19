@@ -26,15 +26,9 @@ Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck 
 
 - **Boards with a Raspberry Pi Pico (RP2040):** the picture could freeze, for example when the screen saver started.
 
-# v0.17 Release notes
-
-## What's new
-
-- **Picture size.** On boards with HSTX video, the Game Boy picture can now be shown larger: 3x, with the border still around it, or Fit, which fills the height of the screen. Choose it under Picture size in the settings menu, or press START + UP or START + DOWN during a game. Other boards are unchanged.
-
 # previous changes
 
-See [HISTORY.md](https://github.com/PicoPlus-devel/pico-peanutGB/blob/main/HISTORY.md)
+See [HISTORY.md](https://github.com/PicoPlus-devel/pico-peanutGB/blob/master/HISTORY.md)
 
 
 <a name="downloads___"></a>
@@ -177,7 +171,3 @@ Extract the zip file to the root folder of the SD card. Select a game in the men
   - PicoNES v2.8, SNES controller ports: [pico_nesPCB_v2.8_SNES_PORTS.zip](https://github.com/PicoPlus-devel/pico-peanutGB/releases/latest/download/pico_nesPCB_v2.8_SNES_PORTS.zip)
   - PicoNES Mini (Waveshare RP2350-Zero): [Gerber_PicoNES_Mini_PCB_v2.0.zip](https://github.com/PicoPlus-devel/pico-peanutGB/releases/latest/download/Gerber_PicoNES_Mini_PCB_v2.0.zip)
   - PicoNES Micro (Waveshare RP2350-USB-A): [Gerber_PicoNES_Micro_v1.2.zip](https://github.com/PicoPlus-devel/pico-peanutGB/releases/latest/download/Gerber_PicoNES_Micro_v1.2.zip)
-
-
-
-

@@ -1,5 +1,11 @@
 # History of changes
 
+# v0.17 Release notes
+
+## What's new
+
+- **Picture size.** On boards with HSTX video, the Game Boy picture can now be shown larger: 3x, with the border still around it, or Fit, which fills the height of the screen. Choose it under Picture size in the settings menu, or press START + UP or START + DOWN during a game. Other boards are unchanged.
+
 # v0.16_bl
 
 This version is built for [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader) only, and is included in its SD-card archive. It has no release of its own: without pico-bootLoader, keep using v0.16.
