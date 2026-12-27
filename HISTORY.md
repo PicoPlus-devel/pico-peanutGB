@@ -1,5 +1,11 @@
 # History of changes
 
+# v0.17.1 Release notes
+
+## Fixes
+
+- **Boards with a Raspberry Pi Pico (RP2040):** the picture could freeze, for example when the screen saver started.
+
 # v0.17 Release notes
 
 ## What's new

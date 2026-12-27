@@ -1,6 +1,6 @@
 # CHANGELOG
 
-**v0.18** adds support for the Adafruit Fruit Jam Touch Deck and the PicoPocket handhelds and a *Button Layout* setting, extends the volume setting to more boards, and lets USB controllers recover by themselves when they briefly stop responding.
+**v0.19** adds a graphical menu to the RP2350 boards, with the box art and details of the selected game beside the list, settings that open over the running game, three color themes and a splash screen with a tune.
 
 # General Info
 
@@ -9,6 +9,29 @@ Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck 
 [Binaries for each configuration and PCB design are at the end of this page](#downloads___).
 
 [See the setup section in the pico-infonesPlus readme for how to install and wire up](https://github.com/PicoPlus-devel/pico-infonesPlus#setup)
+
+# v0.19 Release notes
+
+## What's new
+
+Boards with an RP2350 (such as the Raspberry Pi Pico 2) have a new, graphical menu. The buttons work as before. Boards with an RP2040 keep the text menu.
+
+- **Game list.** The box art, genre, year, developer, rating and number of players of the selected game are shown beside the list. This needs the [metadata pack](https://github.com/PicoPlus-devel/pico-peanutGB/releases/latest/download/GBMetadata.zip) on the SD card; without it, a QR code leads to the download. With *Box art in list* turned off in the settings menu, the list uses the full width of the screen.
+- **Game information.** START shows the box art with the full description, which can now be scrolled.
+- **Settings.** The settings are grouped, with switches and sliders. During a game they open over the game, which remains visible behind them. The recently played games, the controller test, USB drive mode, messages and the progress screen have the same look.
+- **Themes.** Choose Dark, Light or NES grey with Theme in the settings menu. This replaces the two settings for the text and background color; colors chosen before are no longer used.
+- **Splash screen.** A new splash screen, with a short 8-bit tune.
+
+The settings menu also has a new option *Reboot*, on all boards. *System info*, in the graphical menu, shows the version, the board configuration, the available space on the SD card, in flash memory and in PSRAM, and a QR code with the link to GitHub.
+
+See [Graphical menu](https://github.com/PicoPlus-devel/pico-peanutGB/blob/master/README.md#graphical-menu-rp2350).
+
+## Fixes
+
+- **Quit game and Reset game** in the settings menu no longer react to LEFT and RIGHT, only to the play button. This applies to all boards.
+- The message for a game that does not fit in flash memory showed wrong numbers.
+- PicoPocket: the speaker no longer pops when sound starts and stops.
+- RP2040: on the game information screen, the text beside the box art lines up with the text below it, and a description that is too long ends with "...".
 
 # v0.18 Release notes
 
@@ -19,12 +42,6 @@ Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck 
 - **USB controllers.** A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
 - **Button layout.** New *Button Layout* setting, as in pico-infonesPlus. With SNES, a controller with four face buttons plays the Game Boy's B and A on its left and bottom button (SNES: Y and B). NES, the default, keeps the buttons of a USB controller as they were. A SNES controller on the GPIO port now follows the setting as well; with NES it uses B and A, like a USB controller.
 - **Volume.** *Fruit Jam Volume Control* in the settings menu is now called *Volume* and also sets the level of the PicoPocket handhelds and the audio jack of the Olimex RP2040-PICO-PC. A short tune plays while it is selected, so you can hear the level. START + LEFT/RIGHT changes it during a game, as on the Fruit Jam.
-
-# v0.17.1 Release notes
-
-## Fixes
-
-- **Boards with a Raspberry Pi Pico (RP2040):** the picture could freeze, for example when the screen saver started.
 
 # previous changes
 
