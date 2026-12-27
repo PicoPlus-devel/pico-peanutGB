@@ -344,7 +344,15 @@ Download the metadata pack from the [releases page](https://github.com/PicoPlus-
 
 | Super Gameboy Default | Super Gameboy Random | Game-Specific |
 | ------- | ------ | ------ |
-| <img width="320" height="180" alt="image" src="https://github.com/user-attachments/assets/8d15a58f-9343-47ea-b940-58784d7a6071" /> | <img width="320" height="180" alt="image" src="https://github.com/user-attachments/assets/a6ed915f-315e-4813-8803-5b7e21bb041e" />  | <img width="320" height="180" alt="image" src="https://github.com/user-attachments/assets/ed6fbd45-ef3d-4339-8f95-3092da6e8f95" />  |
+| <img width="320" height="180" alt="image" src="https://github.com/user-attachments/assets/8d15a58f-9343-47ea-b940-58784d7a6071" /> | <img width="320" height="180" alt="image" src="https://github.com/user-attachments/assets/a6ed915f-315e-4813-8803-5b7e21bb041e" />  | <img src="assets/screenshots/bezel_gb.png" width="240" alt="Super Mario Land for the Game Boy with its bezel">  |
+
+With *Game-Specific*, the picture is shown in the screen of a Game Boy or a Game Boy Color, with the artwork and the logo of the game around it:
+
+| Game Boy | Game Boy Color |
+| -------- | -------------- |
+| <img src="assets/screenshots/bezel_gb.png" width="320" alt="Super Mario Land for the Game Boy with its bezel"> | <img src="assets/screenshots/bezel_gbc.png" width="320" alt="Shantae for the Game Boy Color with its bezel"> |
+
+These bezels are made by `tools/mkbezels.py`, from the sources listed under [Credits](#credits). A description is at the top of that file.
 
   - In-game playing a DMG Game Boy game only. (Not Gameboy color). Toggle between Green, Color and greyscale palette: **START** + **Button1**
 
@@ -387,7 +395,8 @@ This emulator is other people's work brought together on a Pico.
 
 - The **PicoNES PCB** was designed by **John Edgar Park** ([@johnedgarpark](https://twitter.com/johnedgarpark)).
 - The **PicoNES Mini** and **PicoNES Micro** PCBs, and the 3D-printed cases for all of them, were designed by **Gavin Knight** ([DynaMight1124](https://github.com/DynaMight1124)).
-- The [metadata pack](#using-metadata) — the box art, game info and themed borders/bezels on the SD card — was put together by **Gavin Knight** ([DynaMight1124](https://github.com/DynaMight1124)).
+- The [metadata pack](#using-metadata) — the box art, game info and themed borders/bezels on the SD card — was put together by **Gavin Knight** ([DynaMight1124](https://github.com/DynaMight1124)). The bezels were renewed for v0.19.
+- The artwork of the bezels comes from [The Bezel Project](https://github.com/thebezelproject). The logos on them, and the box art used for a few of them, come from [libretro-thumbnails](https://github.com/libretro-thumbnails). The names and checksums of the games come from [No-Intro](https://no-intro.org/) by way of [libretro-database](https://github.com/libretro/libretro-database).
 - **Murmulator M1 and M2** support was contributed by [@javavi](https://github.com/javavi).
 - **Olimex RP2040-PICO-PC** support, including sound through its audio jack, was contributed by [DnCraptor](https://github.com/DnCraptor).
 - **Pico Computer 3** support was contributed by [@javavi](https://github.com/javavi).
@@ -397,4 +406,4 @@ This emulator is other people's work brought together on a Pico.
 
 - **PicoPeanutGB** — the port to the Pico, the menu, the settings screen and the board support — is by **Frank Hoedemakers** ([@fhoedemakers](https://github.com/fhoedemakers)).
 - The menu, settings, controller handling and board configurations are shared with [pico-infonesPlus](https://github.com/PicoPlus-devel/pico-infonesPlus) and the other emulators in the family through [pico_shared](https://github.com/PicoPlus-devel/pico_shared).
-- Part of the code and documentation, including the graphical menu with the picture and the tune of its splash screen, was written with the assistance of **[Claude Code](https://claude.com/claude-code)**, Anthropic's agentic coding tool.
+- Part of the code and documentation, including the graphical menu with the picture and the tune of its splash screen, and the tool that makes the bezels of the metadata pack, was written with the assistance of **[Claude Code](https://claude.com/claude-code)**, Anthropic's agentic coding tool.
