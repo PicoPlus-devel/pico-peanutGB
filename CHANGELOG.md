@@ -20,7 +20,8 @@ Boards with an RP2350 (such as the Raspberry Pi Pico 2) have a new, graphical me
 - **Game information.** START shows the box art with the full description, which can now be scrolled.
 - **Settings.** The settings are grouped, with switches and sliders. During a game they open over the game, which remains visible behind them. The recently played games, the controller test, USB drive mode, messages and the progress screen have the same look.
 - **Themes.** Choose Dark, Light or NES grey with Theme in the settings menu. This replaces the two settings for the text and background color; colors chosen before are no longer used.
-- **Splash screen.** A new splash screen, with a short 8-bit tune.
+- **Splash screen.** A new splash screen, with a short 8-bit tune. *Startup tune* in the settings menu turns it off.
+- **Button clicks.** The menu can click when a button is pressed. Turn it on with *Button clicks* in the settings menu.
 - **New bezels.** The [metadata pack](https://github.com/PicoPlus-devel/pico-peanutGB/releases/latest/download/GBMetadata.zip) has new bezels for all games. They show the game in the screen of a Game Boy or Game Boy Color, with sharper artwork that fills the whole screen around it. To get them, download the pack again and copy it over the old one on the SD card. Set *Border* to *Game-Specific* to see them.
 
 The settings menu also has a new option *Reboot*, on all boards. *System info*, in the graphical menu, shows the version, the board configuration, the available space on the SD card, in flash memory and in PSRAM, and a QR code with the link to GitHub.
