@@ -114,9 +114,9 @@ static char fpsString[3] = "00";
 #if GB_ZOOM
 // With the picture magnified (applyZoom) the frame rate moves into the bezel
 // left of it: Fit leaves columns 0..25 of the framebuffer visible there. The LCD
-// (FRENS_LCD) shows only the magnified picture, without the bezel, so there it
-// goes into the top left corner of the picture: lcd_draw_line() draws the
-// digits after the pixels of the line.
+// (FRENS_LCD) gets that part once, not with every frame, so there it goes into
+// the top left corner of the picture: lcd_draw_line() draws the digits after the
+// pixels of the line.
 #if FRENS_LCD
 #define FPSLEFTMARGIN_ZOOMED (LEFTMARGIN + 8)
 #else
@@ -160,6 +160,11 @@ void loadoverlay()
 #endif
     ;
     int fldIndex;
+    if (settings.flags.borderMode == FrensSettings::NOBORDER)
+    {
+        Frens::clearOverLay();
+        return;
+    }
     if (settings.flags.borderMode == FrensSettings::DEFAULTBORDER)
     {
         Frens::loadOverLay(nullptr, overlay);
@@ -243,29 +248,32 @@ static void gb_settings_save()
     }
     char text[32];
     int n = snprintf(text, sizeof(text), "zoom=%d\n", zoomChoice);
-    FIL fil;
+    FIL *fil = (FIL *)Frens::f_malloc(sizeof(FIL)); // too large for the stack, below the menu
     UINT bw;
-    if (f_open(&fil, GB_SETTINGS_FILE, FA_WRITE | FA_CREATE_ALWAYS) == FR_OK)
+    if (f_open(fil, GB_SETTINGS_FILE, FA_WRITE | FA_CREATE_ALWAYS) == FR_OK)
     {
-        if (f_write(&fil, text, n, &bw) == FR_OK && bw == (UINT)n)
+        if (f_write(fil, text, n, &bw) == FR_OK && bw == (UINT)n)
         {
             zoomChoiceSaved = zoomChoice;
         }
-        f_close(&fil);
+        f_close(fil);
     }
+    Frens::f_free(fil);
 }
 
 static void gb_settings_load()
 {
-    FIL fil;
+    FIL *fil = (FIL *)Frens::f_malloc(sizeof(FIL));
     char text[128];
     UINT n = 0;
-    if (f_open(&fil, GB_SETTINGS_FILE, FA_READ) != FR_OK)
+    if (f_open(fil, GB_SETTINGS_FILE, FA_READ) != FR_OK)
     {
+        Frens::f_free(fil);
         return;
     }
-    f_read(&fil, text, sizeof(text) - 1, &n);
-    f_close(&fil);
+    f_read(fil, text, sizeof(text) - 1, &n);
+    f_close(fil);
+    Frens::f_free(fil);
     text[n] = 0;
     // By hand rather than with sscanf, which would pull in newlib's scanf and
     // locale: about 20 KB of flash and 364 bytes of SRAM for one digit.
@@ -753,7 +761,7 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
             if (pushed & B)
             {
                 // toggle settings.bordermode between enum values
-                settings.flags.borderMode = (settings.flags.borderMode + 1) % 3; 
+                settings.flags.borderMode = (settings.flags.borderMode + 1) % (FrensSettings::NOBORDER + 1);
                 printf("Border mode: %d\n", settings.flags.borderMode);
                 // FrensSettings::savesettings();
                 loadoverlay();
@@ -898,7 +906,6 @@ int ProcessAfterFrameIsRendered(bool frommenu)
         if (rval == 5) {
            reset = resetGame = true;
         }
-        loadoverlay(); // reload overlay to show any changes
         emu_set_dmg_palette_type((dmg_palette_type_t)settings.flags.dmgLCDPalette); // in case palette was changed, GameBoy Specific
 #if GB_ZOOM
         if (!reset)
@@ -906,6 +913,7 @@ int ProcessAfterFrameIsRendered(bool frommenu)
             applyZoom(true); // back in the game, at the size chosen in the menu
         }
 #endif
+        loadoverlay(); // reload overlay to show any changes; at the size of the game already
     }
     return count;
 }
@@ -1058,13 +1066,25 @@ static void reportFrameStats(uint32_t emu_us)
 }
 #endif
 
+// The size before the bezel, so that the bezel does not show at another size first. Not part of
+// process(), which is in SRAM.
+static void __attribute__((noinline)) startPicture()
+{
+#if HSTX
+    memset(Frens::Video::fbBase(), 0, SCREENWIDTH * SCREENHEIGHT * sizeof(WORD));
+#endif
+#if GB_ZOOM
+    applyZoom(true);
+#endif
+    loadoverlay();
+    Frens::PaceFrames60fps(true); // loading took time
+}
+
 void __not_in_flash_func(process)()
 {
     DWORD pdwPad1, pdwPad2, pdwSystem; // have only meaning in menu
     emu_init_lcd();
-#if GB_ZOOM
-    applyZoom(true);
-#endif
+    startPicture();
     while (reset == false)
     {
         Frens::PaceFrames60fps(false);
@@ -1157,7 +1177,6 @@ int main()
             resetGame = false;
             // EXT_AUDIO_MUTE_INTERNAL_SPEAKER(settings.flags.fruitJamEnableInternalSpeaker == 0);
             Frens::setVolume(settings.volumeLevel);
-            loadoverlay(); // load default overlay
             emu_set_dmg_palette_type((dmg_palette_type_t)settings.flags.dmgLCDPalette);
             uint8_t *rom = reinterpret_cast<unsigned char *>(ROM_FILE_ADDR);
             if (startemulation(rom, romName, GAMESAVEDIR, ErrorMessage, HSTX))

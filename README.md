@@ -64,7 +64,7 @@ The binary specific for your config and optional PCB gerber files can be downloa
 
 The [Adafruit Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) is a 320x240 display that plugs onto the Fruit Jam and is used instead of a monitor. There is no HDMI output. Flash `PicoPeanutGB_AdafruitFruitJamTouchDeck_arm_piousb.uf2` instead of the Fruit Jam binary.
 
-- Games start at **Fit**, where HDMI boards start at Normal. **Picture size** sets the size as on HDMI, scaled to the smaller display: **Normal** shows the game at its original size with the border around it, **3x** at 1.5 times its size and **Fit** at the full height of the display. **DEFAULT** in the settings menu selects Fit. A size once chosen is saved on the SD card and also applies when the card is used in an HDMI board. An enlarged picture is shown without the border around it, and the frame rate is then shown in the top left corner of the game picture.
+- Games start at **Fit**, where HDMI boards start at Normal. **Picture size** sets the size as on HDMI, scaled to the smaller display: **Normal** shows the game at its original size with the border around it, **3x** at 1.5 times its size and **Fit** at the full height of the display. **DEFAULT** in the settings menu selects Fit. A size once chosen is saved on the SD card and also applies when the card is used in an HDMI board. The border remains visible beside an enlarged picture, and the frame rate is then shown in the top left corner of the game picture.
 - Screen Mode, Scanline Type, Display Mode, External Audio and Overscan fix in menu are not offered: the display has no scanlines and no overscan, and sound always comes from the speaker or the headphone jack of the Fruit Jam. SELECT + UP/DOWN has no effect.
 - The touch screen and the buttons of the Touch Deck are not used.
 - The USB-C port of the Fruit Jam appears on a computer as a serial port that carries the emulator's log messages, and in [USB drive mode](#usb-drive-mode) also as a drive.
@@ -236,7 +236,7 @@ In a game, Button1 is the Game Boy's B and Button2 its A. With the **Button Layo
 - START: Show metadata and box art (when available). 
 - SELECT: Opens a setting menu. Here you can change settings like screen mode, scanlines, framerate display, the colors of the menu, the overscan fix for the menus, [USB drive mode](#usb-drive-mode) and other board specific settings. Settings can also be changed in-game by pressing some button combinations as explained below. The settings menu can also be opened in-game.
 
-**Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. On RP2040 boards the color palette is shown only while one of the two menu color entries is selected, which leaves room for more entries on one page. In the settings menu, press SELECT on any setting to jump straight to the SAVE/CANCEL/DEFAULT row. Changes are only applied when **SAVE** is selected.
+**Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. On RP2040 boards the color palette is shown only while one of the two menu color entries is selected, which leaves room for more entries on one page. In the text menu of RP2040 boards, SELECT on any setting jumps straight to the SAVE/CANCEL/DEFAULT row, and changes are only applied when **SAVE** is selected. The [graphical menu](#graphical-menu-rp2350) saves them when the settings are closed.
 
 **Reboot** in the settings menu restarts the board. During a game the button must be pressed twice, because progress that has not been saved is lost. The entry is not present when running under pico-bootLoader, where **Return to boot loader** does the same.
 
@@ -250,6 +250,7 @@ On RP2350 boards the menu is graphical. RP2040 boards have a text menu with the 
 
 - The list shows the box art and details of the selected game. This requires the [metadata pack](#using-metadata); without it a QR code with the download link of the pack is shown. With **Box art in list** in the settings menu turned off, the list uses the full width of the screen; START still shows the game information.
 - The settings, the screens opened from them and messages open in a panel. During a game, the game remains visible around and through the panel. The palette for Game Boy games (**DMG Palette**), the **Border** and the **Picture size** are listed under *Emulator specific*.
+- Changed settings are saved when the settings are closed, also when that is done with an entry such as *Quit game*. **UNDO** takes back the changes made since the settings were opened, and **DEFAULT** restores the default values; SELECT goes to these two buttons. A change that restarts the board asks for confirmation first.
 - The colors are selected with **Theme** in the settings menu: *Dark*, *Light* or *NES grey*. RP2040 boards have *Menu Font Color* and *Menu Font Back Color* instead.
 - The picture of the splash screen shows games playing on both Game Boys: the title screens and a few seconds of the games, repeated for as long as the splash screen is shown.
 - A short tune is played with the splash screen, and the line under the title ends in a firework on its last chord. After that the title changes color. The menu then opens as a circle from the firework. On HDMI and DVI the tune starts 4 seconds after the video signal, because a monitor needs a few seconds before it shows a picture. Any button closes the splash screen and ends the tune. The tune can be turned off with **Startup tune** in the settings menu.
@@ -342,7 +343,7 @@ Download the metadata pack from the [releases page](https://github.com/PicoPlus-
     - Press **Button1** → return to menu.  
     - Press **START** or **Button2** → start the game.
   - On RP2350 boards the menu keeps the checksums of the games it has read in `/Metadata/GB/romcrc.dat` (64.5 KB), so a game is read only once. The file can be deleted at any time; it is then created again.
-  - In-game toggle between different border modes: **SELECT** + **Button1**
+  - In-game toggle between different border modes: **SELECT** + **Button1**. The setting **Border** in the settings menu has the same choices: the default Super Game Boy border, a random one, **Game-Specific** or **Off** (no border).
 
 | Super Gameboy Default | Super Gameboy Random | Game-Specific |
 | ------- | ------ | ------ |
