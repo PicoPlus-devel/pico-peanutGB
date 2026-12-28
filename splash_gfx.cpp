@@ -22,6 +22,7 @@ void splashPage(MenuGfx::Splash &page)
         {"3D case, art & metadata", "DynaMight"},
     };
     page.picture = &splashPicture;
+    page.clip = &splashPictureClip;
     page.title = "PicoPeanutGB";
     page.subtitle = "Game Boy (Color)";
     page.credits = credits;
