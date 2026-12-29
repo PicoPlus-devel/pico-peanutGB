@@ -146,13 +146,15 @@ message(STATUS "Audio slices per frame: ${AUDIO_CHUNKS_PER_FRAME}")
 # match, one miss forfeits the frame: red lines and a hard drop to 30fps. Hence
 # 60fps on the title screen and 30fps in the demo with nothing in between.
 #
-# Covering 144 lines at 11.2us needs ~26 buffers, ~40 at the 12.5ms peak. 48 is
-# 61KB of heap at 1280 bytes each, which the DMG-only RP2040 build (75KB static
-# of 256KB) has room for.
+# Even 48 buffers (3ms of lead, 61KB of heap at 1280 bytes each) were not enough:
+# on Kirby's Dream Land single frames take up to 18ms. So during a game the RP2040
+# build now takes the lines from a picture of 160x144 pixels (46KB, startStream()
+# in main.cpp), which gives a whole frame of lead. The buffers only serve the
+# menus, and 16 will do for those.
 # ---------------------------------------------------------------------------
 if (NOT DEFINED DVI_N_LINE_BUFFERS)
     if (PICO_PLATFORM STREQUAL "rp2040")
-        set(DVI_N_LINE_BUFFERS 48)
+        set(DVI_N_LINE_BUFFERS 16)
     else()
         set(DVI_N_LINE_BUFFERS 5)
     endif()

@@ -185,12 +185,12 @@ are refused when you start them, with a message in the menu. Cartridges that are
 Game Boy Color *enhanced* but still run on an original Game Boy work fine, in
 their Game Boy (DMG) form.
 
-**Some games still flicker.** The video pipeline has no framebuffer on RP2040:
-the emulator hands finished scanlines to the display one at a time and has to
-keep pace with it. Quiet scenes have room to spare, but busy ones — lots of
-sprites, or scrolling with a window layer — can miss the deadline, which shows
-up as brief red bands. It is not harmful and the picture recovers on its own,
-but it is visible. How often depends entirely on the game and the scene.
+**Some games can be a little slower in busy scenes.** The emulator keeps one
+picture of the game in memory, so a frame that takes too long no longer disturbs
+the display. When many frames in a row take too long, for example with lots of
+sprites or a window layer, the game slows down slightly, or a few lines of the
+picture are one frame old. The menu has no such picture: a short flash can be
+visible when the settings menu opens or closes, or when the screen saver starts.
 
 Everything else behaves as it does on the Pico 2: sound, save games, borders,
 palettes, the menu and the settings screen are all unchanged.

@@ -136,6 +136,11 @@ static bool resetGame = false;
 #define NORENDER 0 // 0 is render frames in emulation loop
 #endif
 
+// RP2040 with PicoDVI: a picture of the console in memory during a game (startStream)
+#define GB_OWN_PICTURE (FRENS_VIDEO_PICODVI && !FRENS_VIDEO_FB_RUNTIME && !NORENDER)
+#define GB_COLUMNS 160
+#define GB_LINES 144
+
 constexpr uint32_t CPUFreqKHz = CPUKFREQKHZ; // 252000;
 Frens::Video::Line currentLine_{}; // the line being drawn (px: its first pixel)
 #if WII_PIN_SDA >= 0 and WII_PIN_SCL >= 0
@@ -842,6 +847,10 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
         }
     }
 }
+#if GB_OWN_PICTURE
+static void startStream();
+static void stopStream();
+#endif
 int ProcessAfterFrameIsRendered(bool frommenu)
 {
 
@@ -898,6 +907,9 @@ int ProcessAfterFrameIsRendered(bool frommenu)
         gb_settings_save(); // a size chosen with START+UP/DOWN
 #endif
         FrensSettings::savesettings();
+#if GB_OWN_PICTURE
+        stopStream(); // the menu has the memory and the queue of lines
+#endif
         int rval = showSettingsMenu(true);
         if (rval == 3)
         {
@@ -914,9 +926,112 @@ int ProcessAfterFrameIsRendered(bool frommenu)
         }
 #endif
         loadoverlay(); // reload overlay to show any changes; at the size of the game already
+#if GB_OWN_PICTURE
+        if (!reset)
+            startStream();
+#endif
     }
     return count;
 }
+
+#if GB_OWN_PICTURE
+// PicoDVI on the RP2040 has no memory for a framebuffer of the whole screen, and a queue of lines
+// is short: when one line comes too late, the rest of the frame is red and the next frame is lost.
+// So during a game core1 takes the lines from this picture of the console
+// (Frens::setLineStreamFill), as in pico-ngpPlus. It is written like a ring: a line may be up to a
+// whole frame ahead of the display. A line that is late after all shows the frame before.
+static WORD *picture;                 // [GB_LINES][GB_COLUMNS], only during a game
+static volatile uint32_t linesShown;  // by core1, all frames together
+static uint32_t frameStart;           // likewise, the first line of the frame being drawn
+#if EMU_FRAME_STATS
+static uint32_t linesLate;
+#endif
+
+// Core1: line of the screen, 320 pixels. dst still holds the line before.
+static void __not_in_flash_func(streamLine)(int line, uint16_t *dst)
+{
+    const unsigned l = line - MARGINTOP;
+    if (l >= GB_LINES)
+    {
+        if (l == GB_LINES || line == 0)
+            for (int i = 0; i < 320; i++)
+                dst[i] = 0;
+        return;
+    }
+    const uint32_t *s = (const uint32_t *)(picture + l * GB_COLUMNS);
+    uint32_t *d = (uint32_t *)(dst + LEFTMARGIN);
+    for (const uint32_t *end = s + GB_COLUMNS / 2; s < end; s += 4, d += 4)
+    {
+        const uint32_t a = s[0], b = s[1], c = s[2], e = s[3];
+        d[0] = a;
+        d[1] = b;
+        d[2] = c;
+        d[3] = e;
+    }
+    linesShown = linesShown + 1;
+    const unsigned row = line - FPSSTART;
+    if (row <= 8) // and the line below the digits, to clear them
+    {
+        const bool digits = settings.flags.displayFrameRate && row < 8;
+        WORD *p = dst + fpsLeftMargin;
+        for (int i = 0; i < 2; i++)
+        {
+            const unsigned slice = digits ? getcharslicefrom8x8font(fpsString[i], row) : 0;
+            for (int bit = 0; bit < 8; bit++, p++)
+            {
+                WORD color = 0;
+                if (digits)
+                {
+                    color = fpsbgcolor;
+                    if (slice >> bit & 1)
+                        color = fpsfgcolor;
+                }
+                *p = color;
+            }
+        }
+    }
+}
+
+static void __attribute__((noinline)) startStream()
+{
+    picture = (WORD *)Frens::f_malloc(GB_COLUMNS * GB_LINES * sizeof(WORD));
+    memset(picture, 0, GB_COLUMNS * GB_LINES * sizeof(WORD));
+    linesShown = 0;
+    frameStart = 0u - GB_LINES;
+    Frens::setLineStreamFill(streamLine);
+    // Core1 waits for a line in the queue. Give it one, the last of a frame, to see the change.
+    Frens::Video::Line out;
+    Frens::Video::lineBegin(out, SCREENHEIGHT - 1);
+    memset(out.px, 0, 320 * sizeof(WORD));
+    Frens::Video::lineEnd(out, SCREENHEIGHT - 1);
+}
+
+// Back to the queue, which the menus use
+static void __attribute__((noinline)) stopStream()
+{
+    if (!picture)
+        return;
+    Frens::setLineStreamFill(nullptr);
+    while (Frens::lineStreamActive())
+        tight_loop_contents();
+    Frens::f_free(picture);
+    picture = nullptr;
+}
+
+// Waits until the display has had this line of the frame before.
+static inline void waitForDisplay(uint32_t line)
+{
+    while ((int32_t)(frameStart + line - linesShown) >= GB_LINES)
+        tight_loop_contents();
+}
+
+static inline void pictureFrame()
+{
+    frameStart += GB_LINES;
+    if ((int32_t)(linesShown - frameStart) > GB_LINES)
+        frameStart = linesShown / GB_LINES * GB_LINES; // more than a frame behind: skip
+}
+#endif
 
 WORD *__not_in_flash_func(dvi_getlinebuffer)(uint_fast8_t line)
 {
@@ -925,6 +1040,13 @@ WORD *__not_in_flash_func(dvi_getlinebuffer)(uint_fast8_t line)
     currentLine_.px = tmpbuffer;
     return tmpbuffer;
 #endif
+#if GB_OWN_PICTURE
+    waitForDisplay(line);
+#if EMU_FRAME_STATS
+    linesLate += (int32_t)(linesShown - (frameStart + line)) > 0;
+#endif
+    return picture + line * GB_COLUMNS;
+#else
     Frens::Video::lineBegin(currentLine_, line + MARGINTOP);
 #if FRENS_LCD_LINES
     // The LCD's line engine hands out the same eight buffers to the menus, which fill all 320
@@ -933,6 +1055,7 @@ WORD *__not_in_flash_func(dvi_getlinebuffer)(uint_fast8_t line)
     __builtin_memset(currentLine_.px + LEFTMARGIN + 160, 0, (LCD_LINES_WIDTH - LEFTMARGIN - 160) * sizeof(WORD));
 #endif
     return currentLine_.px + LEFTMARGIN;
+#endif
 }
 
 /**
@@ -942,7 +1065,7 @@ WORD *__not_in_flash_func(dvi_getlinebuffer)(uint_fast8_t line)
  */
 void __not_in_flash_func(infogb_plot_line)(uint_fast8_t line)
 {
-#if !NORENDER
+#if !NORENDER && !GB_OWN_PICTURE
     int origline = line;
     line += MARGINTOP;
     static uint_fast8_t prevline = MARGINTOP - 1;
@@ -1061,6 +1184,16 @@ static void reportFrameStats(uint32_t emu_us)
     {
         printf("emu frame: avg %lu us, peak %lu us (budget 16667, norender=%d)\n",
                (unsigned long)(acc / n), (unsigned long)peak, NORENDER);
+#if !HSTX && !FRENS_LCD
+        static uint32_t red;
+        printf("red lines: %lu", (unsigned long)(dvi_->getMissedLines() - red)); // of the display, since the last report
+        red = dvi_->getMissedLines();
+#if GB_OWN_PICTURE
+        printf(", late: %lu, shown: %lu", (unsigned long)linesLate, (unsigned long)linesShown);
+        linesLate = 0;
+#endif
+        printf("\n");
+#endif
         acc = peak = n = 0;
     }
 }
@@ -1077,6 +1210,9 @@ static void __attribute__((noinline)) startPicture()
     applyZoom(true);
 #endif
     loadoverlay();
+#if GB_OWN_PICTURE
+    startStream();
+#endif
     Frens::PaceFrames60fps(true); // loading took time
 }
 
@@ -1096,12 +1232,21 @@ void __not_in_flash_func(process)()
 #if EMU_FRAME_STATS
         uint32_t emu_t0 = Frens::time_us();
 #endif
+#if GB_OWN_PICTURE
+        pictureFrame();
+#endif
         emu_run_frame();
+#if GB_OWN_PICTURE
+        waitForDisplay(GB_LINES - 1); // keeps the pace of a game that has its LCD off
+#endif
 #if EMU_FRAME_STATS
         reportFrameStats((uint32_t)(Frens::time_us() - emu_t0));
 #endif
         ProcessAfterFrameIsRendered(false);
     }
+#if GB_OWN_PICTURE
+    stopStream();
+#endif
 #if GB_ZOOM
     applyZoom(false);   // the rom browser draws at the normal layout
     gb_settings_save(); // a size chosen with START+UP/DOWN
