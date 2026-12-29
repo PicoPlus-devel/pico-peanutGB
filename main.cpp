@@ -89,6 +89,10 @@ const uint8_t g_available_screen_modes_gb[] = {
 
 extern const unsigned char EmuOverlay_444[];
 extern const unsigned char EmuOverlay_555[];
+#if HSTX && HSTX_ZOOM
+#include "side_bezel.h"
+extern "C" const side_bezel_t SideBezelGB, SideBezelGBC;
+#endif
 char *romName;
 bool showSettings = false;
 bool isFatalError = false;
@@ -164,6 +168,12 @@ void loadoverlay()
         (char *)EmuOverlay_555;
 #endif
     ;
+#if HSTX && HSTX_ZOOM
+    // beside a magnified picture, in place of overlay
+    const side_bezel_t *sideBezel = emu_is_color_game() ? &SideBezelGBC : &SideBezelGB;
+#else
+    const struct side_bezel *sideBezel = nullptr;
+#endif
     int fldIndex;
     if (settings.flags.borderMode == FrensSettings::NOBORDER)
     {
@@ -172,7 +182,7 @@ void loadoverlay()
     }
     if (settings.flags.borderMode == FrensSettings::DEFAULTBORDER)
     {
-        Frens::loadOverLay(nullptr, overlay);
+        Frens::loadOverLay(nullptr, overlay, sideBezel);
         return;
     }
 
@@ -191,11 +201,11 @@ void loadoverlay()
         if (fr != FR_OK)
         {
             printf("Failed to pick random file from %s: %d\n", PATH, fr);
-            Frens::loadOverLay(nullptr, overlay);
+            Frens::loadOverLay(nullptr, overlay, sideBezel);
             return;
         }
     }
-    Frens::loadOverLay(CHOSEN, overlay);
+    Frens::loadOverLay(CHOSEN, overlay, sideBezel);
 }
 #if GB_ZOOM
 // ---------------------------------------------------------------------------
@@ -754,9 +764,9 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
                 // Picture size: UP the next, DOWN the previous
                 zoomChoice = (zoomChoice + ((pushed & UP) ? 1 : ZOOM_CHOICES - 1)) % ZOOM_CHOICES;
                 applyZoom(true);
-                if (settings.flags.displayFrameRate)
+                if (settings.flags.displayFrameRate || HSTX)
                 {
-                    loadoverlay(); // wipe the frame rate digits at their old position
+                    loadoverlay(); // wipe the frame rate digits at their old position; the bezel depends on the size
                 }
             }
 #endif

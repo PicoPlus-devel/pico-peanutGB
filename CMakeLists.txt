@@ -330,6 +330,8 @@ if (NOT PICO_PLATFORM STREQUAL "rp2040"
     target_compile_definitions(${projectname} PUBLIC
         HSTX_ZOOM=1
     )
+    # The bezel beside a magnified picture
+    target_sources(${projectname} PRIVATE SideBezelGB.c SideBezelGBC.c)
 endif()
 if(NOT PICO_PLATFORM STREQUAL "rp2040")
     message(STATUS "Using PICO_PIO_USE_GPIO_BASE=1 for non-rp2040 platforms.")
