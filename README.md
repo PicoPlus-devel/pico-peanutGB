@@ -189,8 +189,7 @@ their Game Boy (DMG) form.
 picture of the game in memory, so a frame that takes too long no longer disturbs
 the display. When many frames in a row take too long, for example with lots of
 sprites or a window layer, the game slows down slightly, or a few lines of the
-picture are one frame old. The menu has no such picture: a short flash can be
-visible when the settings menu opens or closes, or when the screen saver starts.
+picture are one frame old.
 
 Everything else behaves as it does on the Pico 2: sound, save games, borders,
 palettes, the menu and the settings screen are all unchanged.

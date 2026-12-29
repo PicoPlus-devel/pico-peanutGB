@@ -847,10 +847,6 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
         }
     }
 }
-#if GB_OWN_PICTURE
-static void startStream();
-static void stopStream();
-#endif
 int ProcessAfterFrameIsRendered(bool frommenu)
 {
 
@@ -907,9 +903,6 @@ int ProcessAfterFrameIsRendered(bool frommenu)
         gb_settings_save(); // a size chosen with START+UP/DOWN
 #endif
         FrensSettings::savesettings();
-#if GB_OWN_PICTURE
-        stopStream(); // the menu has the memory and the queue of lines
-#endif
         int rval = showSettingsMenu(true);
         if (rval == 3)
         {
@@ -926,10 +919,6 @@ int ProcessAfterFrameIsRendered(bool frommenu)
         }
 #endif
         loadoverlay(); // reload overlay to show any changes; at the size of the game already
-#if GB_OWN_PICTURE
-        if (!reset)
-            startStream();
-#endif
     }
     return count;
 }
