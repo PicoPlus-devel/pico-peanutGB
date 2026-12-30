@@ -35,6 +35,7 @@ See [Graphical menu](https://github.com/PicoPlus-devel/pico-peanutGB/blob/master
 
 - **Xbox One and Xbox 360 controllers.** The menu showed the names of the A and B buttons the wrong way round.
 - **Quit game and Reset game** in the settings menu no longer react to LEFT and RIGHT, only to the play button. This applies to all boards.
+- **Boards with PSRAM:** after quitting a 4 MB game, that game and other games of this size were missing from the list until the next restart.
 - The message for a game that does not fit in flash memory showed wrong numbers.
 - **Boards with an RP2040 and more than 2 MB of flash memory, such as the Waveshare RP2040-PiZero:** the emulator stopped while it wrote a large game to flash memory.
 - **RP2040 with HDMI: no more red flicker during a game.** Busy games, such as Kirby's Dream Land, showed red bands and dropped to about 40 frames per second at times.
