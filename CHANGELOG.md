@@ -1,6 +1,6 @@
 # CHANGELOG
 
-**v0.19** adds a graphical menu to the RP2350 boards, with the box art and details of the selected game beside the list, settings that open over the running game, three color themes and a splash screen with a tune. The metadata pack has new bezels.
+**v1.0** adds a graphical menu to the RP2350 boards, with the box art and details of the selected game beside the list, settings that open over the running game, three color themes and a splash screen with a tune. The metadata pack has new bezels.
 
 # General Info
 
@@ -10,7 +10,7 @@ Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck 
 
 [See the setup section in the pico-infonesPlus readme for how to install and wire up](https://github.com/PicoPlus-devel/pico-infonesPlus#setup)
 
-# v0.19 Release notes
+# v1.0 Release notes
 
 ## What's new
 
