@@ -146,13 +146,15 @@ message(STATUS "Audio slices per frame: ${AUDIO_CHUNKS_PER_FRAME}")
 # match, one miss forfeits the frame: red lines and a hard drop to 30fps. Hence
 # 60fps on the title screen and 30fps in the demo with nothing in between.
 #
-# Covering 144 lines at 11.2us needs ~26 buffers, ~40 at the 12.5ms peak. 48 is
-# 61KB of heap at 1280 bytes each, which the DMG-only RP2040 build (75KB static
-# of 256KB) has room for.
+# Even 48 buffers (3ms of lead, 61KB of heap at 1280 bytes each) were not enough:
+# on Kirby's Dream Land single frames take up to 18ms. So during a game the RP2040
+# build now takes the lines from a picture of 160x144 pixels (46KB, startStream()
+# in main.cpp), which gives a whole frame of lead. The buffers only serve the
+# menus, and 16 will do for those.
 # ---------------------------------------------------------------------------
 if (NOT DEFINED DVI_N_LINE_BUFFERS)
     if (PICO_PLATFORM STREQUAL "rp2040")
-        set(DVI_N_LINE_BUFFERS 48)
+        set(DVI_N_LINE_BUFFERS 16)
     else()
         set(DVI_N_LINE_BUFFERS 5)
     endif()
@@ -204,6 +206,9 @@ add_executable(${projectname}
     EmuOverlay444.c  
     EmuOverlay555.c
 )
+if(NOT PICO_PLATFORM STREQUAL "rp2040")
+    target_sources(${projectname} PRIVATE splash_gfx.cpp) # the splash of the graphical menu
+endif()
 
 pico_set_program_name(${projectname} "${projectname}")
 pico_set_program_version(${projectname} "0.1")
@@ -227,6 +232,7 @@ pico_enable_stdio_usb(${projectname} 0)
 # ---------------------------------------------------------------------------
 target_compile_definitions(${projectname} PRIVATE
     PICO_RP2040_USB_DEVICE_ENUMERATION_FIX=1
+    PICO_FLASH_SIZE_BYTES=16777216  # Real size determined at runtime.
 )
 
 target_compile_options(${projectname} PRIVATE
@@ -324,6 +330,8 @@ if (NOT PICO_PLATFORM STREQUAL "rp2040"
     target_compile_definitions(${projectname} PUBLIC
         HSTX_ZOOM=1
     )
+    # The bezel beside a magnified picture
+    target_sources(${projectname} PRIVATE SideBezelGB.c SideBezelGBC.c)
 endif()
 if(NOT PICO_PLATFORM STREQUAL "rp2040")
     message(STATUS "Using PICO_PIO_USE_GPIO_BASE=1 for non-rp2040 platforms.")
@@ -440,6 +448,7 @@ target_include_directories(${projectname}
 
 add_subdirectory(pico_lib/dvi)
 add_subdirectory(pico_lib/util)
+set(FRENS_GFX_MENU 1) # the graphical menu, on the RP2350 (pico_shared/menu_gfx.h)
 add_subdirectory(pico_shared)
 add_subdirectory(tusb_xinput xinput_host)
 target_link_options(${projectname} PRIVATE -Xlinker --print-memory-usage --data-sections)

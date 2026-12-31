@@ -442,6 +442,16 @@ int startemulation(uint8_t *rom, char *romname, const char *savedir, char *Error
     return 1;
 }
 
+// The loaded game runs as a Game Boy Color game
+int emu_is_color_game(void)
+{
+#if PEANUT_FULL_GBC_SUPPORT
+    return gb.cgb.cgbMode;
+#else
+    return 0;
+#endif
+}
+
 void __not_in_flash_func(lcd_draw_line)(struct gb_s *gb,
                                         const uint8_t *pixels,
                                         const uint_fast8_t line)

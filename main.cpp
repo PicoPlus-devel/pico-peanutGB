@@ -89,6 +89,10 @@ const uint8_t g_available_screen_modes_gb[] = {
 
 extern const unsigned char EmuOverlay_444[];
 extern const unsigned char EmuOverlay_555[];
+#if HSTX && HSTX_ZOOM
+#include "side_bezel.h"
+extern "C" const side_bezel_t SideBezelGB, SideBezelGBC;
+#endif
 char *romName;
 bool showSettings = false;
 bool isFatalError = false;
@@ -114,9 +118,9 @@ static char fpsString[3] = "00";
 #if GB_ZOOM
 // With the picture magnified (applyZoom) the frame rate moves into the bezel
 // left of it: Fit leaves columns 0..25 of the framebuffer visible there. The LCD
-// (FRENS_LCD) shows only the magnified picture, without the bezel, so there it
-// goes into the top left corner of the picture: lcd_draw_line() draws the
-// digits after the pixels of the line.
+// (FRENS_LCD) gets that part once, not with every frame, so there it goes into
+// the top left corner of the picture: lcd_draw_line() draws the digits after the
+// pixels of the line.
 #if FRENS_LCD
 #define FPSLEFTMARGIN_ZOOMED (LEFTMARGIN + 8)
 #else
@@ -135,6 +139,11 @@ static bool resetGame = false;
 #ifndef NORENDER
 #define NORENDER 0 // 0 is render frames in emulation loop
 #endif
+
+// RP2040 with PicoDVI: a picture of the console in memory during a game (startStream)
+#define GB_OWN_PICTURE (FRENS_VIDEO_PICODVI && !FRENS_VIDEO_FB_RUNTIME && !NORENDER)
+#define GB_COLUMNS 160
+#define GB_LINES 144
 
 constexpr uint32_t CPUFreqKHz = CPUKFREQKHZ; // 252000;
 Frens::Video::Line currentLine_{}; // the line being drawn (px: its first pixel)
@@ -159,10 +168,21 @@ void loadoverlay()
         (char *)EmuOverlay_555;
 #endif
     ;
+#if HSTX && HSTX_ZOOM
+    // beside a magnified picture, in place of overlay
+    const side_bezel_t *sideBezel = emu_is_color_game() ? &SideBezelGBC : &SideBezelGB;
+#else
+    const struct side_bezel *sideBezel = nullptr;
+#endif
     int fldIndex;
+    if (settings.flags.borderMode == FrensSettings::NOBORDER)
+    {
+        Frens::clearOverLay();
+        return;
+    }
     if (settings.flags.borderMode == FrensSettings::DEFAULTBORDER)
     {
-        Frens::loadOverLay(nullptr, overlay);
+        Frens::loadOverLay(nullptr, overlay, sideBezel);
         return;
     }
 
@@ -181,11 +201,11 @@ void loadoverlay()
         if (fr != FR_OK)
         {
             printf("Failed to pick random file from %s: %d\n", PATH, fr);
-            Frens::loadOverLay(nullptr, overlay);
+            Frens::loadOverLay(nullptr, overlay, sideBezel);
             return;
         }
     }
-    Frens::loadOverLay(CHOSEN, overlay);
+    Frens::loadOverLay(CHOSEN, overlay, sideBezel);
 }
 #if GB_ZOOM
 // ---------------------------------------------------------------------------
@@ -243,29 +263,32 @@ static void gb_settings_save()
     }
     char text[32];
     int n = snprintf(text, sizeof(text), "zoom=%d\n", zoomChoice);
-    FIL fil;
+    FIL *fil = (FIL *)Frens::f_malloc(sizeof(FIL)); // too large for the stack, below the menu
     UINT bw;
-    if (f_open(&fil, GB_SETTINGS_FILE, FA_WRITE | FA_CREATE_ALWAYS) == FR_OK)
+    if (f_open(fil, GB_SETTINGS_FILE, FA_WRITE | FA_CREATE_ALWAYS) == FR_OK)
     {
-        if (f_write(&fil, text, n, &bw) == FR_OK && bw == (UINT)n)
+        if (f_write(fil, text, n, &bw) == FR_OK && bw == (UINT)n)
         {
             zoomChoiceSaved = zoomChoice;
         }
-        f_close(&fil);
+        f_close(fil);
     }
+    Frens::f_free(fil);
 }
 
 static void gb_settings_load()
 {
-    FIL fil;
+    FIL *fil = (FIL *)Frens::f_malloc(sizeof(FIL));
     char text[128];
     UINT n = 0;
-    if (f_open(&fil, GB_SETTINGS_FILE, FA_READ) != FR_OK)
+    if (f_open(fil, GB_SETTINGS_FILE, FA_READ) != FR_OK)
     {
+        Frens::f_free(fil);
         return;
     }
-    f_read(&fil, text, sizeof(text) - 1, &n);
-    f_close(&fil);
+    f_read(fil, text, sizeof(text) - 1, &n);
+    f_close(fil);
+    Frens::f_free(fil);
     text[n] = 0;
     // By hand rather than with sscanf, which would pull in newlib's scanf and
     // locale: about 20 KB of flash and 364 bytes of SRAM for one digit.
@@ -741,9 +764,9 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
                 // Picture size: UP the next, DOWN the previous
                 zoomChoice = (zoomChoice + ((pushed & UP) ? 1 : ZOOM_CHOICES - 1)) % ZOOM_CHOICES;
                 applyZoom(true);
-                if (settings.flags.displayFrameRate)
+                if (settings.flags.displayFrameRate || HSTX)
                 {
-                    loadoverlay(); // wipe the frame rate digits at their old position
+                    loadoverlay(); // wipe the frame rate digits at their old position; the bezel depends on the size
                 }
             }
 #endif
@@ -753,7 +776,7 @@ void processinput(bool fromMenu, DWORD *pdwPad1, DWORD *pdwPad2, DWORD *pdwSyste
             if (pushed & B)
             {
                 // toggle settings.bordermode between enum values
-                settings.flags.borderMode = (settings.flags.borderMode + 1) % 3; 
+                settings.flags.borderMode = (settings.flags.borderMode + 1) % (FrensSettings::NOBORDER + 1);
                 printf("Border mode: %d\n", settings.flags.borderMode);
                 // FrensSettings::savesettings();
                 loadoverlay();
@@ -898,7 +921,6 @@ int ProcessAfterFrameIsRendered(bool frommenu)
         if (rval == 5) {
            reset = resetGame = true;
         }
-        loadoverlay(); // reload overlay to show any changes
         emu_set_dmg_palette_type((dmg_palette_type_t)settings.flags.dmgLCDPalette); // in case palette was changed, GameBoy Specific
 #if GB_ZOOM
         if (!reset)
@@ -906,9 +928,109 @@ int ProcessAfterFrameIsRendered(bool frommenu)
             applyZoom(true); // back in the game, at the size chosen in the menu
         }
 #endif
+        loadoverlay(); // reload overlay to show any changes; at the size of the game already
     }
     return count;
 }
+
+#if GB_OWN_PICTURE
+// PicoDVI on the RP2040 has no memory for a framebuffer of the whole screen, and a queue of lines
+// is short: when one line comes too late, the rest of the frame is red and the next frame is lost.
+// So during a game core1 takes the lines from this picture of the console
+// (Frens::setLineStreamFill), as in pico-ngpPlus. It is written like a ring: a line may be up to a
+// whole frame ahead of the display. A line that is late after all shows the frame before.
+static WORD *picture;                 // [GB_LINES][GB_COLUMNS], only during a game
+static volatile uint32_t linesShown;  // by core1, all frames together
+static uint32_t frameStart;           // likewise, the first line of the frame being drawn
+#if EMU_FRAME_STATS
+static uint32_t linesLate;
+#endif
+
+// Core1: line of the screen, 320 pixels. dst still holds the line before.
+static void __not_in_flash_func(streamLine)(int line, uint16_t *dst)
+{
+    const unsigned l = line - MARGINTOP;
+    if (l >= GB_LINES)
+    {
+        if (l == GB_LINES || line == 0)
+            for (int i = 0; i < 320; i++)
+                dst[i] = 0;
+        return;
+    }
+    const uint32_t *s = (const uint32_t *)(picture + l * GB_COLUMNS);
+    uint32_t *d = (uint32_t *)(dst + LEFTMARGIN);
+    for (const uint32_t *end = s + GB_COLUMNS / 2; s < end; s += 4, d += 4)
+    {
+        const uint32_t a = s[0], b = s[1], c = s[2], e = s[3];
+        d[0] = a;
+        d[1] = b;
+        d[2] = c;
+        d[3] = e;
+    }
+    linesShown = linesShown + 1;
+    const unsigned row = line - FPSSTART;
+    if (row <= 8) // and the line below the digits, to clear them
+    {
+        const bool digits = settings.flags.displayFrameRate && row < 8;
+        WORD *p = dst + fpsLeftMargin;
+        for (int i = 0; i < 2; i++)
+        {
+            const unsigned slice = digits ? getcharslicefrom8x8font(fpsString[i], row) : 0;
+            for (int bit = 0; bit < 8; bit++, p++)
+            {
+                WORD color = 0;
+                if (digits)
+                {
+                    color = fpsbgcolor;
+                    if (slice >> bit & 1)
+                        color = fpsfgcolor;
+                }
+                *p = color;
+            }
+        }
+    }
+}
+
+static void __attribute__((noinline)) startStream()
+{
+    picture = (WORD *)Frens::f_malloc(GB_COLUMNS * GB_LINES * sizeof(WORD));
+    memset(picture, 0, GB_COLUMNS * GB_LINES * sizeof(WORD));
+    linesShown = 0;
+    frameStart = 0u - GB_LINES;
+    Frens::setLineStreamFill(streamLine);
+    // Core1 waits for a line in the queue. Give it one, the last of a frame, to see the change.
+    Frens::Video::Line out;
+    Frens::Video::lineBegin(out, SCREENHEIGHT - 1);
+    memset(out.px, 0, 320 * sizeof(WORD));
+    Frens::Video::lineEnd(out, SCREENHEIGHT - 1);
+}
+
+// Back to the queue, which the menus use
+static void __attribute__((noinline)) stopStream()
+{
+    if (!picture)
+        return;
+    Frens::setLineStreamFill(nullptr);
+    while (Frens::lineStreamActive())
+        tight_loop_contents();
+    Frens::f_free(picture);
+    picture = nullptr;
+}
+
+// Waits until the display has had this line of the frame before.
+static inline void waitForDisplay(uint32_t line)
+{
+    while ((int32_t)(frameStart + line - linesShown) >= GB_LINES)
+        tight_loop_contents();
+}
+
+static inline void pictureFrame()
+{
+    frameStart += GB_LINES;
+    if ((int32_t)(linesShown - frameStart) > GB_LINES)
+        frameStart = linesShown / GB_LINES * GB_LINES; // more than a frame behind: skip
+}
+#endif
 
 WORD *__not_in_flash_func(dvi_getlinebuffer)(uint_fast8_t line)
 {
@@ -917,6 +1039,13 @@ WORD *__not_in_flash_func(dvi_getlinebuffer)(uint_fast8_t line)
     currentLine_.px = tmpbuffer;
     return tmpbuffer;
 #endif
+#if GB_OWN_PICTURE
+    waitForDisplay(line);
+#if EMU_FRAME_STATS
+    linesLate += (int32_t)(linesShown - (frameStart + line)) > 0;
+#endif
+    return picture + line * GB_COLUMNS;
+#else
     Frens::Video::lineBegin(currentLine_, line + MARGINTOP);
 #if FRENS_LCD_LINES
     // The LCD's line engine hands out the same eight buffers to the menus, which fill all 320
@@ -925,6 +1054,7 @@ WORD *__not_in_flash_func(dvi_getlinebuffer)(uint_fast8_t line)
     __builtin_memset(currentLine_.px + LEFTMARGIN + 160, 0, (LCD_LINES_WIDTH - LEFTMARGIN - 160) * sizeof(WORD));
 #endif
     return currentLine_.px + LEFTMARGIN;
+#endif
 }
 
 /**
@@ -934,7 +1064,7 @@ WORD *__not_in_flash_func(dvi_getlinebuffer)(uint_fast8_t line)
  */
 void __not_in_flash_func(infogb_plot_line)(uint_fast8_t line)
 {
-#if !NORENDER
+#if !NORENDER && !GB_OWN_PICTURE
     int origline = line;
     line += MARGINTOP;
     static uint_fast8_t prevline = MARGINTOP - 1;
@@ -1053,18 +1183,43 @@ static void reportFrameStats(uint32_t emu_us)
     {
         printf("emu frame: avg %lu us, peak %lu us (budget 16667, norender=%d)\n",
                (unsigned long)(acc / n), (unsigned long)peak, NORENDER);
+#if !HSTX && !FRENS_LCD
+        static uint32_t red;
+        printf("red lines: %lu", (unsigned long)(dvi_->getMissedLines() - red)); // of the display, since the last report
+        red = dvi_->getMissedLines();
+#if GB_OWN_PICTURE
+        printf(", late: %lu, shown: %lu", (unsigned long)linesLate, (unsigned long)linesShown);
+        linesLate = 0;
+#endif
+        printf("\n");
+#endif
         acc = peak = n = 0;
     }
 }
 #endif
 
+// The size before the bezel, so that the bezel does not show at another size first. Not part of
+// process(), which is in SRAM.
+static void __attribute__((noinline)) startPicture()
+{
+#if HSTX
+    memset(Frens::Video::fbBase(), 0, SCREENWIDTH * SCREENHEIGHT * sizeof(WORD));
+#endif
+#if GB_ZOOM
+    applyZoom(true);
+#endif
+    loadoverlay();
+#if GB_OWN_PICTURE
+    startStream();
+#endif
+    Frens::PaceFrames60fps(true); // loading took time
+}
+
 void __not_in_flash_func(process)()
 {
     DWORD pdwPad1, pdwPad2, pdwSystem; // have only meaning in menu
     emu_init_lcd();
-#if GB_ZOOM
-    applyZoom(true);
-#endif
+    startPicture();
     while (reset == false)
     {
         Frens::PaceFrames60fps(false);
@@ -1076,12 +1231,21 @@ void __not_in_flash_func(process)()
 #if EMU_FRAME_STATS
         uint32_t emu_t0 = Frens::time_us();
 #endif
+#if GB_OWN_PICTURE
+        pictureFrame();
+#endif
         emu_run_frame();
+#if GB_OWN_PICTURE
+        waitForDisplay(GB_LINES - 1); // keeps the pace of a game that has its LCD off
+#endif
 #if EMU_FRAME_STATS
         reportFrameStats((uint32_t)(Frens::time_us() - emu_t0));
 #endif
         ProcessAfterFrameIsRendered(false);
     }
+#if GB_OWN_PICTURE
+    stopStream();
+#endif
 #if GB_ZOOM
     applyZoom(false);   // the rom browser draws at the normal layout
     gb_settings_save(); // a size chosen with START+UP/DOWN
@@ -1143,6 +1307,14 @@ int main()
     {
         if (strlen(selectedRom) == 0 || reset == true)
         {
+            // Free the previous game before the menu lists the directory: the list leaves out games that
+            // do not fit in the free PSRAM, which would be the 4 MB game that was just played.
+            // Without PSRAM this is an address in flash.
+            if (Frens::isPsramEnabled())
+            {
+                Frens::f_free((void *)ROM_FILE_ADDR);
+                ROM_FILE_ADDR = 0;
+            }
 #if PICO_RP2350
             menu("Pico-PeanutGB", ErrorMessage, isFatalError, showSplash, ".gb .gbc", selectedRom); 
 #else
@@ -1157,7 +1329,6 @@ int main()
             resetGame = false;
             // EXT_AUDIO_MUTE_INTERNAL_SPEAKER(settings.flags.fruitJamEnableInternalSpeaker == 0);
             Frens::setVolume(settings.volumeLevel);
-            loadoverlay(); // load default overlay
             emu_set_dmg_palette_type((dmg_palette_type_t)settings.flags.dmgLCDPalette);
             uint8_t *rom = reinterpret_cast<unsigned char *>(ROM_FILE_ADDR);
             if (startemulation(rom, romName, GAMESAVEDIR, ErrorMessage, HSTX))

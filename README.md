@@ -13,6 +13,27 @@ Put your DMG Game Boy (.gb) or Game Boy Color (.gbc) rom files,  and optional [m
 > The emulator runs best on the Raspberry Pi Pico 2. Some Game Boy Color games have image and sound glitches.
 > Releases for the original Raspberry Pi Pico (RP2040) are available again, but with real limitations — see [Running on the Raspberry Pi Pico (RP2040)](#running-on-the-raspberry-pi-pico-rp2040).
 
+## Screenshots
+
+Boards with an RP2350 have a [graphical menu](#graphical-menu-rp2350), boards with an RP2040 have a text menu.
+
+| RP2040 | RP2350 |
+|:--:|:--:|
+| <img src="assets/screenshots/list_rp2040.png" width="400" alt="RP2040: the list of games as text, with Super Mario Land selected"> | <img src="assets/screenshots/list_rp2350.png" width="400" alt="RP2350: the list of games, with the box art and details of Super Mario Land beside it"> |
+| Game list | Game list with box art |
+| <img src="assets/screenshots/settings_rp2040.png" width="400" alt="RP2040: the settings menu during a game"> | <img src="assets/screenshots/settings_rp2350.png" width="400" alt="RP2350: the settings menu over a running game"> |
+| Settings during a game | Settings over the running game |
+| <img src="assets/screenshots/splash_rp2040.png" width="400" alt="RP2040: the splash screen with the credits"> | <img src="assets/screenshots/splash_rp2350.png" width="400" alt="RP2350: the splash screen, with games playing on two handhelds"> |
+| Splash screen | Splash screen |
+
+## Getting started
+
+1. **Choose a configuration.** The possible configurations are listed under [Hardware](#hardware), each with a link to its setup instructions. The RP2350 boards play Game Boy and Game Boy Color games, the RP2040 boards Game Boy games only.
+2. **Flash the emulator.** Download the `.uf2` for your configuration from the [Releases](https://github.com/PicoPlus-devel/pico-peanutGB/releases/latest) page; the table at the end of that page gives the file name for each board. Hold BOOTSEL, connect the board over USB, and copy the `.uf2` onto the `RP2350` drive that appears; on an RP2040 board, the drive is named `RPI-RP2`.
+3. **Prepare the SD card.** Format a microSD card as FAT32 (recommended) or exFAT and copy the games (`.gb`, `.gbc`) to `/roms/GB`. Subfolders are supported. The games are not part of this project, and holding the rights to them is the user's responsibility.
+4. **Add metadata (optional).** The metadata pack adds box art and information about the games; see [Using metadata](#using-metadata).
+5. **Play.** Insert the card, connect a controller and power on the board. In the menu, **UP** and **DOWN** choose a game, **A** starts it, **START** shows information about it, and **SELECT** opens the settings menu. During a game, **SELECT** + **START** opens the settings menu, which also has the entry to quit the game. Quit the game before switching off the board: saves are written to the SD card at that moment.
+
 ## System requirements - What do you need?
 
 > [!NOTE]
@@ -64,7 +85,7 @@ The binary specific for your config and optional PCB gerber files can be downloa
 
 The [Adafruit Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) is a 320x240 display that plugs onto the Fruit Jam and is used instead of a monitor. There is no HDMI output. Flash `PicoPeanutGB_AdafruitFruitJamTouchDeck_arm_piousb.uf2` instead of the Fruit Jam binary.
 
-- Games start at **Fit**, where HDMI boards start at Normal. **Picture size** sets the size as on HDMI, scaled to the smaller display: **Normal** shows the game at its original size with the border around it, **3x** at 1.5 times its size and **Fit** at the full height of the display. **DEFAULT** in the settings menu selects Fit. A size once chosen is saved on the SD card and also applies when the card is used in an HDMI board. An enlarged picture is shown without the border around it, and the frame rate is then shown in the top left corner of the game picture.
+- Games start at **Fit**, where HDMI boards start at Normal. **Picture size** sets the size as on HDMI, scaled to the smaller display: **Normal** shows the game at its original size with the border around it, **3x** at 1.5 times its size and **Fit** at the full height of the display. **DEFAULT** in the settings menu selects Fit. A size once chosen is saved on the SD card and also applies when the card is used in an HDMI board. Beside an enlarged picture the display shows a narrow bezel: the artwork of the game's own bezel, or the front of a Game Boy or Game Boy Color. The frame rate is then shown in the top left corner of the game picture.
 - Screen Mode, Scanline Type, Display Mode, External Audio and Overscan fix in menu are not offered: the display has no scanlines and no overscan, and sound always comes from the speaker or the headphone jack of the Fruit Jam. SELECT + UP/DOWN has no effect.
 - The touch screen and the buttons of the Touch Deck are not used.
 - The USB-C port of the Fruit Jam appears on a computer as a serial port that carries the emulator's log messages, and in [USB drive mode](#usb-drive-mode) also as a drive.
@@ -185,12 +206,11 @@ are refused when you start them, with a message in the menu. Cartridges that are
 Game Boy Color *enhanced* but still run on an original Game Boy work fine, in
 their Game Boy (DMG) form.
 
-**Some games still flicker.** The video pipeline has no framebuffer on RP2040:
-the emulator hands finished scanlines to the display one at a time and has to
-keep pace with it. Quiet scenes have room to spare, but busy ones — lots of
-sprites, or scrolling with a window layer — can miss the deadline, which shows
-up as brief red bands. It is not harmful and the picture recovers on its own,
-but it is visible. How often depends entirely on the game and the scene.
+**Some games can be a little slower in busy scenes.** The emulator keeps one
+picture of the game in memory, so a frame that takes too long no longer disturbs
+the display. When many frames in a row take too long, for example with lots of
+sprites or a window layer, the game slows down slightly, or a few lines of the
+picture are one frame old.
 
 Everything else behaves as it does on the Pico 2: sound, save games, borders,
 palettes, the menu and the settings screen are all unchanged.
@@ -234,9 +254,27 @@ In a game, Button1 is the Game Boy's B and Button2 its A. With the **Button Layo
 - Button1 : Back to parent folder.
 - Button3 : Open the [recently played list](#recently-played-games).
 - START: Show metadata and box art (when available). 
-- SELECT: Opens a setting menu. Here you can change settings like screen mode, scanlines, framerate display, menu colors, the overscan fix for the menus, [USB drive mode](#usb-drive-mode) and other board specific settings. Settings can also be changed in-game by pressing some button combinations as explained below. The settings menu can also be opened in-game.
+- SELECT: Opens a setting menu. Here you can change settings like screen mode, scanlines, framerate display, the colors of the menu, the overscan fix for the menus, [USB drive mode](#usb-drive-mode) and other board specific settings. Settings can also be changed in-game by pressing some button combinations as explained below. The settings menu can also be opened in-game.
 
-**Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. The color palette is shown only while one of the two menu color entries is selected, which leaves room for more entries on one page. In the settings menu, press SELECT on any setting to jump straight to the SAVE/CANCEL/DEFAULT row. Changes are only applied when **SAVE** is selected.
+**Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. On RP2040 boards the color palette is shown only while one of the two menu color entries is selected, which leaves room for more entries on one page. In the text menu of RP2040 boards, SELECT on any setting jumps straight to the SAVE/CANCEL/DEFAULT row, and changes are only applied when **SAVE** is selected. The [graphical menu](#graphical-menu-rp2350) saves them when the settings are closed.
+
+**Reboot** in the settings menu restarts the board. During a game the button must be pressed twice, because progress that has not been saved is lost. The entry is not present when running under pico-bootLoader, where **Return to boot loader** does the same.
+
+**System info** in the settings menu, on RP2350 boards with the graphical menu, shows the version, the board the program was built for (its name and `HW_CONFIG` number), a QR code that links to this repository, and the available space and size of the SD card, the flash memory, the internal SRAM and, when it is fitted, PSRAM. The available flash memory is the room for a game, whether or not a game is stored there.
+
+### Graphical menu (RP2350)
+
+![The graphical menu: list of games, game information, settings during a game and splash screen](assets/screenshots/menu.png)
+
+On RP2350 boards the menu is graphical. RP2040 boards have a text menu with the same functions and the same buttons.
+
+- The list shows the box art and details of the selected game. This requires the [metadata pack](#using-metadata); without it a QR code with the download link of the pack is shown. With **Box art in list** in the settings menu turned off, the list uses the full width of the screen; START still shows the game information.
+- The settings, the screens opened from them and messages open in a panel. During a game, the game remains visible around and through the panel. The palette for Game Boy games (**DMG Palette**), the **Border** and the **Picture size** are listed under *Emulator specific*.
+- Changed settings are saved when the settings are closed, also when that is done with an entry such as *Quit game*. **UNDO** takes back the changes made since the settings were opened, and **DEFAULT** restores the default values; SELECT goes to these two buttons. A change that restarts the board asks for confirmation first.
+- The colors are selected with **Theme** in the settings menu: *Dark*, *Light* or *NES grey*. RP2040 boards have *Menu Font Color* and *Menu Font Back Color* instead.
+- The picture of the splash screen shows games playing on both Game Boys: the title screens and a few seconds of the games, repeated for as long as the splash screen is shown.
+- A short tune is played with the splash screen, and the line under the title ends in a firework on its last chord. After that the title changes color. The menu then opens as a circle from the firework. On HDMI and DVI the tune starts 4 seconds after the video signal, because a monitor needs a few seconds before it shows a picture. Any button closes the splash screen and ends the tune. The tune can be turned off with **Startup tune** in the settings menu.
+- With **Button clicks** in the settings menu, a short click is heard when a button is pressed in the menu. It is off by default.
 
 ## Recently played games
 
@@ -296,7 +334,7 @@ On the Fruit Jam with the [Touch Deck](#fruit-jam-touch-deck) (HW_CONFIG 19), th
 - SELECT + Button1: When metadata pack is installed on SDcard: Toggle between default bezel, random bezel or themed bezel. (according to the selected rom)
 - START + Button1: When playing a DMG Game, toggle between green, color and greyscale palette.
 - START + Button2 : Toggle framerate display
-- **Boards with HSTX video and the Fruit Jam Touch Deck only**: START + UP/START + DOWN: Cycle the picture size between Normal, 3x and Fit (fills the height of the screen). The size can also be set under Picture size in the settings menu.
+- **Boards with HSTX video, the Fruit Jam Touch Deck and the PicoPocket with a Pico 2 only**: START + UP/START + DOWN: Cycle the picture size between Normal, 3x and Fit (fills the height of the screen). The size can also be set under Picture size in the settings menu. At 3x and Fit a narrow bezel is shown beside the game: the artwork of the game's own bezel, or the front of a Game Boy or Game Boy Color.
 - **Pimoroni Pico DV Demo Base only**: SELECT + LEFT: Switch audio output to the connected speakers on the line-out jack of the Pimoroni Pico DV Demo Base. The speaker setting will be remembered when the emulator is restarted.
 - **Fruit Jam, Olimex RP2040-PICO-PC and PicoPocket**: START + LEFT/RIGHT: Adjust the volume of the speaker or audio jack. *Volume* in the settings menu sets it as well; a short tune plays while it is selected.
 - **Fruit Jam Only** 
@@ -314,21 +352,33 @@ On the Fruit Jam with the [Touch Deck](#fruit-jam-touch-deck) (HW_CONFIG 19), th
 
 ## Using metadata.
 
-<img width="640" height="360" alt="image" src="https://github.com/user-attachments/assets/f6aeb7cd-702b-4064-a69c-e8de36dcb6be" />
+| RP2040 | RP2350 |
+|:--:|:--:|
+| <img src="assets/screenshots/info_rp2040.png" width="400" alt="RP2040: box art, details and the start of the description of Super Mario Land"> | <img src="assets/screenshots/info_rp2350.png" width="400" alt="RP2350: box art, details and the description of Super Mario Land"> |
+| Information screen | Information screen with a description that scrolls |
 
 Download the metadata pack from the [releases page](https://github.com/PicoPlus-devel/pico-peanutGB/releases/latest/download/GBMetadata.zip) It contains box art, game info and themed borders/bezels for many games. The metadata is used in the menu to show box art and game info when a rom is selected.  When the screensaver is started, random box art is shown. When in-game, themed borders/bezels are shown around the game screen.
 - Download pack [here](https://github.com/PicoPlus-devel/pico-peanutGB/releases/latest/download/GBMetadata.zip).  
-  - Extract the zip contents to the **root of the SD card**.  
+  - Extract the zip contents to the **root of the SD card**. Use a card reader for this: the pack consists of thousands of small files, and copying them in [USB drive mode](#usb-drive-mode) takes a very long time.  
   - In the menu:  
     - Highlight a game and press **START** → show cover art and metadata.  
-    - Press **SELECT** → show full game description.  
+    - The full description: on RP2350 boards UP/DOWN scrolls it by a line and LEFT/RIGHT by a page, on RP2040 boards **SELECT** shows it.
     - Press **Button1** → return to menu.  
     - Press **START** or **Button2** → start the game.
-  - In-game toggle between different border modes: **SELECT** + **Button1**
+  - On RP2350 boards the menu keeps the checksums of the games it has read in `/Metadata/GB/romcrc.dat` (64.5 KB), so a game is read only once. The file can be deleted at any time; it is then created again.
+  - In-game toggle between different border modes: **SELECT** + **Button1**. The setting **Border** in the settings menu has the same choices: the default Super Game Boy border, a random one, **Game-Specific** or **Off** (no border).
 
 | Super Gameboy Default | Super Gameboy Random | Game-Specific |
 | ------- | ------ | ------ |
-| <img width="320" height="180" alt="image" src="https://github.com/user-attachments/assets/8d15a58f-9343-47ea-b940-58784d7a6071" /> | <img width="320" height="180" alt="image" src="https://github.com/user-attachments/assets/a6ed915f-315e-4813-8803-5b7e21bb041e" />  | <img width="320" height="180" alt="image" src="https://github.com/user-attachments/assets/ed6fbd45-ef3d-4339-8f95-3092da6e8f95" />  |
+| <img width="320" height="180" alt="image" src="https://github.com/user-attachments/assets/8d15a58f-9343-47ea-b940-58784d7a6071" /> | <img width="320" height="180" alt="image" src="https://github.com/user-attachments/assets/a6ed915f-315e-4813-8803-5b7e21bb041e" />  | <img src="assets/screenshots/bezel_gb.png" width="240" alt="Super Mario Land for the Game Boy with its bezel">  |
+
+With *Game-Specific*, the picture is shown in the screen of a Game Boy or a Game Boy Color, with the artwork and the logo of the game around it:
+
+| Game Boy | Game Boy Color |
+| -------- | -------------- |
+| <img src="assets/screenshots/bezel_gb.png" width="320" alt="Super Mario Land for the Game Boy with its bezel"> | <img src="assets/screenshots/bezel_gbc.png" width="320" alt="Shantae for the Game Boy Color with its bezel"> |
+
+These bezels are made by `tools/mkbezels.py`, from the sources listed under [Credits](#credits). A description is at the top of that file.
 
   - In-game playing a DMG Game Boy game only. (Not Gameboy color). Toggle between Green, Color and greyscale palette: **START** + **Button1**
 
@@ -371,7 +421,9 @@ This emulator is other people's work brought together on a Pico.
 
 - The **PicoNES PCB** was designed by **John Edgar Park** ([@johnedgarpark](https://twitter.com/johnedgarpark)).
 - The **PicoNES Mini** and **PicoNES Micro** PCBs, and the 3D-printed cases for all of them, were designed by **Gavin Knight** ([DynaMight1124](https://github.com/DynaMight1124)).
-- The [metadata pack](#using-metadata) — the box art, game info and themed borders/bezels on the SD card — was put together by **Gavin Knight** ([DynaMight1124](https://github.com/DynaMight1124)).
+- The [metadata pack](#using-metadata) — the box art, game info and themed borders/bezels on the SD card — was put together by **Gavin Knight** ([DynaMight1124](https://github.com/DynaMight1124)). The bezels were renewed for v0.19.
+- The bezels beside an enlarged picture (`assets/SideBezel*.png`) come from the [borders for Retro-Go](https://github.com/DynaMight1124/retro-go-covers/releases/tag/borders), put together by **Gavin Knight** from the bezels of [drkhrse](https://github.com/drkhrse/drkhrse_miyoo_bezels) and [mugwomp93](https://github.com/mugwomp93/muOS_Customization).
+- The artwork of the bezels in the metadata pack comes from [The Bezel Project](https://github.com/thebezelproject). The logos on them, and the box art used for a few of them, come from [libretro-thumbnails](https://github.com/libretro-thumbnails). The names and checksums of the games come from [No-Intro](https://no-intro.org/) by way of [libretro-database](https://github.com/libretro/libretro-database).
 - **Murmulator M1 and M2** support was contributed by [@javavi](https://github.com/javavi).
 - **Olimex RP2040-PICO-PC** support, including sound through its audio jack, was contributed by [DnCraptor](https://github.com/DnCraptor).
 - **Pico Computer 3** support was contributed by [@javavi](https://github.com/javavi).
@@ -381,4 +433,4 @@ This emulator is other people's work brought together on a Pico.
 
 - **PicoPeanutGB** — the port to the Pico, the menu, the settings screen and the board support — is by **Frank Hoedemakers** ([@fhoedemakers](https://github.com/fhoedemakers)).
 - The menu, settings, controller handling and board configurations are shared with [pico-infonesPlus](https://github.com/PicoPlus-devel/pico-infonesPlus) and the other emulators in the family through [pico_shared](https://github.com/PicoPlus-devel/pico_shared).
-- Part of the code and documentation was written with the assistance of **[Claude Code](https://claude.com/claude-code)**, Anthropic's agentic coding tool.
+- Part of the code and documentation, including the graphical menu with the picture and the tune of its splash screen, and the tool that makes the bezels of the metadata pack, was written with the assistance of **[Claude Code](https://claude.com/claude-code)**, Anthropic's agentic coding tool.

@@ -49,6 +49,7 @@ extern "C" {
 int  startemulation(uint8_t *rom, char *romname, const char *savedir, char *errormessage, int USEHSTX);
 void stopemulation(char *romname, const char *savedir);
 void emu_init_lcd();
+int emu_is_color_game(void);
 void emu_run_frame();
 void emu_set_gamepad(uint8_t joypad);
 void emu_set_dmg_palette_type(dmg_palette_type_t palette_type); 

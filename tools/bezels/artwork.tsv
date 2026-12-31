@@ -1,0 +1,1668 @@
+# How the artwork of The Bezel Project is used, for artwork that is not simply used from the top on both sides.
+# artwork: its system and name, or the CRC of a game that has none there (the bezel of the old pack is used then)
+# side: - both sides as they are; L or R that side twice, mirrored; box: a part of the box art instead
+# left, right: the row (of 1080) from which each side is used, below the logo in the artwork
+# soft: the part below the screen is softened, because lettering would show mirrored there
+# artwork	side	left	right	soft
+15726D8C	L	0	0	-
+4400496D	R	0	0	-
+D4255616	-	70	0	-
+GB/3 Choume no Tama - Tama and Friends - 3 Choume Obake Panic!! (Japan)	-	114	0	-
+GB/3-pun Yosou - Umaban Club (Japan)	-	150	0	-
+GB/4-in-1 Fun Pak (Japan)	-	136	0	-
+GB/4-in-1 Fun Pak (USA, Europe)	-	136	0	-
+GB/4-in-1 Funpak - Volume II (USA, Europe)	-	102	0	-
+GB/A-mazing Tater (USA)	-	138	0	-
+GB/Aa Harimanada (Japan)	-	0	156	-
+GB/Addams Family, The (Europe) (En,Fr,De)	-	156	0	-
+GB/Addams Family, The (Japan)	-	156	0	-
+GB/Addams Family, The (USA)	-	156	0	-
+GB/Addams Family, The - Pugsley's Scavenger Hunt (USA, Europe)	-	138	0	-
+GB/Adventure Island (USA, Europe)	-	114	0	-
+GB/Adventure Island II - Aliens in Paradise (USA, Europe)	-	114	0	-
+GB/Adventures of Lolo (Europe) (SGB Enhanced)	-	144	0	-
+GB/Adventures of Rocky and Bullwinkle and Friends, The (USA)	-	186	0	-
+GB/Adventures of Star Saver, The (USA, Europe)	-	90	0	-
+GB/Aerostar (USA, Europe)	-	72	0	-
+GB/After Burst (Japan)	-	72	0	-
+GB/Agro Soar (Australia)	-	162	0	-
+GB/Akazukin Chacha (Japan) (SGB Enhanced)	-	84	0	-
+GB/Akumajou Dracula - Shikkoku Taru Zensoukyoku - Dark Night Prelude (Japan) (SGB Enhanced)	-	162	0	-
+GB/Akumajou Special - Boku Dracula-kun (Japan)	-	181	190	-
+GB/Aladdin (Europe) (SGB Enhanced)	-	102	0	-
+GB/Aladdin (Europe) (Sample) (SGB Enhanced)	-	102	0	-
+GB/Aladdin (USA) (SGB Enhanced)	-	102	0	-
+GB/Aladdin (World) (Disney Classic Games) (SGB Enhanced)	-	102	0	-
+GB/Alfred Chicken (Europe)	-	136	190	-
+GB/Alfred Chicken (Europe) (Beta)	-	136	190	-
+GB/Alfred Chicken (USA)	-	136	190	-
+GB/Alien 3 (USA, Europe)	-	0	84	-
+GB/Alien Olympics (Europe)	-	190	0	-
+GB/Alien vs Predator (Japan)	-	156	126	-
+GB/Alien vs Predator - The Last of His Clan (USA)	-	136	0	-
+GB/All-Star Baseball 99 (USA)	-	186	0	-
+GB/Alleyway (World)	-	90	0	-
+GB/Altered Space - A 3-D Alien Adventure (Europe)	-	90	0	-
+GB/Altered Space - A 3-D Alien Adventure (USA)	-	90	0	-
+GB/Amazing Penguin (USA, Europe)	-	198	0	-
+GB/Amazing Penguin (World) (Limited Run Games)	-	198	0	-
+GB/Amazing Spider-Man, The (USA, Europe)	-	126	0	-
+GB/America Oudan Ultra Quiz (Japan)	-	126	0	-
+GB/America Oudan Ultra Quiz Part 2 (Japan)	-	136	0	-
+GB/America Oudan Ultra Quiz Part 2 (Japan) (Rev 1)	-	136	0	-
+GB/America Oudan Ultra Quiz Part 3 - Champion Taikai (Japan)	-	136	0	-
+GB/America Oudan Ultra Quiz Part 4 (Japan)	-	136	0	-
+GB/Amida (Japan)	-	136	0	-
+GB/Animal Breeder (Japan) (SGB Enhanced)	-	162	0	-
+GB/Animal Breeder 2 (Japan) (SGB Enhanced)	-	204	0	-
+GB/Animaniacs (Europe) (SGB Enhanced)	R	0	0	-
+GB/Animaniacs (USA) (SGB Enhanced)	R	0	0	-
+GB/Another Bible (Japan) (SGB Enhanced)	-	78	0	-
+GB/Aoki Densetsu Shoot! (Japan) (SGB Enhanced)	-	90	0	-
+GB/Aretha (Japan)	-	132	0	-
+GB/Aretha II (Japan)	-	174	0	-
+GB/Aretha III (Japan)	-	0	174	-
+GB/Asmik-kun World 2 (Japan)	-	138	0	-
+GB/Astro Rabby (Japan)	-	136	0	-
+GB/Ayakashi no Shiro (Japan)	-	204	0	-
+GB/B.C. Kid (Europe)	-	181	136	-
+GB/B.C. Kid 2 (Europe) (SGB Enhanced)	-	181	190	-
+GB/Bakenou TV '94 (Japan) (SGB Enhanced)	-	136	0	-
+GB/Bakenou V3 (Japan)	-	210	0	-
+GB/Bakuchou Retrieve Master (Japan) (SGB Enhanced)	-	162	0	-
+GB/Bakuchou Retsuden Shou - Hyper Fishing (Japan) (SGB Enhanced)	-	162	0	-
+GB/Bakuretsu Senshi Warrior (Japan)	-	150	0	-
+GB/Banishing Racer (Japan)	-	0	204	-
+GB/Bart no Survival Camp (Japan)	-	96	0	-
+GB/Baseball Kids (Japan)	-	0	190	-
+GB/Bass Fishing Tatsujin Techou (Japan)	-	162	0	-
+GB/Battle Crusher (Japan) (SGB Enhanced)	-	156	0	-
+GB/Battle Dodge Ball (Japan)	-	126	0	-
+GB/Battle Pingpong (Japan)	-	168	0	-
+GB/Battle Space (Japan)	-	138	0	-
+GB/Battle of Kingdom (Japan)	-	174	0	-
+GB/BattleCity (Japan)	-	108	0	-
+GB/Beavis and Butt-Head (USA, Europe)	-	108	0	-
+GB/Beethoven (Europe) (SGB Enhanced)	R	102	102	-
+GB/Beetlejuice (USA)	-	136	0	-
+GB/Best of the Best - Championship Karate (Europe)	L	0	0	-
+GB/Best of the Best - Championship Karate (USA)	L	0	0	-
+GB/Bikkuri Nekketsu Shin Kiroku! - Dokodemo Kin Medal (Japan)	-	180	0	-
+GB/Bill & Ted's Excellent Game Boy Adventure - A Bogus Journey! (USA, Europe)	-	144	0	-
+GB/Bill & Ted's Excellent Portable Adventure - A Bogus Journey! (World) (Retro Collection)	-	144	0	-
+GB/Bill Elliott's NASCAR Fast Tracks (USA)	-	108	0	-
+GB/Bionic Battler (USA)	-	114	0	-
+GB/Bionic Commando (Europe)	-	72	0	-
+GB/Bionic Commando (Japan)	-	72	0	-
+GB/Bionic Commando (USA)	-	72	0	-
+GB/Bishoujo Senshi Sailor Moon (Japan)	-	156	0	-
+GB/Bishoujo Senshi Sailor Moon R (Japan)	-	0	180	-
+GB/Black Bass - Lure Fishing (USA)	-	204	0	-
+GB/Blades of Steel (Europe)	-	0	126	-
+GB/Blades of Steel (USA)	-	0	126	-
+GB/Blaster Master Boy (USA)	-	120	0	-
+GB/Blaster Master Jr. (Europe)	-	0	144	-
+GB/Block Kuzushi GB (Japan) (SGB Enhanced)	-	120	0	-
+GB/Blodia (Japan)	-	84	0	-
+GB/Blues Brothers, The (USA, Europe)	-	136	0	-
+GB/Blues Brothers, The - Jukebox Adventure (Europe)	-	168	0	-
+GB/Bo Jackson - Two Games in One (USA)	-	108	0	-
+GB/Bomber Boy (Japan)	-	162	0	-
+GB/Bomber King - Scenario 2 (Japan)	-	0	144	-
+GB/Bomberman Collection (Japan) (SGB Enhanced)	-	0	136	-
+GB/Bomberman GB 3 (Japan) (SGB Enhanced)	-	150	0	-
+GB/Booby Boys (Japan)	-	162	0	-
+GB/Bouken! Puzzle Road (Japan)	-	0	156	-
+GB/Boxing (Japan)	-	102	0	-
+GB/Bubble Bobble Junior (Japan)	-	150	0	-
+GB/Bugs Bunny Collection (Japan) (Rev 1) (SGB Enhanced)	-	0	138	-
+GB/Bugs Bunny Collection (Japan) (SGB Enhanced)	-	0	138	-
+GB/Burai Senshi Deluxe (Japan)	-	192	0	-
+GB/Burning Paper (Japan)	-	126	0	-
+GB/Cadillac II (Japan)	-	0	136	-
+GB/Captain Tsubasa J - Zenkoku Seiha e no Chousen (Japan) (SGB Enhanced)	-	120	0	-
+GB/Captain Tsubasa VS (Japan)	-	90	0	-
+GB/Card Game (Japan)	-	136	0	-
+GB/Cave Noire (Japan)	-	136	0	-
+GB/Chachamaru Boukenki 3 - Abyss no Tou (Japan)	-	108	0	-
+GB/Chachamaru Panic (Japan)	-	0	120	-
+GB/Chalvo 55 - Super Puzzle Action (Japan)	-	138	0	-
+GB/Chibi Maruko-chan - Maruko Deluxe Theater (Japan) (SGB Enhanced)	-	144	0	-
+GB/Chibi Maruko-chan - Okozukai Daisakusen! (Japan)	-	126	0	-
+GB/Chibi Maruko-chan 2 - Deluxe Maruko World (Japan)	-	102	0	-
+GB/Chibi Maruko-chan 3 - Mezase! Game Taishou no Maki (Japan)	-	0	132	-
+GB/Chibi Maruko-chan 4 - Kore ga Nihon Da yo! Ouji-sama (Japan)	-	126	0	-
+GB/Chiki Chiki Machine Mou Race (Japan)	-	132	0	-
+GB/Chiki Chiki Tengoku (Japan)	-	108	0	-
+GB/Chikyuu Kaihou Gun ZAS (Japan) (En)	-	132	0	-
+GB/Choplifter II (Japan)	R	0	0	-
+GB/Chou Mashin Eiyuu Den Wataru - Mazekko Monster (Japan) (SGB Enhanced)	-	150	0	-
+GB/Chou Mashin Eiyuu Den Wataru - Mazekko Monster 2 (Japan) (SGB Enhanced)	-	132	0	-
+GB/Chousoku Spinner (Japan) (SGB Enhanced)	-	0	66	-
+GB/Collection Pocket (Japan) (SGB Enhanced)	-	132	0	-
+GB/Crayon Shin-chan - Ora no Gokigen Collection (Japan) (SGB Enhanced)	-	102	0	-
+GB/Crayon Shin-chan - Ora to Shiro wa Otomodachi Da yo (Japan)	-	102	0	-
+GB/Crayon Shin-chan 2 - Ora to Wanpaku Gokko Dazo (Japan)	-	102	0	-
+GB/Crayon Shin-chan 3 - Ora no Gokigen Athletic (Japan)	-	102	0	-
+GB/Crayon Shin-chan 4 - Ora no Itazura Daihenshin (Japan) (SGB Enhanced)	-	102	0	-
+GB/Cult Jump (Japan)	-	136	0	-
+GB/Cult Master - Ultraman ni Miserarete (Japan)	-	132	0	-
+GB/DX Bakenou Z (Japan)	R	0	0	-
+GB/DX Bakenou Z (Japan) (Rev 1)	R	0	0	-
+GB/Dai-2-ji Super Robot Taisen G (Japan) (SGB Enhanced)	-	126	0	-
+GB/Daikaijuu Monogatari - The Miracle of the Zone (Japan) (SGB Enhanced)	-	0	114	-
+GB/Daiku no Gen-san - Ghost Building Company (Japan)	L	0	0	-
+GB/Daiku no Gen-san - Robot Teikoku no Yabou (Japan)	-	198	0	-
+GB/Daisenryaku (Japan)	-	102	0	-
+GB/Dennis (Europe)	R	190	190	-
+GB/Dino Breeder (Japan) (Rev 1) (SGB Enhanced)	-	102	0	-
+GB/Dino Breeder (Japan) (SGB Enhanced)	-	102	0	-
+GB/Dino Breeder 2 (Japan) (SGB Enhanced)	-	136	0	-
+GB/Dirty Racing (Japan)	-	108	0	-
+GB/Dodge Boy (Japan)	-	114	0	-
+GB/Doraemon - Taiketsu HimitsuDougu!! (Japan)	-	120	0	-
+GB/Doraemon 2 - Animal Planet Densetsu (Japan)	-	102	0	-
+GB/Doraemon Kart (Japan) (SGB Enhanced)	-	84	0	-
+GB/Doraemon no Study Boy 1 - Shou 1 Kokugo Kanji (Japan)	-	0	138	-
+GB/Doraemon no Study Boy 2 - Shou 1 Sansuu Keisan (Japan)	-	132	0	-
+GB/Doraemon no Study Boy 3 - Ku Ku Master (Japan)	-	132	0	-
+GB/Doraemon no Study Boy 4 - Shou ni Kokugo Kanji (Japan)	-	132	0	-
+GB/Double Yakuman (Japan)	-	126	0	-
+GB/Double Yakuman II (Japan)	-	132	0	-
+GB/Double Yakuman Jr. (Japan)	-	132	0	-
+GB/Downtown - Nekketsu Koushinkyoku - Dokodemo Daiundoukai (Japan)	-	84	0	-
+GB/Downtown Special - Kunio-kun no Jidaigeki Da yo Zenin Shuugou! (Japan)	-	138	0	-
+GB/Dracula Densetsu (Japan)	-	0	120	-
+GB/Dracula Densetsu (Japan) (Castlevania Anniversary Collection)	-	0	120	-
+GB/Dracula Densetsu II (Japan)	-	114	0	-
+GB/Dracula Densetsu II (Japan) (Castlevania Anniversary Collection)	-	114	0	-
+GB/Dragon Ball Z - Gokuu Gekitouden (Japan) (SGB Enhanced)	-	132	0	-
+GB/Dragon Ball Z - Gokuu Hishouden (Japan) (SGB Enhanced)	-	0	138	-
+GB/Dragon Slayer Gaiden - Nemuri no Oukan (Japan)	-	138	0	-
+GB/Dragon Slayer I (Japan)	-	138	0	-
+GB/Dragon Tail (Japan)	-	136	0	-
+GB/Druaga no Tou (Japan)	-	138	0	-
+GB/Dungeon Land (Japan)	-	138	0	-
+GB/F-1 Spirit (Japan)	-	132	0	-
+GB/F-15 Strike Eagle (USA, Europe)	L	0	0	-
+GB/F1 Boy (Japan)	-	126	0	-
+GB/F1 Pole Position (USA, Europe)	R	0	0	-
+GB/FIFA - Road to World Cup 98 (Europe) (Rev 1) (SGB Enhanced)	-	168	0	-
+GB/FIFA - Road to World Cup 98 (Europe) (SGB Enhanced)	-	168	0	-
+GB/FIFA International Soccer (USA, Europe) (En,Fr,De,Es) (SGB Enhanced)	-	0	96	-
+GB/FIFA Soccer 96 (USA, Europe) (En,Fr,De,Es) (SGB Enhanced)	-	102	0	-
+GB/FIFA Soccer 97 (USA, Europe) (SGB Enhanced)	-	66	0	-
+GB/Faceball 2000 (USA)	R	90	90	-
+GB/Family Jockey (Japan)	-	126	0	-
+GB/Famista (Japan)	-	136	0	-
+GB/Famista 2 (Japan)	-	132	0	-
+GB/Famista 3 (Japan)	-	132	0	-
+GB/Fastest Lap (Japan) (En)	R	0	0	-
+GB/Fastest Lap (USA)	R	0	0	-
+GB/Felix the Cat (USA, Europe)	L	0	0	-
+GB/Ferrari (Japan)	-	136	0	-
+GB/Ferrari Grand Prix Challenge (USA, Europe)	-	200	200	-
+GB/Fidgetts, The (USA, Europe) (En,Fr,De,Es,It,Nl,Sv)	-	96	0	-
+GB/Fighting Simulator 2 in 1 - Flying Warriors (USA, Europe)	-	120	0	-
+GB/Final Fantasy Adventure (USA)	-	0	136	-
+GB/Final Fantasy Adventure (World) (Collection of Mana)	-	0	136	-
+GB/Final Fantasy Legend II (USA)	-	162	0	-
+GB/Final Fantasy Legend II (World) (Collection of SaGa)	-	162	0	-
+GB/Final Fantasy Legend III (USA)	-	174	0	-
+GB/Final Fantasy Legend III (World) (Collection of SaGa)	-	174	0	-
+GB/Final Fantasy Legend, The (USA)	-	180	0	-
+GB/Final Fantasy Legend, The (World) (Collection of SaGa)	-	180	0	-
+GB/Final Reverse (Japan)	-	126	0	-
+GB/Flappy Special (USA) (Proto)	-	114	0	-
+GB/Flash, The (USA, Europe)	L	0	0	-
+GB/Fleet Commander VS. (Japan)	-	114	0	-
+GB/Flipull - An Exciting Cube Game (Japan)	-	96	0	-
+GB/Frisky Tom (Japan) (SGB Enhanced)	-	138	0	-
+GB/From TV Animation Slam Dunk - Gakeppuchi no Kesshou League (Japan) (SGB Enhanced)	-	136	0	-
+GB/From TV Animation Slam Dunk 2 - Zenkoku e no Tip Off (Japan) (SGB Enhanced)	-	0	126	-
+GB/From TV Animation Slam Dunk Limited Edition (Japan) (SGB Enhanced)	-	136	0	-
+GB/Funny Field (Japan) (En)	-	126	0	-
+GB/Fushigi no Dungeon - Fuurai no Shiren GB - Tsukikage Mura no Kaibutsu (Japan) (SGB Enhanced)	-	138	0	-
+GB/G Arms - Operation Gundam (Japan)	-	126	0	-
+GB/GB Basketball (Japan)	-	90	0	-
+GB/GB Genjin Land - Viva! Chikkun Oukoku (Japan)	-	120	0	-
+GB/GB Pachi-Slot Hisshouhou! Jr. (Japan)	-	108	0	-
+GB/GBKiss Mini Games (Japan)	-	136	0	-
+GB/GI King! - Sanbiki no Yosouya (Japan)	-	126	0	-
+GB/Galaga & Galaxian (Japan) (SGB Enhanced)	-	0	162	-
+GB/Game Boy Aging Cartridge (World) (En,Ja) (v1.1)	L	0	0	-
+GB/Game Boy Camera (USA, Europe) (SGB Enhanced)	-	66	0	-
+GB/Game Boy Camera Gold (USA) (SGB Enhanced)	-	136	0	-
+GB/Game Boy Gallery - 5 Games in 1 (Europe) (SGB Enhanced)	-	180	0	-
+GB/Game Boy Gallery 2 (Australia) (SGB Enhanced)	-	0	136	-
+GB/Game Boy Gallery 2 (Japan) (SGB Enhanced)	-	0	136	-
+GB/Game Boy Wars (Japan)	-	108	0	-
+GB/Game Boy Wars Turbo (Japan) (SGB Enhanced)	-	136	0	-
+GB/Game Boy Wars Turbo - Famitsu Version (Japan) (SGB Enhanced)	-	0	190	-
+GB/Game de Hakken!! Tamagotchi (Japan) (SGB Enhanced)	-	114	0	-
+GB/Game de Hakken!! Tamagotchi - Osutchi to Mesutchi (Japan) (SGB Enhanced)	-	114	0	-
+GB/Game de Hakken!! Tamagotchi 2 (Japan) (SGB Enhanced)	-	126	0	-
+GB/Gamera - Daikaijuu Kuuchuu Kessen (Japan) (SGB Enhanced)	-	138	0	-
+GB/Ganbare Goemon - Kurofunetou no Nazo (Japan) (SGB Enhanced)	L	0	0	-
+GB/Ganbare Goemon - Sarawareta Ebisumaru (Japan)	-	138	0	-
+GB/Ganso!! Yancha Maru (Japan)	-	138	0	-
+GB/Gegege no Kitarou - Youkai Souzoushu Arawaru! (Japan) (SGB Enhanced)	-	204	0	-
+GB/Gem Gem (Japan)	-	190	0	-
+GB/Genjin Collection (Japan) (SGB Enhanced)	-	156	0	-
+GB/Genjin Cottsu (Japan) (SGB Enhanced)	-	0	96	-
+GB/Genki Bakuhatsu Gambaruger (Japan)	-	114	0	-
+GB/Gerry Anderson's Thunderbirds (Japan)	-	132	0	-
+GB/Ginga - Card & Puzzle Collection (Japan) (En,Ja)	-	138	0	-
+GB/Gluecksrad (Germany)	-	102	0	-
+GB/Go Go Ackman (Japan) (SGB Enhanced)	-	102	0	-
+GB/Go! Go! Hitchhike (Japan) (SGB Enhanced)	-	198	0	-
+GB/God Medicine - Fantasy Sekai no Tanjou (Japan)	-	90	0	-
+GB/God Medicine - Fukkokuban (Japan) (SGB Enhanced)	-	90	0	-
+GB/Golf Classic (Europe) (SGB Enhanced)	-	72	0	-
+GB/Goukaku Boy GOLD - Shikakui Atama o Maruku Suru - Joushiki no Sho (Japan) (IE Institute)	-	136	0	-
+GB/Goukaku Boy GOLD - Shikakui Atama o Maruku Suru - Joushiki no Sho (Japan) (Imagineer)	-	136	0	-
+GB/Goukaku Boy GOLD - Shikakui Atama o Maruku Suru - Kanji no Tatsujin (Japan) (IE Institute)	-	136	0	-
+GB/Goukaku Boy GOLD - Shikakui Atama o Maruku Suru - Kanji no Tatsujin (Japan) (Imagineer)	-	136	0	-
+GB/Goukaku Boy GOLD - Shikakui Atama o Maruku Suru - Keisan no Tatsujin (Japan) (IE Institute)	-	136	0	-
+GB/Goukaku Boy GOLD - Shikakui Atama o Maruku Suru - Keisan no Tatsujin (Japan) (Imagineer)	-	136	0	-
+GB/Goukaku Boy GOLD - Shikakui Atama o Maruku Suru - Nanmon no Sho (Japan) (Imagineer)	-	136	0	-
+GB/Goukaku Boy GOLD - Shikakui Atama o Maruku Suru - Zukei no Tatsujin (Japan)	-	136	0	-
+GB/Goukaku Boy Series - 99 Nendo Ban Eitango Center 1500 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Eijukugo Target 1000 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Eiken 2kyuu Level no Kaiwa Hyougen 333 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Eitango Target 1900 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Gakken - Kanyouku Kotowaza 210 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Gakken - Rekishi 512 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Gakken - Yojijukugo 288 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Gakken - Yojijukugo 288 (Japan) (Rev 1)	-	0	186	-
+GB/Goukaku Boy Series - Kirihara Shoten Hinshutsu Eibunpou Gohou Mondai 1000 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Koukou Nyuushi Derujun - Chuugaku Eijukugo 350 (Japan) (Imagineer)	-	0	186	-
+GB/Goukaku Boy Series - Koukou Nyuushi Derujun - Chuugaku Eitango 1700 (Japan) (Imagineer)	-	0	186	-
+GB/Goukaku Boy Series - Koukou Nyuushi Derujun - Kanji Mondai no Seifuku (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Koukou Nyuushi Derujun - Rekishi Nendai Anki Point 240 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Koukou Nyuushi Derujun - Rika Anki Point 250 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Nihonshi Target 201 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Shikakui Atama o Maruku Suru - Kokugo Battle Hen (Japan) (IE Institute)	-	0	186	-
+GB/Goukaku Boy Series - Shikakui Atama o Maruku Suru - Kokugo Battle Hen (Japan) (Imagineer)	-	0	186	-
+GB/Goukaku Boy Series - Shikakui Atama o Maruku Suru - Rika Battle Hen (Japan) (IE Institute)	-	0	186	-
+GB/Goukaku Boy Series - Shikakui Atama o Maruku Suru - Rika Battle Hen (Japan) (Imagineer)	-	0	186	-
+GB/Goukaku Boy Series - Shikakui Atama o Maruku Suru - Sansuu Battle Hen (Japan) (IE Institute)	-	0	186	-
+GB/Goukaku Boy Series - Shikakui Atama o Maruku Suru - Sansuu Battle Hen (Japan) (Imagineer)	-	0	186	-
+GB/Goukaku Boy Series - Shikakui Atama o Maruku Suru - Shakai Battle Hen (Japan) (IE Institute)	-	0	186	-
+GB/Goukaku Boy Series - Shikakui Atama o Maruku Suru - Shakai Battle Hen (Japan) (Imagineer)	-	0	186	-
+GB/Goukaku Boy Series - Shikakui Atama o Maruku Suru - Suuji de Asobou Sansuu Hen (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Shikakui Atama o Maruku Suru - Suuji de Asobou Sansuu Hen (Japan) (Rev 1)	-	0	186	-
+GB/Goukaku Boy Series - Yamakawa Ichimonittou - Nihonshi B Yougo Mondaishuu (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Yamakawa Ichimonittou - Sekaishi B Yougo Mondaishuu (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Z-Kai Kyuukyoku no Eigo Koubun 285 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Z-Kai Kyuukyoku no Eijukugo 1017 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Z-Kai Kyuukyoku no Eitango 1500 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Z-Kai Reibun de Oboeru - Chuugaku Eitango 1132 (Japan)	-	0	186	-
+GB/Goukaku Boy Series - Z-Kai Reibun de Oboeru - Kyuukyoku no Kobun Tango (Japan)	-	0	186	-
+GB/Grander Musashi RV (Japan) (SGB Enhanced)	-	0	102	-
+GB/Great Greed (USA)	R	236	236	-
+GB/Gremlins 2 - The New Batch (World)	-	206	206	-
+GB/HAL Wrestling (USA)	L	236	236	-
+GB/Hammerin' Harry (Europe)	L	0	0	-
+GB/Hayaoshi Quiz - Ouza Ketteisen (Japan) (SGB Enhanced)	-	132	0	-
+GB/Head On (Japan)	-	138	0	-
+GB/Heavyweight Championship Boxing (USA)	R	0	0	-
+GB/Heiankyo Alien (USA)	R	170	170	-
+GB/Heiankyou Alien (Japan)	-	144	0	-
+GB/Heisei Tensai Bakabon (Japan)	-	96	0	-
+GB/Heracles no Eikou - Ugokidashita Kamigami (Japan)	-	102	0	-
+GB/Hero Shuugou!! Pinball Party (Japan)	-	102	0	-
+GB/Higashio Osamu Kanshuu Pro Yakyuu Stadium '91 (Japan)	-	126	0	-
+GB/Higashio Osamu Kanshuu Pro Yakyuu Stadium '92 (Japan)	-	114	0	-
+GB/Hiryuu no Ken Gaiden (Japan)	-	136	0	-
+GB/Hitori de Dekirumon! - Cooking Densetsu (Japan)	L	0	0	-
+GB/Hoi Hoi - Game Boy Ban (Japan)	-	126	0	-
+GB/Hokuto no Ken - Seizetsu Juuban Shoubu (Japan)	-	136	0	-
+GB/Hon Shougi (Japan) (SGB Enhanced)	-	126	0	-
+GB/Hong Kong (Japan)	-	132	0	-
+GB/Honmei Boy (Japan)	R	0	0	-
+GB/Honoo no Toukyuuji - Dodge Danpei (Japan)	-	138	0	-
+GB/Hoshi no Kirby (Japan)	-	138	0	-
+GB/Hoshi no Kirby (Japan) (Rev 1)	-	138	0	-
+GB/Hoshi no Kirby 2 (Japan) (SGB Enhanced)	-	0	190	-
+GB/Hyper Black Bass '95 (Japan) (En,Ja)	-	138	0	-
+GB/Hyper Black Bass (Japan) (En,Ja)	-	190	0	-
+GB/Hyper Dunk (Europe)	-	120	0	-
+GB/Hyper Lode Runner (World) (Rev 1)	-	136	0	-
+GB/Ikari no Yousai 2 (Japan)	-	84	0	-
+GB/InfoGenius Productivity Pak - Berlitz French Translator (USA, Europe)	-	120	0	-
+GB/InfoGenius Productivity Pak - Berlitz Spanish Translator (USA, Europe)	-	120	0	-
+GB/InfoGenius Productivity Pak - Frommer's Travel Guide (USA)	-	136	0	-
+GB/InfoGenius Productivity Pak - Personal Organizer and Phone Book (USA)	-	192	0	-
+GB/InfoGenius Productivity Pak - Spell Checker and Calculator (USA)	-	138	0	-
+GB/InfoGenius Systems - Personal Organizer with Phone Book (Europe)	-	192	0	-
+GB/Initial D Gaiden (Japan) (SGB Enhanced)	-	114	0	-
+GB/Iron Man X-O Manowar in Heavy Metal (USA, Europe) (SGB Enhanced)	-	114	0	-
+GB/Ishida Yoshio Tsumego Paradise (Japan)	-	0	190	-
+GB/Itsudemo! Nyan to Wonderful (Japan) (SGB Enhanced)	-	138	0	-
+GB/J.League Big Wave Soccer (Japan) (SGB Enhanced)	-	138	0	-
+GB/J.League Fighting Soccer - The King of Ace Strikers (Japan)	-	138	0	-
+GB/Jack Nicklaus Golf (France)	L	0	0	-
+GB/Jack Nicklaus Golf (USA, Europe)	L	0	0	-
+GB/Jaleco J.Cup Soccer (Japan)	-	136	0	-
+GB/Jankenman (Japan)	-	108	0	-
+GB/Jantaku Boy (Japan)	-	114	0	-
+GB/Jikuu Senki Mu (Japan)	-	114	0	-
+GB/Jinsei Game (Japan) (SGB Enhanced)	-	136	0	-
+GB/Jinsei Game Densetsu (Japan)	-	120	0	-
+GB/Joe & Mac - Caveman Ninja (Europe) (En,Fr,De,Es,It,Nl,Sv)	-	126	0	-
+GB/Jungle Wars (Japan)	-	132	0	-
+GB/Jungle no Ouja Tar-chan (Japan) (SGB Enhanced)	-	138	0	-
+GB/Kachiuma Yosou Keiba Kizoku (Japan)	-	126	0	-
+GB/Kachiuma Yosou Keiba Kizoku EX '94 (Japan)	-	132	0	-
+GB/Kachiuma Yosou Keiba Kizoku EX '95 (Japan)	-	132	0	-
+GB/Kaeru no Tame ni Kane wa Naru (Japan)	-	120	0	-
+GB/Kaisen Game - Navyblue (Japan)	-	138	0	-
+GB/Kaisen Game - Navyblue 90 (Japan)	-	138	0	-
+GB/Kaisen Game - Radarmission (Japan)	-	138	0	-
+GB/Kakomunja (Japan)	-	108	0	-
+GB/Kamen Rider SD - Hashire! Mighty Riders (Japan)	-	198	0	-
+GB/Kandume Monsters (Japan) (SGB Enhanced)	-	138	0	-
+GB/Karakuri Kengou Den Musashi Lord (Japan)	-	138	0	-
+GB/Karamuchou no Daijiken (Japan) (SGB Enhanced)	-	132	0	-
+GB/Kattobi Road (Japan)	-	138	0	-
+GB/Kawa no Nushi Tsuri 3 (Japan) (SGB Enhanced)	-	132	0	-
+GB/Keitai Keiba Eight Special (Japan)	-	198	0	-
+GB/Kenyuu Densetsu Yaiba (Japan)	-	138	0	-
+GB/Kick Boxing, The (Japan)	L	136	136	-
+GB/Kidou Keisatsu Patlabor - Nerawareta Machi 1990 (Japan)	-	90	0	-
+GB/Kikou Keisatsu Metal Jack (Japan)	-	126	0	-
+GB/King of the Zoo (Europe)	-	66	0	-
+GB/Kingdom Crusade (USA)	L	0	0	-
+GB/Kingyo Chuuihou! - Wapiko no Wakuwaku Stamp Rally! (Japan)	-	126	0	-
+GB/Kingyo Chuuihou! 2 - Gyopi-chan o Sagase! (Japan)	-	120	0	-
+GB/Kinin Koumaroku Oni (Japan)	-	174	0	-
+GB/Kinin Koumaroku Oni (Japan) (Rev 1)	-	174	0	-
+GB/Kinnikuman - The Dream Match (Japan)	R	0	0	-
+GB/Kirby no Block Ball (Japan) (SGB Enhanced)	-	204	0	-
+GB/Kirby no Kirakira Kids (Japan) (SGB Enhanced)	-	138	0	-
+GB/Kirby no Pinball (Japan)	-	0	190	-
+GB/Kirby's Block Ball (USA, Europe) (SGB Enhanced)	box	0	0	-
+GB/Kirby's Dream Land (USA, Europe)	L	0	0	-
+GB/Kirby's Dream Land 2 (USA, Europe) (SGB Enhanced)	L	0	0	-
+GB/Kitchen Panic (Japan)	-	96	0	-
+GB/Kiteretsu Daihyakka - Bouken Ooedo Juraki (Japan)	-	126	0	-
+GB/Kizuchi da Quiz da Gen-san da! (Japan)	-	138	0	-
+GB/Knight Quest (Japan)	L	0	0	-
+GB/Knight Quest (USA)	L	0	0	-
+GB/Koi wa Kakehiki (Japan)	-	132	0	-
+GB/Konami GB Collection Vol.1 (Japan) (SGB Enhanced)	-	132	0	-
+GB/Konami GB Collection Vol.2 (Japan) (SGB Enhanced)	-	132	0	-
+GB/Konami GB Collection Vol.3 (Japan) (SGB Enhanced)	-	132	0	-
+GB/Konami GB Collection Vol.4 (Japan) (SGB Enhanced)	-	132	0	-
+GB/Konami Golf (Europe)	-	150	0	-
+GB/Konamic Basket (Japan)	-	102	0	-
+GB/Konamic Golf (Japan)	-	150	0	-
+GB/Konamic Ice Hockey (Japan)	-	0	126	-
+GB/Konchuu Hakase (Japan) (Rev 1) (SGB Enhanced)	-	120	0	-
+GB/Konchuu Hakase (Japan) (SGB Enhanced)	-	120	0	-
+GB/Koro Dice (Japan)	L	96	96	-
+GB/Koukiatsu Boy (Japan) (SGB Enhanced)	-	114	0	-
+GB/Kuma no Puutarou - Takara Sagashi da Ooiri Game Battle! (Japan) (SGB Enhanced)	-	138	0	-
+GB/Kung-Fu Master (USA, Europe)	L	0	0	-
+GB/Kuusou Kagaku Sekai Gulliver Boy - Kuusou Kagaku Puzzle Purittopon!! (Japan) (SGB Enhanced)	-	0	72	-
+GB/Kyoro-chan Land (Japan)	-	126	0	-
+GB/Legend - Ashita e no Tsubasa (Japan)	-	132	0	-
+GB/Legend of Prince Valiant, The (Europe) (En,Fr,De)	-	180	0	-
+GB/Litti's Summer Sports (Germany)	-	90	0	-
+GB/Little Master - Raikuban no Densetsu (Japan)	-	138	0	-
+GB/Little Master 2 - Raikou no Kishi (Japan)	-	126	0	-
+GB/Lolo no Daibouken (Japan)	-	136	0	-
+GB/Looney Tunes - Bugs Bunny to Yukai na Nakama-tachi (Japan)	-	136	0	-
+GB/Looney Tunes 2 - Tasmanian Devil in Island Chase (USA, Europe)	-	138	0	-
+GB/Looney Tunes Series - Daffy Duck (Japan) (SGB Enhanced)	-	114	0	-
+GB/Lunar Lander (Japan)	-	126	0	-
+GB/Mach Go Go Go (Japan) (SGB Enhanced)	-	136	0	-
+GB/Maerchen Club (Japan)	-	114	0	-
+GB/Magic Knight Rayearth (Japan) (SGB Enhanced)	-	138	0	-
+GB/Magic Knight Rayearth 2nd. - The Missing Colors (Japan) (SGB Enhanced)	-	96	0	-
+GB/Magical Taruruuto-kun (Japan)	-	138	0	-
+GB/Magical Taruruuto-kun 2 - Raibaa Zone Panic!! (Japan)	-	138	0	-
+GB/Mahoujin GuruGuru - Yuusha to Kukuri no Daibouken (Japan) (SGB Enhanced)	-	138	0	-
+GB/Makai Toushi Sa-Ga (Japan)	R	204	204	-
+GB/Makai Toushi Sa-Ga (Japan) (Rev 1)	R	204	204	-
+GB/Makai Toushi Sa-Ga (World) (Ja) (Rev 1) (Collection of SaGa)	R	204	204	-
+GB/Mani 4 in 1 - Bubble Bobble + Elevator Action + Chase H.Q. + Sagaia (China) (En)	L	0	0	-
+GB/Mani 4 in 1 - Genki Bakuhatsu Gambaruger + Zettai Muteki Raijin-Oh + Zoids Densetsu + Miracle Adventure of Esparks - Ushinawareta Seiseki Perivron (China) (Ja)	L	136	136	-
+GB/Mani 4 in 1 - R-Type II + Saigo no Nindou + Ganso!! Yancha Maru + Shisenshou - Match-Mania (China) (Ja)	L	136	136	-
+GB/Mani 4 in 1 - Takahashi Meijin no Bouken-jima II + GB Genjin + Bomber Boy + Milon no Meikyuu Kumikyoku (China) (Ja)	L	136	136	-
+GB/Mani 4 in 1 - Tetris + Alleyway + Yakuman + Tennis (China) (Ja)	L	136	136	-
+GB/Mario & Yoshi (Europe)	-	114	0	-
+GB/Mario no Picross (Japan) (SGB Enhanced)	-	138	0	-
+GB/Mario's Picross (USA, Europe) (SGB Enhanced)	R	0	0	soft
+GB/Marmalade Boy (Japan) (SGB Enhanced)	-	136	0	-
+GB/Masakari Densetsu - Kintarou Action Hen (Japan)	-	120	0	-
+GB/Masakari Densetsu - Kintarou RPG Hen (Japan) (SGB Enhanced)	-	126	0	-
+GB/Master Karateka (Japan)	-	90	0	-
+GB/Medarot - Kabuto Version (Japan) (Rev 1) (SGB Enhanced)	-	132	0	-
+GB/Medarot - Kabuto Version (Japan) (SGB Enhanced)	-	132	0	-
+GB/Medarot - Kuwagata Version (Japan) (Rev 1) (SGB Enhanced)	-	138	0	-
+GB/Medarot - Kuwagata Version (Japan) (SGB Enhanced)	-	138	0	-
+GB/Medarot - Parts Collection (Japan) (SGB Enhanced)	-	132	0	-
+GB/Medarot - Parts Collection 2 (Japan) (SGB Enhanced)	R	0	0	-
+GB/Megami Tensei Gaiden - Last Bible (Japan)	-	150	0	-
+GB/Megami Tensei Gaiden - Last Bible II (Japan)	-	126	0	-
+GB/Meitantei Conan - Chika Yuuenchi Satsujin Jiken (Japan) (SGB Enhanced)	-	132	0	-
+GB/Meitantei Conan - Giwaku no Gouka Ressha (Japan) (SGB Enhanced)	-	132	0	-
+GB/Mickey Mouse II (Japan)	-	114	0	-
+GB/Mickey Mouse IV - Mahou no Labyrinth (Japan)	-	72	0	-
+GB/Mickey Mouse V (Japan)	-	136	0	-
+GB/Mickey Mouse V (Japan) (Rev 1)	-	136	0	-
+GB/Mickey's Chase (Japan)	-	138	0	-
+GB/Midori no Makibaou (Japan) (SGB Enhanced)	-	0	138	-
+GB/Milon no Meikyuu Kumikyoku (Japan)	-	150	0	-
+GB/Minesweeper - Soukaitei (Japan)	-	90	0	-
+GB/Mini 4 Boy (Japan) (SGB Enhanced)	-	136	0	-
+GB/Mini 4 Boy II (Japan) (SGB Enhanced)	-	114	0	-
+GB/Mini Putt (Europe) (Proto)	-	138	0	-
+GB/Mini Yonku GB Let's & Go!! (Japan) (SGB Enhanced)	-	132	0	-
+GB/Mini Yonku GB Let's & Go!! - All-Star Battle Max (Japan) (SGB Enhanced)	-	126	0	-
+GB/Miracle Adventure of Esparks - Ushinawareta Seiseki Perivron (Japan)	-	114	0	-
+GB/Mogu Mogu Gombo - Harukanaru Chou Ryouri Densetsu (Japan) (SGB Enhanced)	-	138	0	-
+GB/Mogura de Pon! (Japan)	-	138	0	-
+GB/Moguranya (Japan) (SGB Enhanced)	-	120	0	-
+GB/Momotarou Collection (Japan) (SGB Enhanced)	L	0	0	-
+GB/Momotarou Collection 2 (Japan) (SGB Enhanced)	-	0	114	-
+GB/Momotarou Dengeki (Japan)	-	108	0	-
+GB/Momotarou Dengeki 2 (Japan) (SGB Enhanced)	-	96	0	-
+GB/Momotarou Densetsu Gaiden (Japan)	-	132	0	-
+GB/Momotarou Dentetsu jr. - Zenkoku Ramen Meguri no Maki (Japan) (SGB Enhanced)	-	126	0	-
+GB/Money Idol Exchanger (Japan) (SGB Enhanced)	-	138	0	-
+GB/Monster Maker (Japan)	R	0	0	-
+GB/Monster Maker - Barcode Saga (Japan)	-	114	0	-
+GB/Monster Maker 2 - Uru no Hiken (Japan)	-	108	0	-
+GB/Monster Race (Japan) (SGB Enhanced)	L	138	138	-
+GB/Monster Race Okawari (Japan) (SGB Enhanced)	-	138	0	-
+GB/Monster Truck (Japan)	-	96	0	-
+GB/Mortal Kombat & Mortal Kombat II (USA, Europe)	-	96	0	-
+GB/Mr. Go no Baken Tekichuu Jutsu (Japan)	-	168	0	-
+GB/Muhammad Ali Heavyweight Boxing (USA, Europe)	L	0	0	-
+GB/Mysterium (Japan)	L	0	0	-
+GB/Mysterium (USA)	L	0	0	-
+GB/Mystic Quest (Europe)	-	136	0	-
+GB/Mystic Quest (France)	-	136	0	-
+GB/Mystic Quest (Germany)	-	136	0	-
+GB/Mystic Quest (World) (Collection of Mana)	-	136	0	-
+GB/Mystic Quest (World) (De) (Collection of Mana)	-	136	0	-
+GB/Mystic Quest (World) (Fr) (Collection of Mana)	-	136	0	-
+GB/Mystical Ninja Starring Goemon (Europe) (SGB Enhanced)	L	0	0	-
+GB/Mystical Ninja Starring Goemon (USA) (SGB Enhanced)	L	0	0	-
+GB/Nada Asatarou & Kojima Takeo no Jissen Mahjong Kyoushitsu (Japan) (SGB Enhanced)	-	126	0	-
+GB/Nada Asatarou no Powerful Mahjong - Tsugi no Itte 100 Dai (Japan)	-	150	0	-
+GB/Nail 'n Scale (USA, Europe)	L	0	0	-
+GB/Nakajima Satoru - F-1 Hero GB - World Championship '91 (Japan)	-	96	0	-
+GB/Nakajima Satoru Kanshuu - F-1 Hero GB '92 - The Graded Driver (Japan)	-	114	0	-
+GB/Namco Classic (Japan)	-	132	0	-
+GB/Namco Gallery Vol.1 (Japan) (SGB Enhanced)	-	96	0	-
+GB/Namco Gallery Vol.2 (Japan) (SGB Enhanced)	-	96	0	-
+GB/Namco Gallery Vol.3 (Japan) (SGB Enhanced)	-	96	0	-
+GB/Nangoku Shounen Papuwa-kun - Ganmadan no Yabou (Japan)	-	138	0	-
+GB/Nanonote (Japan)	-	126	0	-
+GB/Navyblue 98 (Japan)	-	132	0	-
+GB/Nectaris GB (Japan) (SGB Enhanced)	-	102	0	-
+GB/Nekketsu Kouha Kunio-kun - Bangai Rantou Hen (Japan)	-	0	190	-
+GB/Nekketsu Koukou Dodgeball-bu - Kyouteki! Dodge Soldier no Maki (Japan)	-	120	0	-
+GB/Nekketsu Koukou Soccer-bu - World Cup Hen (Japan)	-	138	0	-
+GB/Nekketsu! Beach Volley Da yo Kunio-kun (Japan) (SGB Enhanced)	-	138	0	-
+GB/Nekojara Monogatari (Japan)	-	138	0	-
+GB/Nemesis II (Japan)	-	102	0	-
+GB/Nemesis II - The Return of the Hero (Europe)	-	136	0	-
+GB/Nettou Garou Densetsu 2 - Aratanaru Tatakai (Japan) (SGB Enhanced)	-	114	0	-
+GB/Nettou Real Bout Garou Densetsu Special (Japan) (SGB Enhanced)	-	204	0	-
+GB/Nettou Samurai Spirits (Japan) (Rev 1) (SGB Enhanced)	-	0	190	-
+GB/Nettou Samurai Spirits (Japan) (SGB Enhanced)	-	0	190	-
+GB/Nettou Samurai Spirits - Zankurou Musouken (Japan) (SGB Enhanced)	-	138	0	-
+GB/Nettou The King of Fighters '95 (Japan) (SGB Enhanced)	-	136	0	-
+GB/Nettou The King of Fighters '96 (Japan) (SGB Enhanced)	-	150	0	-
+GB/Nettou Toushinden (Japan) (Rev 1) (SGB Enhanced)	-	138	0	-
+GB/Nettou Toushinden (Japan) (SGB Enhanced)	-	138	0	-
+GB/Nettou World Heroes 2 Jet (Japan) (Rev 1) (SGB Enhanced)	-	114	0	-
+GB/Nettou World Heroes 2 Jet (Japan) (SGB Enhanced)	-	114	0	-
+GB/Nichibutsu Mahjong - Yoshimoto Gekijou (Japan)	-	108	0	-
+GB/Nihon Daihyou Team - Eikou no Eleven (Japan) (SGB Enhanced)	-	108	0	-
+GB/Nihon Daihyou Team France de Ganbare! - J.League Supporter Soccer (Japan) (SGB Enhanced)	-	126	0	-
+GB/Nikkan Berutomo Club (Japan) (SGB Enhanced)	-	132	0	-
+GB/Ninja Gaiden Shadow (USA)	L	0	0	-
+GB/Ninja Ryuuken Den - Matenrou Kessen (Japan)	-	132	0	-
+GB/Ninja Taro (USA)	L	0	0	-
+GB/Ninku (Japan) (SGB Enhanced)	-	138	0	-
+GB/Ninku Dai-2-dan - Ninku Sensou Hen (Japan) (SGB Enhanced)	L	0	0	-
+GB/Nintama Rantarou GB (Japan) (SGB Enhanced)	-	138	0	-
+GB/Nintama Rantarou GB - Eawase Challenge Puzzle (Japan) (SGB Enhanced)	-	138	0	-
+GB/Nontan to Issho - Kurukuru Puzzle (Japan)	-	132	0	-
+GB/Noobow (Japan)	-	136	0	-
+GB/Oira Jajamaru! Sekai Daibouken (Japan)	-	136	0	-
+GB/Olympic Summer Games (USA, Europe) (SGB Enhanced)	-	0	0	soft
+GB/Oni II - Oni Densetsu (Japan)	-	144	0	-
+GB/Oni III - Kuro no Hakaishin (Japan)	-	144	0	-
+GB/Oni IV - Kijin no Ketsuzoku (Japan)	-	190	0	-
+GB/Oni V - Oni wo Tsugumono (Japan) (SGB Enhanced)	-	138	0	-
+GB/Onigashima Pachinkoten (Japan)	-	126	0	-
+GB/Osawagase! Penguin Boy (Japan)	-	136	0	-
+GB/Othello World (Japan) (SGB Enhanced)	-	102	0	-
+GB/Otogibanashi Taisen (Japan) (SGB Enhanced)	-	132	0	-
+GB/Outburst (Japan)	-	120	0	-
+GB/Oyatsu Quiz Mogu Mogu Q (Japan) (SGB Enhanced)	-	138	0	-
+GB/P-Man GB (Japan)	R	190	190	-
+GB/Pac-Man (Europe)	L	0	0	-
+GB/Pac-Man (USA)	L	0	0	-
+GB/Pac-Panic (Europe) (SGB Enhanced)	-	78	0	-
+GB/Pachi-Slot Hisshou Guide GB (Japan) (SGB Enhanced)	-	120	0	-
+GB/Pachi-Slot Kids (Japan)	-	108	0	-
+GB/Pachi-Slot Kids 2 (Japan)	-	102	0	-
+GB/Pachi-Slot Kids 3 (Japan)	-	108	0	-
+GB/Pachi-Slot World Cup '94 (Japan)	-	102	0	-
+GB/Pachinko CR Daiku no Gen-san GB (Japan) (SGB Enhanced)	-	120	0	-
+GB/Pachinko Data Card - Chou Ataru-kun (Japan) (SGB Enhanced)	-	132	0	-
+GB/Pachinko Kaguya Hime (Japan)	-	132	0	-
+GB/Pachinko Monogatari Gaiden (Japan) (SGB Enhanced)	-	126	0	-
+GB/Pachinko Saiyuuki (Japan)	-	136	0	-
+GB/Pachinko Time (Japan)	-	120	0	-
+GB/Pachio-kun (Japan)	-	114	0	-
+GB/Pachio-kun - Puzzle Castle (Japan)	-	132	0	-
+GB/Pachio-kun 2 (Japan)	-	114	0	-
+GB/Pachio-kun 3 (Japan)	-	114	0	-
+GB/Pachio-kun Game Gallery (Japan)	-	132	0	-
+GB/Pagemaster, The (Europe) (SGB Enhanced)	R	0	0	-
+GB/Pagemaster, The (USA) (SGB Enhanced)	R	0	0	-
+GB/Painter Momopie (Japan)	-	138	0	-
+GB/Panel Action Bingo (USA)	-	102	0	-
+GB/Panel no Ninja Kesamaru (Japan)	-	132	0	-
+GB/Pang (Europe)	-	138	0	-
+GB/Paperboy (USA, Europe)	-	136	136	-
+GB/Paperboy 2 (USA, Europe)	-	108	0	-
+GB/Parasol Henbee (Japan)	-	138	0	-
+GB/Parasol Stars - Rainbow Islands II (Europe)	-	186	0	-
+GB/Parodius (Europe)	-	136	0	-
+GB/Parodius Da! (Japan)	-	114	0	-
+GB/Peetan (Japan)	-	138	0	-
+GB/Peke to Poko no Daruman Busters (Japan)	-	114	0	-
+GB/Penguin Land (Japan)	-	138	0	-
+GB/Penguin-kun Wars VS. (Japan)	-	138	0	-
+GB/Penta Dragon (Japan)	-	84	0	-
+GB/Phantasm (Japan)	-	136	0	-
+GB/Picross 2 (Japan) (SGB Enhanced)	-	132	0	-
+GB/Pinball - 66hiki no Wani Daikoushin! (Japan)	-	132	0	-
+GB/Pingu - Sekai de 1ban Genki na Penguin (Japan)	-	96	0	-
+GB/Pitman (Japan)	-	136	0	-
+GB/Pocket Bass Fishing (Japan)	-	132	0	-
+GB/Pocket Battle (Japan)	-	138	0	-
+GB/Pocket Camera (Japan) (Rev 1) (SGB Enhanced)	L	236	236	-
+GB/Pocket Densha (Japan) (SGB Enhanced)	-	90	0	-
+GB/Pocket Family GB (Japan) (SGB Enhanced)	-	138	0	-
+GB/Pocket Golf (Japan)	-	138	0	-
+GB/Pocket Kanjirou (Japan) (SGB Enhanced)	-	138	0	-
+GB/Pocket Kyoro-chan (Japan) (SGB Enhanced)	-	126	0	-
+GB/Pocket Love (Japan) (SGB Enhanced)	-	108	0	-
+GB/Pocket Love 2 (Japan) (SGB Enhanced)	-	102	0	-
+GB/Pocket Mahjong (Japan)	-	138	0	-
+GB/Pocket Monsters - Aka (Japan) (Rev 1) (SGB Enhanced)	-	132	0	-
+GB/Pocket Monsters - Aka (Japan) (SGB Enhanced)	-	132	0	-
+GB/Pocket Monsters - Ao (Japan) (SGB Enhanced)	-	168	0	-
+GB/Pocket Monsters - Midori (Japan) (Rev 1) (SGB Enhanced)	-	136	0	-
+GB/Pocket Monsters - Midori (Japan) (SGB Enhanced)	-	136	0	-
+GB/Pocket Monsters - Pikachu (Japan) (Rev 1) (SGB Enhanced)	-	108	0	-
+GB/Pocket Monsters - Pikachu (Japan) (Rev 2) (SGB Enhanced)	-	108	0	-
+GB/Pocket Monsters - Pikachu (Japan) (Rev 3) (SGB Enhanced)	-	108	0	-
+GB/Pocket Monsters - Pikachu (Japan) (SGB Enhanced)	-	108	0	-
+GB/Pocket Puyo Puyo Tsuu (Japan) (Rev 1) (SGB Enhanced) (NP)	-	132	0	-
+GB/Pocket Puyo Puyo Tsuu (Japan) (SGB Enhanced)	-	132	0	-
+GB/Pocket Shougi (Japan) (SGB Enhanced)	-	138	0	-
+GB/Pocket Sonar (Japan)	box	0	0	-
+GB/Pocket Stadium (Japan)	-	132	0	-
+GB/Pokemon - Blaue Edition (Germany) (SGB Enhanced)	-	168	0	-
+GB/Pokemon - Edicion Amarilla - Edicion Especial Pikachu (Spain) (CGB+SGB Enhanced)	-	108	0	-
+GB/Pokemon - Edicion Azul (Spain) (SGB Enhanced)	-	168	0	-
+GB/Pokemon - Edicion Roja (Spain) (SGB Enhanced)	-	132	0	-
+GB/Pokemon - Gelbe Edition - Special Pikachu Edition (Germany) (CGB+SGB Enhanced)	-	108	0	-
+GB/Pokemon - Rote Edition (Germany) (SGB Enhanced)	-	132	0	-
+GB/Pokemon - Version Bleue (France) (SGB Enhanced)	-	168	0	-
+GB/Pokemon - Version Jaune - Edition Speciale Pikachu (France) (CGB+SGB Enhanced)	-	108	0	-
+GB/Pokemon - Version Rouge (France) (SGB Enhanced)	-	132	0	-
+GB/Pokemon - Versione Blu (Italy) (SGB Enhanced)	-	168	0	-
+GB/Pokemon - Versione Gialla - Speciale Edizione Pikachu (Italy) (CGB+SGB Enhanced)	-	108	0	-
+GB/Pokemon - Versione Rossa (Italy) (SGB Enhanced)	-	132	0	-
+GB/Pokonyan! - Yume no Daibouken (Japan) (SGB Enhanced)	-	138	0	-
+GB/Ponta to Hinako no Chindouchuu - Yuujou Hen (Japan)	-	120	0	-
+GB/Pop Up (Europe)	-	84	0	-
+GB/Popeye (USA) (Proto)	-	136	0	-
+GB/Populous Gaiden (Japan)	-	136	0	-
+GB/Power Mission (USA)	L	0	0	-
+GB/Power Pro GB (Japan) (Rev 1) (SGB Enhanced)	-	138	0	-
+GB/Power Pro GB (Japan) (SGB Enhanced)	-	138	0	-
+GB/Power Racer (Europe)	L	0	0	-
+GB/Power Racer (USA)	L	0	0	-
+GB/Pri Pri - Primitive Princess! (Japan)	-	138	0	-
+GB/Pro Mahjong Kiwame GB (Japan) (SGB Enhanced)	-	204	0	-
+GB/Pro Wrestling (Japan)	L	236	236	-
+GB/Purikura Pocket - Fukanzen Joshikousei Manual (Japan) (Rev 1) (NP)	-	198	0	-
+GB/Purikura Pocket - Fukanzen Joshikousei Manual (Japan) (SGB Enhanced)	-	198	0	-
+GB/Purikura Pocket 2 - Kareshi Kaizou Daisakusen (Japan) (SGB Enhanced)	-	204	0	-
+GB/Purikura Pocket 3 - Talent Debut Daisakusen (Japan) (Rev 1) (SGB Enhanced) (NP)	-	198	0	-
+GB/Purikura Pocket 3 - Talent Debut Daisakusen (Japan) (SGB Enhanced)	-	198	0	-
+GB/Puyo Puyo (Japan) (Rev 1) (SGB Enhanced)	-	90	0	-
+GB/Puyo Puyo (Japan) (SGB Enhanced)	-	90	0	-
+GB/Puzzle Bobble GB (Japan)	-	136	0	-
+GB/Puzzle Boy (Japan)	-	204	0	-
+GB/Puzzle Boy II (Japan)	-	144	0	-
+GB/Puzzle Nintama Rantarou GB (Japan) (SGB Enhanced)	-	138	0	-
+GB/Puzznic (USA) (Proto)	-	126	0	-
+GB/Quiz Nihon Mukashibanashi - Athena no Hatena (Japan)	-	126	0	-
+GB/Quiz Sekai wa Show by Shoubai!! (Japan)	-	138	0	-
+GB/Racing Damashii (Japan)	-	126	0	-
+GB/Ranma 1-2 (Japan)	-	126	0	-
+GB/Ranma 1-2 - Kakugeki Mondou!! (Japan)	-	138	0	-
+GB/Ranma 1-2 - Netsuretsu Kakutou Hen (Japan)	-	132	0	-
+GB/Ray-Thunder (Japan)	-	0	48	-
+GB/Renju Club - Gomoku Narabe (Japan) (SGB Enhanced)	-	126	0	-
+GB/Rentaiou (Japan)	-	132	0	-
+GB/Reservoir Rat (Europe) (En,Fr,De,Es,It)	L	0	0	-
+GB/Roadster (Japan)	-	96	0	-
+GB/Robot Ponkots - Sun Version - Comic Bom Bom Special Version (Japan) (SGB Enhanced)	-	136	0	-
+GB/Rock'n! Monster!! (Japan) (SGB Enhanced)	-	138	0	-
+GB/Rubble Saver (Japan)	-	120	0	-
+GB/Rubble Saver II (Japan)	-	138	0	-
+GB/SD Gundam - SD Sengokuden - Kunitori Monogatari (Japan)	-	132	0	-
+GB/SD Gundam Gaiden - Lacroan' Heroes (Japan)	-	120	0	-
+GB/SD Hiryuu no Ken Gaiden (Japan) (SGB Enhanced)	-	132	0	-
+GB/SD Hiryuu no Ken Gaiden 2 (Japan) (SGB Enhanced)	-	138	0	-
+GB/SD Lupin Sansei - Kinko Yaburi Daisakusen (Japan)	-	138	0	-
+GB/SD Sengokuden 2 - Tenka Touitsu Hen (Japan)	-	132	0	-
+GB/SD Sengokuden 3 - Chijou Saikyou Hen (Japan)	-	132	0	-
+GB/Sa-Ga 2 - Hihou Densetsu (Japan)	-	132	0	-
+GB/Sa-Ga 2 - Hihou Densetsu (Japan) (Rev 1)	-	132	0	-
+GB/Sa-Ga 2 - Hihou Densetsu (World) (Ja) (Rev 1) (Collection of SaGa)	-	132	0	-
+GB/Sa-Ga 3 - Jikuu no Hasha (Japan)	-	156	0	-
+GB/Sa-Ga 3 - Jikuu no Hasha (World) (Ja) (Collection of SaGa)	-	156	0	-
+GB/Sagaia (Japan)	-	114	0	-
+GB/Saigo no Nindou (Japan)	-	138	0	-
+GB/Saint Paradise - Saikyou no Senshi-tachi (Japan)	-	132	0	-
+GB/Sakigake!! Otoko Juku - Meioutou Kessen (Japan)	-	90	0	-
+GB/Same Game (Japan) (SGB Enhanced)	-	144	0	-
+GB/Sangokushi - Game Boy Ban (Japan)	-	132	0	-
+GB/Sanrio Carnival (Japan)	-	72	0	-
+GB/Sanrio Carnival 2 (Japan)	-	132	0	-
+GB/Sanrio Uranai Party (Japan)	-	78	0	-
+GB/Sanrio Uranai Party (Japan) (Rev 1)	-	78	0	-
+GB/Scotland Yard (Japan)	-	96	0	-
+GB/Seaside Volley (Japan)	-	108	0	-
+GB/Seiken Densetsu - Final Fantasy Gaiden (Japan)	-	136	0	-
+GB/Seiken Densetsu - Final Fantasy Gaiden (Japan) (Seiken Densetsu Collection)	-	136	0	-
+GB/Selection - Erabareshi Mono (Japan)	-	132	0	-
+GB/Selection I & II - Erabareshi Mono & Ankoku no Fuuin (Japan) (SGB Enhanced)	-	132	0	-
+GB/Selection II - Ankoku no Fuuin (Japan)	-	136	0	-
+GB/Sengoku Ninja-kun (Japan)	-	136	0	-
+GB/Shadow Warriors (Europe)	-	120	0	-
+GB/Shanghai Pocket (Japan) (SGB Enhanced)	-	0	136	-
+GB/Shikinjou (Japan)	-	126	0	-
+GB/Shin Keiba Kizoku Pocket Jockey (Japan) (SGB Enhanced)	-	132	0	-
+GB/Shin Nihon Pro Wrestling - Toukon Sanjuushi (Japan)	-	108	0	-
+GB/Shin Nihon Pro Wrestling - Toukon Sanjuushi (Japan) (Sample)	-	108	0	-
+GB/Shin SD Gundam Gaiden - Knight Gundam Monogatari (Japan) (SGB Enhanced)	-	144	0	-
+GB/Shinri Game 2, The - Oosaka Hen (Japan)	L	0	0	-
+GB/Shinri Game, The (Japan)	-	0	136	-
+GB/Shinseiki GPX - Cyber Formula (Japan)	-	126	0	-
+GB/Shippo de Bun (Japan)	-	136	0	-
+GB/Shippuu! Iron Leaguer (Japan)	-	114	0	-
+GB/Shisenshou - Match-Mania (Japan)	-	0	138	-
+GB/Shougi (Japan)	-	132	0	-
+GB/Shougi Saikyou (Japan) (Rev 1) (SGB Enhanced)	-	126	0	-
+GB/Shougi Saikyou (Japan) (SGB Enhanced)	-	126	0	-
+GB/Shounen Ashibe - Yuuenchi Panic (Japan)	-	132	0	-
+GB/Shuyaku Sentai Irem Fighter (Japan)	-	132	0	-
+GB/Smurfs Travel the World, The (Europe) (En,Fr,De,Es)	-	0	136	-
+GB/Snoopy no Hajimete no Otsukai (Japan) (SGB Enhanced)	-	132	0	-
+GB/Snoopy's Magic Show (USA, Europe)	-	138	0	-
+GB/Snow Bros. Jr. (Japan)	-	120	0	-
+GB/Soccer (Europe, Australia) (En,Fr,De) (SGB Enhanced)	-	84	0	-
+GB/Soccer Boy (Japan) (En)	-	0	190	-
+GB/Soldam (Japan)	-	138	0	-
+GB/Solitaire (Japan)	-	0	108	-
+GB/Soreyuke! Speedy Gonzales (Japan)	-	180	0	-
+GB/Soreyuke!! Kid (Japan)	R	0	0	-
+GB/Soukoban (Japan)	-	210	0	-
+GB/Soukoban 2 (Japan)	-	0	132	-
+GB/Spartan X (Japan)	-	108	0	-
+GB/Speedball 2 - Brutal Deluxe (USA, Europe)	-	126	0	-
+GB/Speedy Gonzales (USA, Europe)	-	180	0	-
+GB/Spider-Man - X-Men - Arcade's Revenge (USA, Europe)	-	108	0	-
+GB/Spider-Man 3 - Invasion of the Spider-Slayers (USA, Europe)	-	84	0	-
+GB/Spirit of F-1, The (Europe)	-	132	0	-
+GB/Spirou (Europe) (En,Fr,De,Es) (SGB Enhanced)	R	0	0	-
+GB/Splitz (Europe)	-	192	0	-
+GB/Splitz - Nigaoe 15 Game (Japan)	-	176	176	-
+GB/Sports Collection (Japan)	-	126	0	-
+GB/Sports Illustrated - Championship Football & Baseball (USA)	-	84	0	-
+GB/Sports Illustrated - Golf Classic (USA) (SGB Enhanced)	-	72	0	-
+GB/Spot - The Video Game (Europe)	-	136	0	-
+GB/Spot - The Video Game (USA)	-	136	0	-
+GB/Square Deal - The Game of Two-Dimensional Poker (USA)	-	136	0	-
+GB/Star Sweep (Japan) (SGB Enhanced)	-	138	0	-
+GB/Star Trek - 25th Anniversary (USA, Europe)	-	136	0	-
+GB/Star Trek - The Next Generation (Germany)	-	136	0	-
+GB/Star Trek - The Next Generation (Spain)	-	136	0	-
+GB/Star Trek - The Next Generation (USA, Europe)	-	136	0	-
+GB/Star Trek Generations - Beyond the Nexus (Europe) (SGB Enhanced)	-	204	0	-
+GB/Star Trek Generations - Beyond the Nexus (USA) (SGB Enhanced)	-	204	0	-
+GB/Star Wars - The Empire Strikes Back (USA)	-	190	0	-
+GB/Star Wars - The Empire Strikes Back (USA, Europe)	-	190	0	-
+GB/StarHawk (Europe)	-	136	174	-
+GB/Stargate (USA, Europe)	R	0	0	-
+GB/Stop That Roach! (USA)	-	126	0	-
+GB/Street Fighter II (Japan) (SGB Enhanced)	-	72	0	-
+GB/Street Fighter II (USA, Europe) (Rev 1) (SGB Enhanced)	-	72	0	-
+GB/Street Fighter II (USA, Europe) (SGB Enhanced)	-	72	0	-
+GB/Sumo Fighter (USA)	-	0	192	-
+GB/Sumou Fighter - Toukaidou Basho (Japan)	-	126	0	-
+GB/Super B-Daman - Fighting Phoenix (Japan) (SGB Enhanced)	-	138	0	-
+GB/Super Battletank (Europe)	R	0	0	-
+GB/Super Battletank (USA)	R	0	0	-
+GB/Super Bikkuriman - Densetsu no Sekiban (Japan)	-	138	0	-
+GB/Super Black Bass (USA)	-	0	192	-
+GB/Super Black Bass Pocket (Japan) (SGB Enhanced)	-	136	0	-
+GB/Super Black Bass Pocket 2 (Japan) (SGB Enhanced)	-	138	0	-
+GB/Super Bombliss (Japan) (SGB Enhanced)	-	138	0	-
+GB/Super Breakout (USA)	-	190	0	-
+GB/Super Chase H.Q. (USA, Europe)	-	108	0	-
+GB/Super Chinese Fighter GB (Japan) (SGB Enhanced)	-	138	0	-
+GB/Super Chinese Land (Japan)	-	126	0	-
+GB/Super Chinese Land 1-2-3' (Japan) (SGB Enhanced)	-	132	0	-
+GB/Super Chinese Land 2 (Japan)	-	136	0	-
+GB/Super Chinese Land 3 (Japan) (SGB Enhanced)	-	114	0	-
+GB/Super Donkey Kong GB (Japan) (SGB Enhanced)	-	132	0	-
+GB/Super Mario Land (World)	-	138	0	-
+GB/Super Mario Land (World) (Rev 1)	-	138	0	-
+GB/Super Mario Land 2 - 6-tsu no Kinka (Japan)	-	190	0	-
+GB/Super Mario Land 2 - 6-tsu no Kinka (Japan) (Rev 1)	-	190	0	-
+GB/Super Mario Land 2 - 6-tsu no Kinka (Japan) (Rev 2)	-	190	0	-
+GB/Super Momotarou Dentetsu (Japan)	-	126	0	-
+GB/Super Momotarou Dentetsu II (Japan)	-	114	0	-
+GB/Super Pachinko Taisen (Japan) (SGB Enhanced)	-	114	0	-
+GB/Super R.C. Pro-Am (USA, Europe)	R	84	84	-
+GB/Super Robot Taisen (Japan)	-	114	0	-
+GB/Super Snakey (Japan) (SGB Enhanced)	-	138	0	-
+GB/Super Street Basketball (Japan)	-	120	138	-
+GB/Super Street Basketball 2 (Japan) (SGB Enhanced)	-	180	0	-
+GB/Suzuki Aguri no F-1 Super Driving (Japan)	-	138	0	-
+GB/Swamp Thing (USA, Europe)	R	0	0	-
+GB/TV Champion (Japan) (SGB Enhanced)	R	0	0	-
+GB/Taikyoku Renju (Japan) (En,Ja)	-	174	0	-
+GB/Tail 'Gator (USA, Europe)	-	136	0	-
+GB/Tail 'Gator (World) (Limited Run Games)	-	136	0	-
+GB/Taito Chase H.Q. (Japan)	-	136	156	-
+GB/Taito Variety Pack (Japan)	box	0	0	-
+GB/Taiyou no Tenshi Marlowe - Ohanabatake wa Dai-panic (Japan)	-	138	0	-
+GB/Taiyou no Yuusha - Fighbird GB (Japan)	-	138	0	-
+GB/Takahashi Meijin no Bouken-jima II (Japan)	-	144	0	-
+GB/Takahashi Meijin no Bouken-jima III (Japan)	-	138	0	-
+GB/Tamagotchi (France) (SGB Enhanced)	-	138	0	-
+GB/Tamagotchi (USA, Europe) (SGB Enhanced)	-	138	0	-
+GB/Tasmania Monogatari (Japan)	-	136	0	-
+GB/Teenage Mutant Hero Turtles - Fall of the Foot Clan (Europe)	-	144	0	-
+GB/Teenage Mutant Hero Turtles II - Back from the Sewers (Europe)	-	138	0	-
+GB/Teenage Mutant Hero Turtles III - Radical Rescue (Europe)	-	138	0	-
+GB/Teenage Mutant Hero Turtles III - Radical Rescue (Europe) (Rev 1)	-	138	0	-
+GB/Teenage Mutant Ninja Turtles (Japan)	-	132	0	-
+GB/Teenage Mutant Ninja Turtles (Japan) (Cowabunga Collection, The)	-	132	0	-
+GB/Teenage Mutant Ninja Turtles 2 (Japan) (Cowabunga Collection, The)	-	138	0	-
+GB/Teenage Mutant Ninja Turtles 3 - Turtles Kikiippatsu (Japan)	-	138	0	-
+GB/Teenage Mutant Ninja Turtles 3 - Turtles Kikiippatsu (Japan) (Cowabunga Collection, The)	-	138	0	-
+GB/Teke Teke! Asmik-kun World (Japan)	-	126	0	-
+GB/Tekichuu Rush (Japan)	-	84	0	-
+GB/Tekkyu Fight! - The Great Battle Gaiden (Japan)	-	114	0	-
+GB/Tenchi o Kurau (Japan)	-	126	0	-
+GB/Tenjin Kaisen (Japan)	-	190	0	-
+GB/Tetris (Japan) (En)	-	120	0	-
+GB/Tetris (World) (Rev 1)	-	120	0	-
+GB/Tetris 2 (USA)	-	192	0	-
+GB/Tetris 2 (USA, Europe) (Rev 1) (SGB Enhanced)	-	192	0	-
+GB/Tetris 2 (USA, Europe) (SGB Enhanced)	-	192	0	-
+GB/Tetris Attack (USA, Europe) (Rev 1) (SGB Enhanced)	-	210	0	-
+GB/Tetris Attack (USA, Europe) (SGB Enhanced)	-	210	0	-
+GB/Tetris Blast (USA, Europe) (SGB Enhanced)	-	204	0	-
+GB/Tetris Flash (Japan) (SGB Enhanced)	-	84	0	-
+GB/Tetris Plus (Japan) (SGB Enhanced)	R	0	0	-
+GB/Tetris Plus (USA, Europe) (SGB Enhanced)	R	0	0	-
+GB/Tintin in Tibet (Europe) (En,Es,It,Sv) (SGB Enhanced)	-	156	0	-
+GB/Tintin in Tibet (Europe) (En,Fr,De,Nl) (SGB Enhanced)	-	156	0	-
+GB/Tiny Toon Adventures - Wacky Sports (Europe)	-	114	0	-
+GB/Tiny Toon Adventures - Wacky Sports (USA)	-	114	0	-
+GB/Tiny Toon Adventures 2 - Buster Bunny no Kattobi Daibouken (Japan)	-	168	0	-
+GB/Tiny Toon Adventures 2 - Montana's Movie Madness (USA, Europe)	-	168	0	-
+GB/Tiny Toon Adventures 3 - Dokidoki Sport Festival (Japan)	-	114	0	-
+GB/Tip Off (Europe)	-	150	0	-
+GB/Tokio Senki - Eiyuu Retsuden (Japan)	-	126	0	-
+GB/Tokoro's Mahjong Jr. (Japan) (SGB Enhanced)	-	120	0	-
+GB/Tokyo Disneyland - Fantasy Tour (Japan) (SGB Enhanced)	-	120	0	-
+GB/Tokyo Disneyland - Mickey no Cinderella-jou Mystery Tour (Japan) (SGB Enhanced)	-	102	0	-
+GB/Tom & Jerry (USA, Europe)	-	136	0	-
+GB/Tom and Jerry - Frantic Antics! (USA, Europe)	-	120	0	-
+GB/Tom to Jerry (Japan)	-	136	0	-
+GB/Tom to Jerry Part 2 (Japan)	-	132	0	-
+GB/Top Ranking Tennis (Europe)	-	0	126	-
+GB/Total Carnage (USA, Europe)	-	0	138	-
+GB/Totsugeki Valations (Japan)	-	90	0	-
+GB/Totsugeki! Ponkotsu Tank (Japan)	-	136	0	-
+GB/Tottemo! Lucky Man - Lucky Cookie Minna Daisuki!! (Japan) (SGB Enhanced)	-	126	0	-
+GB/Track Meet (USA, Europe)	-	136	0	-
+GB/Track Meet - Mezase! Barcelona (Japan)	-	136	0	-
+GB/Trappers Tengoku - Spy vs Spy (Japan)	-	136	0	-
+GB/Trax (USA, Europe)	-	136	0	-
+GB/Trip World (Europe)	R	190	190	-
+GB/Trump Boy (Japan)	-	138	0	-
+GB/Trump Boy II (Japan)	-	66	0	-
+GB/Trump Collection GB (Japan)	-	108	0	-
+GB/Tsumego Series 1 - Fujisawa Hideyuki Meiyo Kisei (Japan) (SGB Enhanced)	-	168	0	-
+GB/Tsumeshougi - Hyakuban Shoubu (Japan)	-	198	0	-
+GB/Tsumeshougi - Kanki Godan (Japan) (SGB Enhanced)	-	138	0	-
+GB/Tsumeshougi - Mondai Teikyou Shougi Sekai (Japan)	-	190	0	-
+GB/Tsuri Sensei (Japan) (SGB Enhanced)	-	126	0	-
+GB/Tumble Pop (USA, Europe)	-	136	0	-
+GB/Turn and Burn - The F-14 Dogfight Simulator (USA)	-	90	0	-
+GB/Turrican (USA, Europe)	-	120	0	-
+GB/Twin (Japan)	-	108	0	-
+GB/TwinBee da!! (Japan)	-	126	0	-
+GB/Uchiiwai - Kyoudaijingi no Puzzle Game (Japan)	-	176	176	-
+GB/Uchuu Senkan Yamato (Japan)	-	132	0	-
+GB/Uchuu no Kishi Tekkaman Blade (Japan)	-	108	0	-
+GB/Ultima - Runes of Virtue (USA)	-	174	0	-
+GB/Ultima - Runes of Virtue II (USA)	-	132	0	-
+GB/Ultima - Ushinawareta Runes (Japan)	-	174	0	-
+GB/Ultima - Ushinawareta Runes 2 (Japan)	-	132	0	-
+GB/Ultra Golf (USA)	-	150	0	-
+GB/Ultraman (Japan)	-	108	0	-
+GB/Ultraman Ball (Japan) (SGB Enhanced)	-	204	0	-
+GB/Ultraman Chou Toushi Gekiden (Japan) (SGB Enhanced)	-	120	0	-
+GB/Ultraman Club - Tekikaijuu o Hakken seyo! (Japan)	-	90	0	-
+GB/Umi no Nushi Tsuri 2 (Japan) (SGB Enhanced)	-	136	0	-
+GB/Undercover Cops Gaiden - Hakaishin Garumaa (Japan)	-	132	0	-
+GB/Universal Soldier (USA, Europe)	-	60	0	-
+GB/Uno - Small World (Japan)	-	138	0	-
+GB/Uno 2 - Small World (Japan) (SGB Enhanced)	-	0	190	-
+GB/Uoozu (Japan)	-	102	0	-
+GB/Urban Strike (USA, Europe) (SGB Enhanced)	-	192	0	-
+GB/Urusei Yatsura - Miss Tomobiki o Sagase! (Japan)	-	136	114	-
+GB/V-Rally - Championship Edition (Europe) (En,Fr,De)	R	0	0	-
+GB/VS Battler (Japan)	-	136	0	-
+GB/Vattle Giuce (Japan)	-	108	0	-
+GB/Vegas Stakes (USA, Europe) (SGB Enhanced)	-	156	0	-
+GB/Velious - Roland no Majuu (Japan)	-	138	0	-
+GB/Velious II - Fukushuu no Jashin (Japan)	-	204	0	-
+GB/Versus Hero - Kakutou Ou e no Michi (Japan)	-	0	136	-
+GB/Virtual Wars (Japan)	-	138	0	-
+GB/Vitamina Oukoku Monogatari (Japan)	-	138	0	-
+GB/Volley Fire (Japan)	-	96	0	-
+GB/WCW - The Main Event (USA, Europe)	-	132	0	-
+GB/WWF King of the Ring (USA, Europe)	-	150	0	-
+GB/WWF Raw (USA, Europe)	-	136	0	-
+GB/WWF Superstars (Japan)	-	0	132	-
+GB/WWF Superstars (USA, Europe)	-	0	132	-
+GB/WWF Superstars 2 (USA, Europe)	-	126	0	-
+GB/WWF War Zone (USA, Europe)	-	190	0	-
+GB/Wario Blast Featuring Bomberman! (USA, Europe) (SGB Enhanced)	R	0	0	-
+GB/Wario Land - Super Mario Land 3 (World)	-	108	0	-
+GB/Wario Land II (USA, Europe) (SGB Enhanced)	-	126	0	-
+GB/Waterworld (Europe)	R	0	0	-
+GB/Wave Race (USA, Europe)	-	0	136	-
+GB/Wayne's World (USA)	-	174	0	-
+GB/We're Back! - A Dinosaur's Story (USA, Europe)	-	168	0	-
+GB/Wedding Peach - Jamapii Panic (Japan) (SGB Enhanced)	-	138	0	-
+GB/Welcome Nakayoshi Park (Japan)	-	78	0	-
+GB/Wheel of Fortune (USA)	-	102	0	-
+GB/Who Framed Roger Rabbit (Europe)	-	144	0	-
+GB/Who Framed Roger Rabbit (Spain)	-	144	0	-
+GB/Who Framed Roger Rabbit (USA)	-	144	0	-
+GB/Wild Snake (USA) (SGB Enhanced)	L	132	132	-
+GB/Winner's Horse (Japan)	-	132	0	-
+GB/Winter Gold (Europe)	-	136	0	-
+GB/Winter Olympic Games (USA)	-	0	136	-
+GB/Wizardry Gaiden I - Joou no Junan (Japan)	-	60	0	-
+GB/Wizardry Gaiden II - Kodai Koutei no Noroi (Japan)	-	54	0	-
+GB/Wizardry Gaiden III - Yami no Seiten (Japan)	-	60	0	-
+GB/Wizards & Warriors X - The Fortress of Fear (USA, Europe)	-	136	0	-
+GB/WordZap (USA) (Beta)	-	204	0	-
+GB/Wordtris (USA)	R	0	0	-
+GB/World Beach Volley - 1991 GB Cup (Japan)	-	138	0	-
+GB/World Beach Volley - 1992 GB Cup (Europe)	-	204	0	-
+GB/World Bowling (USA)	L	0	0	-
+GB/World Circuit Series (USA)	-	108	0	-
+GB/World Cup 98 (USA, Europe) (SGB Enhanced)	-	0	180	-
+GB/World Cup USA 94 (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv)	-	150	0	-
+GB/World Cup USA 94 (Japan) (En,Fr,De,Es,It,Nl,Pt,Sv)	-	150	0	-
+GB/World Heroes 2 Jet (USA, Europe) (SGB Enhanced)	-	114	0	-
+GB/World Ice Hockey (USA) (Proto)	-	120	0	-
+GB/World Soccer GB (Japan) (SGB Enhanced)	-	136	0	-
+GB/Worms (Europe)	-	174	0	-
+GB/X (Japan)	-	136	0	-
+GB/Xenon 2 (USA, Europe)	-	96	0	-
+GB/Xenon 2 - Megablast (Japan)	-	72	0	-
+GB/Yakuman (Japan)	-	150	0	-
+GB/Yakuman (Japan) (Rev 1)	-	150	0	-
+GB/Yannick Noah Tennis (France) (En)	-	156	0	-
+GB/Yogi Bear's Gold Rush (Europe)	-	114	0	-
+GB/Yogi Bear's Gold Rush (USA)	-	114	0	-
+GB/Yomihon Yumegoyomi - Tenjin Kaisen 2 (Japan)	-	114	0	-
+GB/Yoshi (USA)	R	0	0	-
+GB/Yoshi no Cookie (Japan)	-	48	0	-
+GB/Yoshi no Panepon (Japan) (SGB Enhanced)	-	136	0	-
+GB/Yoshi no Tamago (Japan)	-	0	78	-
+GB/Yu Yu Hakusho (Japan)	-	0	126	-
+GB/Yu Yu Hakusho Dai-2-dan - Ankoku Bujutsukai Hen (Japan)	-	0	84	-
+GB/Yu Yu Hakusho Dai-3-dan - Makai no Tobira Hen (Japan)	-	0	138	-
+GB/Yu Yu Hakusho Dai-4-dan - Makai Touitsu Hen (Japan) (SGB Enhanced)	L	0	0	-
+GB/Yu-Gi-Oh! Duel Monsters (Japan) (SGB Enhanced)	-	150	0	-
+GB/Zen - Intergalactic Ninja (Europe)	-	192	0	-
+GB/Zen - Intergalactic Ninja (USA)	-	192	0	-
+GB/Zen-Nihon Pro Wrestling Jet (Japan) (SGB Enhanced)	-	120	0	-
+GB/Zerd no Densetsu (Japan)	-	138	0	-
+GB/Zerd no Densetsu 2 - Xerd!! Gishin no Ryouiki (Japan)	-	132	0	-
+GB/Zettai Muteki Raijin-Oh (Japan)	-	138	0	-
+GB/Zoids Densetsu (Japan)	-	138	0	-
+GB/Zool - Ninja of the 'Nth' Dimension (Europe)	-	102	0	-
+GB/Zool - Ninja of the 'Nth' Dimension (USA)	-	102	0	-
+GB/Zoop (Japan) (En)	box	0	0	-
+GB/Zoop (USA, Europe)	box	0	0	-
+GBC/10-Pin Bowling (Europe)	-	168	0	-
+GBC/10-Pin Bowling (USA) (Rumble Version)	-	168	0	-
+GBC/102 Dalmatas - Cachorros Al Rescate (Spain)	-	162	0	-
+GBC/102 Dalmatians - Puppies to the Rescue (USA, Europe)	-	162	0	-
+GBC/102 Dalmatiens a la Rescousse, Les (France)	-	162	0	-
+GBC/102 Dalmatiner (Germany)	-	162	0	-
+GBC/1942 (USA, Europe)	-	144	0	-
+GBC/3-D Ultra Pinball - Thrillride (USA) (Rumble Version)	R	0	0	-
+GBC/3D Pocket Pool (Europe) (En,Fr,De,Es,It,Nl)	-	136	0	-
+GBC/720 Degrees (USA, Europe) (GB Compatible)	-	136	0	-
+GBC/Action Man - Search for Base X (USA, Europe)	-	136	174	-
+GBC/Adventures of the Smurfs, The (Europe) (En,Fr,De,Es,It,Nl)	-	102	0	-
+GBC/AirForce Delta (Japan)	-	0	132	-
+GBC/AirForce Delta (USA)	-	0	132	-
+GBC/Aladdin (Europe) (En,Fr,De,Es,It,Nl)	-	102	0	-
+GBC/Aladdin (USA)	-	102	0	-
+GBC/Alfred's Adventure (Europe) (En,Fr,De,Es,It)	-	144	0	-
+GBC/Alice in Wonderland (Europe) (En,Fr,De,Es)	L	0	0	-
+GBC/Alice in Wonderland (USA, Australia)	L	0	0	-
+GBC/Aliens - Thanatos Encounter (USA, Europe)	-	54	0	-
+GBC/All Star Tennis 2000 (Europe) (AZTP) (GB Compatible)	-	120	0	-
+GBC/All-Star Baseball 2000 (USA, Europe)	-	136	0	-
+GBC/All-Star Baseball 2001 (USA)	R	0	0	-
+GBC/Alone in the Dark - The New Nightmare (Europe) (En,Fr,De,Es,It,Nl)	-	141	168	-
+GBC/Alone in the Dark - The New Nightmare (USA) (En,Fr,Es)	-	141	168	-
+GBC/Animal Breeder 3 (Japan) (SGB Enhanced) (GB Compatible)	-	0	138	-
+GBC/Animal Breeder 4 (Japan)	-	156	0	-
+GBC/Animastar GB (Japan)	-	120	0	-
+GBC/Animorphs (Europe) (En,Fr,De,Es,It)	-	138	0	-
+GBC/Animorphs (USA)	-	138	0	-
+GBC/Antz (Europe) (En,Fr,De,Es,It,Nl) (GB Compatible)	-	180	0	-
+GBC/Antz (USA) (En,Fr,Es) (GB Compatible)	-	180	0	-
+GBC/Antz Racing (Europe) (En,Fr,De,Es,It,Nl)	R	0	0	-
+GBC/Antz Racing (USA) (En,Fr,De,Es,It,Nl)	R	0	0	-
+GBC/Aqualife (Japan) (SGB Enhanced) (GB Compatible)	-	120	0	-
+GBC/Arle no Bouken - Mahou no Jewel (Japan) (SGB Enhanced) (GB Compatible)	-	126	0	-
+GBC/Asterix - Sur la Trace D'Idefix (Europe) (En,Fr,De,Es,It,Nl)	-	0	108	-
+GBC/Atsumete Asobu Kuma no Pooh-san - Mori no Takaramono (Japan)	-	162	0	-
+GBC/Azarashi Sentai Inazuma - Dokidoki Daisakusen! (Japan)	-	198	0	-
+GBC/B-Daman Bakugaiden - Victory e no Michi (Japan) (SGB Enhanced) (GB Compatible)	-	120	0	-
+GBC/B-Daman Bakugaiden V - Final Mega Tune (Japan)	-	114	0	-
+GBC/Bad Badtz-Maru Robo Battle (Japan)	-	198	0	-
+GBC/Bakukyuu Renpatsu!! Super B-Daman - Gekitan! Rising Valkyrie!! (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Bakusou Dekotora Densetsu GB Special - Otoko Dokyou no Tenka Touitsu (Japan)	-	198	0	-
+GBC/Bakuten Shoot Beyblade (Japan)	-	192	0	-
+GBC/Balloon Fight GB (Japan) (SGB Enhanced, GB Compatible) (NP)	-	0	114	-
+GBC/Barcode Taisen Bardigun (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)	-	120	0	-
+GBC/Barcode Taisen Bardigun (Japan) (SGB Enhanced) (GB Compatible)	-	120	0	-
+GBC/Batman of the Future - Return of the Joker (Europe) (En,Fr,De)	-	162	0	-
+GBC/Battle Fishers (Japan)	-	126	0	-
+GBC/Beatmania GB (Japan) (SGB Enhanced) (GB Compatible)	R	0	0	-
+GBC/Beatmania GB - Gotcha Mix 2 (Japan)	-	156	0	-
+GBC/Beatmania GB 2 - Gotcha Mix (Japan) (SGB Enhanced) (GB Compatible)	-	162	0	-
+GBC/Benjamin Bluemchen - Ein verrueckter Tag im Zoo (Germany)	-	0	156	-
+GBC/Beyblade - Fighting Tournament (Japan)	-	0	144	-
+GBC/Bibi Blocksberg - Im Bann der Hexenkugel (Germany)	-	126	0	-
+GBC/Bibi und Tina - Fohlen Felix in Gefahr (Germany)	-	120	0	-
+GBC/Bikkuriman 2000 - Charging Card GB (Japan) (SGB Enhanced) (GB Compatible)	-	132	0	-
+GBC/Billy Bob's Huntin' 'n' Fishin' (USA, Europe)	-	0	114	-
+GBC/Biohazard Gaiden (Japan)	L	0	0	-
+GBC/Bionic Commando - Elite Forces (USA, Australia)	-	0	114	-
+GBC/Black Bass - Lure Fishing (USA, Europe) (GB Compatible)	-	192	0	-
+GBC/Black Onyx, The (Japan)	-	138	0	-
+GBC/Blade (USA, Europe)	-	136	0	-
+GBC/Blaster Master - Enemy Below (USA, Europe) (SGB Enhanced) (GB Compatible)	-	174	0	-
+GBC/Blue's Clues - Blue's Alphabet Book (USA)	-	0	150	-
+GBC/Boarder Zone (USA)	-	0	210	-
+GBC/Boku no Camp-jou (Japan)	-	150	0	-
+GBC/Bokujou Monogatari 2 GB (Japan) (GB Compatible)	-	0	150	-
+GBC/Bomberman Max - Ain Version (Japan)	-	156	0	-
+GBC/Bomberman Max - Red Challenger (USA)	-	0	138	-
+GBC/Bomberman Max - Yami no Senshi (Japan)	-	0	138	-
+GBC/Bomberman Selection (Korea)	-	150	0	-
+GBC/Bouken! Dondoko Shima (Japan)	-	198	0	-
+GBC/Brave Saga - Shinshou Astaria (Japan)	-	132	0	-
+GBC/Bugs Bunny & Lola Bunny - Operation Carrot Patch (Europe) (En,Fr,De,Es,It,Nl) (GB Compatible)	-	0	120	-
+GBC/Burai Senshi Color (Japan)	-	120	0	-
+GBC/Burger Burger Pocket - Hamburger Simulation (Japan) (SGB Enhanced) (GB Compatible)	-	150	0	-
+GBC/Burger Paradise International (Japan)	-	150	0	-
+GBC/Cardcaptor Sakura - Itsumo Sakura-chan to Issho (Japan) (GB Compatible)	-	120	0	-
+GBC/Cardcaptor Sakura - Itsumo Sakura-chan to Issho (Japan) (Rev 1) (GB Compatible)	-	120	0	-
+GBC/Cardcaptor Sakura - Itsumo Sakura-chan to Issho (Japan) (Rev 2) (GB Compatible)	-	120	0	-
+GBC/Cardcaptor Sakura - Tomoeda Shougakkou Daiundoukai (Japan)	-	0	120	-
+GBC/Checkmate (Japan) (En,Ja) (GB Compatible)	-	132	0	-
+GBC/Chee-Chai Alien (Japan) (Rumble Version)	-	180	0	-
+GBC/Chi to Ase to Namida no Koukou Yakyuu (Japan)	-	150	0	-
+GBC/Chibi Maruko-chan - Go Chounai Minna de Game Da yo! (Japan)	-	132	0	-
+GBC/Chiki Chiki Machine Mou Race (Japan)	-	102	0	-
+GBC/Choro Q - Hyper Customable GB (Japan) (SGB Enhanced) (GB Compatible)	-	156	0	-
+GBC/Columns GB - Tezuka Osamu Characters (Japan) (SGB Enhanced) (GB Compatible)	-	162	0	-
+GBC/Command Master (Japan)	-	144	0	-
+GBC/Cool Hand (Europe) (En,Fr,De) (GB Compatible)	-	156	0	-
+GBC/Cross Country Racing (Europe) (En,Fr,De) (SGB Enhanced) (GB Compatible)	-	144	0	-
+GBC/Cross Hunter - Monster Hunter Version (Japan)	-	144	0	-
+GBC/Cross Hunter - Treasure Hunter Version (Japan)	-	144	0	-
+GBC/Cross Hunter - X Hunter Version (Japan)	-	144	0	-
+GBC/Cyborg Kuro-chan - Devil Fukkatsu (Japan)	-	156	0	-
+GBC/Cyborg Kuro-chan 2 - White Woods no Gyakushuu (Japan)	-	162	0	-
+GBC/DT - Lords of Genomes (Japan) (SGB Enhanced) (GB Compatible)	-	204	0	-
+GBC/DX Jinsei Game (Japan)	-	198	0	-
+GBC/DX Monopoly GB (Japan) (SGB Enhanced) (GB Compatible)	-	198	0	-
+GBC/Daa! Daa! Daa! - Totsuzen Card de Battle de Uranai de! (Japan)	-	138	0	-
+GBC/Daffy Duck - Fowl Play (USA, Europe) (GB Compatible)	-	136	0	-
+GBC/Daffy Duck - Subette Koron de Oogane Mochi (Japan) (GB Compatible)	-	136	0	-
+GBC/Daikaijuu Monogatari - Poyon no Dungeon Room (Japan) (SGB Enhanced) (GB Compatible)	-	150	0	-
+GBC/Daikaijuu Monogatari - Poyon no Dungeon Room 2 (Japan)	-	198	0	-
+GBC/Daikaijuu Monogatari - The Miracle of the Zone II (Japan) (SGB Enhanced) (GB Compatible)	-	156	0	-
+GBC/Daikatana GB (Japan) (NP)	L	0	0	-
+GBC/Daiku no Gen-san - Kachikachi no Tonkachi ga Kachi (Japan) (SGB Enhanced) (GB Compatible)	-	126	0	-
+GBC/Dance Dance Revolution GB (Japan)	-	156	0	-
+GBC/Dance Dance Revolution GB - Disney Mix (Japan)	-	0	144	-
+GBC/Dance Dance Revolution GB 2 (Japan)	-	162	0	-
+GBC/Dance Dance Revolution GB 3 (Japan)	-	156	0	-
+GBC/Dancing Furby (Japan) (GB Compatible)	-	0	138	-
+GBC/Data-Navi Pro Yakyuu (Japan)	-	0	190	-
+GBC/Data-Navi Pro Yakyuu 2 (Japan)	-	150	0	-
+GBC/David O'Leary's Total Soccer 2000 (Europe) (En,Fr,De,Es,It,Nl)	-	0	192	-
+GBC/Deadly Skies (Europe) (En,Fr,De)	-	84	0	-
+GBC/Dear Daniel no Sweet Adventure - Kitty-chan o Sagashite (Japan) (SGB Enhanced) (GB Compatible)	-	156	0	-
+GBC/Deja Vu I & II (Japan)	-	138	0	-
+GBC/Dejiko no Mahjong Party (Japan)	-	150	0	-
+GBC/Densha de Go! (Japan)	-	132	0	-
+GBC/Densha de Go! 2 (Japan)	-	126	0	-
+GBC/Dino Breeder 3 - Gaia Fukkatsu (Japan) (SGB Enhanced) (GB Compatible)	-	150	0	-
+GBC/Dino Breeder 4 (Japan) (SGB Enhanced) (GB Compatible)	-	132	0	-
+GBC/Dokapon! - Millennium Quest (Japan) (SGB Enhanced) (GB Compatible)	-	136	0	-
+GBC/Doki x Doki Sasete!! (Japan)	-	0	156	-
+GBC/Dokidoki Densetsu - Mahoujin Guruguru (Japan)	-	150	0	-
+GBC/Donkey Kong GB - Dinky Kong & Dixie Kong (Japan)	-	162	0	-
+GBC/Doraemon - Aruke Aruke Labyrinth (Japan) (GB Compatible)	-	156	0	-
+GBC/Doraemon - Kimi to Pet no Monogatari (Japan) (GB Compatible)	-	156	0	-
+GBC/Doraemon Kart 2 (Japan) (SGB Enhanced) (GB Compatible)	-	126	0	-
+GBC/Doraemon Memories - Nobita no Omoide Daibouken (Japan) (GB Compatible)	-	0	156	-
+GBC/Doraemon no Quiz Boy (Japan)	-	156	0	-
+GBC/Doraemon no Quiz Boy (Japan) (Rev 1)	-	156	0	-
+GBC/Doraemon no Quiz Boy 2 (Japan)	-	0	156	-
+GBC/Doraemon no Study Boy - Gakushuu Kanji Game (Japan)	-	156	0	-
+GBC/Doraemon no Study Boy - Kanji Yomikaki Master (Japan)	-	150	0	-
+GBC/Doraemon no Study Boy - Kuku Game (Japan)	-	162	0	-
+GBC/Dr. Rin ni Kiitemite! - Koi no Rin Fuusui (Japan)	-	156	0	-
+GBC/Dragon Ball Z - Densetsu no Chou Senshi-tachi (Japan)	-	162	0	-
+GBC/Dragon Ball Z - Guerreros de Leyenda (Spain)	-	162	0	-
+GBC/Dragon Ball Z - I Leggendari Super Guerrieri (Italy)	-	162	0	-
+GBC/Dragon Ball Z - Legendaere Superkaempfer (Germany)	-	162	0	-
+GBC/Dragon Ball Z - Legendary Super Warriors (Europe)	-	162	0	-
+GBC/Dragon Ball Z - Legendary Super Warriors (USA)	-	162	0	-
+GBC/Dragon Ball Z - Les Guerriers Legendaires (France)	-	162	0	-
+GBC/Driver (Europe) (En,Fr,De,Es,It)	-	0	96	-
+GBC/Dungeon Savior (Japan) (SGB Enhanced) (GB Compatible)	-	0	144	-
+GBC/ESPN National Hockey Night (USA)	L	0	0	-
+GBC/Elie no Atelier GB (Japan) (SGB Enhanced) (GB Compatible)	-	198	0	-
+GBC/FIFA 2000 (USA, Europe) (SGB Enhanced) (GB Compatible)	-	0	190	-
+GBC/Fairy Kitty no Kaiun Jiten - Yousei no Kuni no Uranai Shugyou (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)	-	198	0	-
+GBC/Fairy Kitty no Kaiun Jiten - Yousei no Kuni no Uranai Shugyou (Japan) (SGB Enhanced) (GB Compatible)	-	198	0	-
+GBC/Ferret Monogatari (Japan)	-	138	0	-
+GBC/Fish Files, The (Europe) (En,Fr,De,Es,It)	-	84	0	-
+GBC/Freestyle Scooter (Europe)	-	162	0	-
+GBC/From TV Animation One Piece - Maboroshi no Grand Line Boukenki! (Japan) (SGB Enhanced) (GB Compatible)	-	150	0	-
+GBC/From TV Animation One Piece - Yume no Luffy Kaizokudan Tanjou! (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)	-	132	0	-
+GBC/From TV Animation One Piece - Yume no Luffy Kaizokudan Tanjou! (Japan) (SGB Enhanced) (GB Compatible)	-	132	0	-
+GBC/Front Row (Japan)	-	162	0	-
+GBC/Fushigi no Dungeon - Fuurai no Shiren GB 2 - Sabaku no Majou (Japan) (AFMJ)	-	156	0	-
+GBC/Fushigi no Dungeon - Fuurai no Shiren GB 2 - Sabaku no Majou (Japan) (BFWJ)	-	156	0	-
+GBC/GB Harobots (Japan)	-	138	0	-
+GBC/GB Karan Koron Gakuen - Hanafuda Mahjong (Japan)	-	114	0	-
+GBC/GB-Memory Multi Menu (Japan) (SGB Enhanced, GB Compatible) (NP)	-	136	0	-
+GBC/Gaiamaster Duel - Card Attackers (Japan)	-	198	0	-
+GBC/Gakkyuu Ou Yamazaki (Japan) (Rev 1) (GB Compatible)	-	198	0	-
+GBC/Gambler Densetsu Tetsuya - Shinjuku Tenun Hen (Japan)	-	204	0	-
+GBC/Gambler Densetsu Tetsuya - Shinjuku Tenun Hen (Japan) (Rev 1)	-	204	0	-
+GBC/Game Boy Gallery 3 (Australia) (SGB Enhanced) (GB Compatible)	L	150	150	-
+GBC/Game Boy Gallery 3 (Japan) (SGB Enhanced) (GB Compatible)	L	150	150	-
+GBC/Game Boy Gallery 4 (Australia) (SGB Enhanced) (GB Compatible)	-	126	0	-
+GBC/Game Boy Wars 2 (Japan) (SGB Enhanced) (GB Compatible)	-	144	0	-
+GBC/Game Boy Wars 3 (Japan)	-	150	0	-
+GBC/Game Conveni 21 (Japan) (GB Compatible)	-	156	0	-
+GBC/Ganbare Goemon - Mononoke Douchuu Tobidase Nabebugyou! (Japan) (SGB Enhanced) (GB Compatible)	-	190	0	-
+GBC/Ganbare Goemon - Seikuushi Dynamites Arawaru!! (Japan)	-	162	0	-
+GBC/Ganbare Goemon - Tengutou no Gyakushuu (Japan) (GB Compatible)	-	0	198	-
+GBC/Geheimnis der Happy Hippo-Insel, Das (Germany)	-	144	0	-
+GBC/Gekisou Dangun Racer - Onsoku Buster Dangun Dan (Japan)	-	156	0	-
+GBC/Gem Gem Monster (Japan) (SGB Enhanced) (GB Compatible)	-	162	0	-
+GBC/Gensou Maden Saiyuuki - Sabaku no Shijin (Japan)	-	0	136	-
+GBC/Get Chuu Club - Minna no Konchuu Daizukan (Japan) (Rumble Version) (SGB Enhanced) (GB Compatible)	-	198	0	-
+GBC/Gex 3 - Deep Cover Gecko (Europe) (En,Fr,De,Es,It)	-	156	0	-
+GBC/Gifty (Germany) (En)	-	136	0	-
+GBC/Glocal Hexcite (Japan) (SGB Enhanced) (GB Compatible)	-	138	0	-
+GBC/Golf Daisuki! (Japan) (SGB Enhanced) (GB Compatible)	-	198	0	-
+GBC/Golf Ou - The King of Golf (Japan) (SGB Enhanced) (GB Compatible)	-	156	0	-
+GBC/Gonta no Okiraku Daibouken (Japan)	-	132	0	-
+GBC/Goraku Ou Tango! (Japan) (GB Compatible)	-	150	0	-
+GBC/Grand Theft Auto 2 (Europe) (En,Fr,De,Es,It)	L	0	0	-
+GBC/Grand Theft Auto 2 (USA)	L	0	0	-
+GBC/Grandia - Parallel Trippers (Japan)	-	162	0	-
+GBC/Granduel - Shinki Dungeon no Hihou (Japan)	-	156	0	-
+GBC/Granduel - Shinki Dungeon no Hihou (Japan) (Sample)	-	156	0	-
+GBC/Great Battle Pocket, The (Japan) (SGB Enhanced) (GB Compatible)	-	138	0	-
+GBC/Grinch (Japan)	R	0	0	-
+GBC/Grinch, The (Europe) (En,Fr,De)	R	0	0	-
+GBC/Grinch, The (USA)	R	0	0	-
+GBC/Guruguru Garakutas (Japan) (SGB Enhanced) (GB Compatible)	-	0	132	-
+GBC/Guruguru Town Hanamaru-kun (Japan)	-	114	0	-
+GBC/Gute Zeiten Schlechte Zeiten Quiz (Germany) (GB Compatible)	-	198	0	-
+GBC/Gyouten Ningen Batseelor - Doctor Guy no Yabou (Japan)	-	204	0	-
+GBC/Halloween Racer (Europe) (En,Fr,De,Es,It,Pt)	-	236	236	-
+GBC/Hamster Club (Japan) (GB Compatible)	-	156	0	-
+GBC/Hamster Club - Awasete Chuu (Japan)	-	180	0	-
+GBC/Hamster Club - Oshiema Chuu (Japan)	-	120	0	-
+GBC/Hamster Club 2 (Japan) (GB Compatible)	-	108	0	-
+GBC/Hamster Monogatari GB + Magi Ham no Mahou Shoujo (Japan)	-	138	0	-
+GBC/Hamster Paradise (Japan) (SGB Enhanced) (GB Compatible)	-	204	0	-
+GBC/Hamster Paradise 2 (Japan)	-	198	0	-
+GBC/Hamster Paradise 2 (Japan) (Rev 1)	-	198	0	-
+GBC/Hamster Paradise 3 (Japan)	-	198	0	-
+GBC/Hamster Paradise 4 (Japan)	-	198	0	-
+GBC/Hamtaro - Ham-Hams Unite! (Europe) (En,Fr,De,Es,It)	-	130	0	-
+GBC/Hamtaro - Ham-Hams Unite! (USA)	-	130	0	-
+GBC/Hana Yori Dango - Another Love Story (Japan)	-	156	0	-
+GBC/Hanasaka Tenshi Tenten-kun no Beat Breaker (Japan) (SGB Enhanced) (GB Compatible)	-	162	0	-
+GBC/Harley-Davidson Motor Cycles - Race Across America (USA)	box	0	0	-
+GBC/Harry Potter and the Chamber of Secrets (USA, Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,Da)	R	0	0	-
+GBC/Harry Potter and the Sorcerer's Stone (USA, Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da,Fi)	R	0	0	-
+GBC/Harry Potter to Kenja no Ishi (Japan)	R	0	0	-
+GBC/Harvest Moon 2 GBC (Europe) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Harvest Moon 2 GBC (Germany) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Harvest Moon 2 GBC (USA) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Harvest Moon GBC (USA) (SGB Enhanced) (GB Compatible)	-	204	0	-
+GBC/Hello Kitty no Beads Factory (Japan) (SGB Enhanced) (GB Compatible)	-	162	0	-
+GBC/Hello Kitty no Happy House (Japan)	-	150	0	-
+GBC/Hello Kitty no Magical Museum (Japan) (SGB Enhanced) (GB Compatible)	-	150	0	-
+GBC/Hello Kitty no Sweet Adventure - Daniel-kun ni Aitai (Japan) (SGB Enhanced) (GB Compatible)	-	204	0	-
+GBC/Hello Kitty to Dear Daniel no Dream Adventure (Japan)	-	156	0	-
+GBC/Hercules - The Legendary Journeys (Europe) (En,Fr,De,Es,It,Nl)	-	176	0	-
+GBC/Hero Hero-kun (Japan)	-	0	192	-
+GBC/Hiryuu no Ken - Retsuden GB (Japan)	-	132	0	-
+GBC/Hissatsu Pachinko Boy - CR Monster House (Japan)	-	156	0	-
+GBC/Holy Magic Century (Europe) (En,Fr,De) (SGB Enhanced) (GB Compatible)	-	176	0	-
+GBC/Honkaku Hanafuda GB (Japan)	-	174	0	-
+GBC/Honkaku Shougi - Shougi Ou (Japan) (SGB Enhanced) (GB Compatible)	-	162	0	-
+GBC/Honkaku Taisen Shougi Ayumu (Japan) (GB Compatible)	-	150	0	-
+GBC/Honkaku Yonin Uchi Mahjong - Mahjong Ou (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Hugo 2 1-2 (Germany) (GB Compatible)	-	144	0	-
+GBC/Hunter x Hunter - Hunter no Keifu (Japan)	-	150	0	-
+GBC/Hunter x Hunter - Kindan no Hihou (Japan)	-	162	0	-
+GBC/Ide Yousuke no Mahjong Kyoushitsu GB (Japan)	-	108	0	-
+GBC/International Superstar Soccer 2000 (Europe)	L	0	0	-
+GBC/International Superstar Soccer 2000 (USA)	L	0	0	-
+GBC/Itsudemo Pachinko GB - CR Monster House (Japan)	-	156	0	-
+GBC/J.League Excite Stage GB (Japan)	-	0	162	-
+GBC/J.League Excite Stage Tactics (Japan)	-	150	0	-
+GBC/Jagainu-kun (Japan) (GB Compatible)	-	144	0	-
+GBC/Jaguar Mishin Sashi Senyou Soft - Mario Family (Japan)	-	150	0	-
+GBC/Jankyuusei - Cosplay Paradise (Japan)	-	156	0	-
+GBC/Janosch - Das grosse Panama-Spiel (Germany)	-	162	0	-
+GBC/Jay und die Spielzeugdiebe (Germany)	-	162	0	-
+GBC/Jet de Go! - Let's Go by Airliner (Japan)	-	138	0	-
+GBC/Jinsei Game - Tomodachi Takusan Tsukurou yo! (Japan) (SGB Enhanced) (GB Compatible)	-	150	0	-
+GBC/Jisedai Begoma Battle Beyblade (Japan)	-	150	0	-
+GBC/Jissen ni Yakudatsu Tsumego (Japan) (Rev 1)	-	0	156	-
+GBC/Joryuu Janshi ni Chousen GB - Watashi-tachi ni Chousen Shitene! (Japan) (SGB Enhanced) (GB Compatible)	-	150	0	-
+GBC/Juukou Senki Bullet Battlers (Japan) (SGB Enhanced) (GB Compatible)	-	144	0	-
+GBC/K.O. - The Pro Boxing (Japan)	-	150	0	-
+GBC/Kaept'n Blaubaer - Die verrueckte Schatzsuche (Germany)	L	0	0	-
+GBC/Kaitei Densetsu!! Treasure World (Japan) (GB Compatible)	-	150	0	-
+GBC/Kakurenbo Battle - Monster Tactics (Japan)	-	0	156	-
+GBC/Kakutou Ryouri Densetsu Bistro Recipe - Gekitou Foodon Battle Hen (Japan) (SGB Enhanced) (GB Compatible)	-	204	0	-
+GBC/Kakutou Ryouri Densetsu Bistro Recipe - Kettou Bistgarm Hen (Japan) (SGB Enhanced) (GB Compatible)	-	204	0	-
+GBC/Kanji Boy (Japan) (SGB Enhanced) (GB Compatible)	-	156	0	-
+GBC/Kanji Boy 2 (Japan) (SGB Enhanced) (GB Compatible)	-	132	0	-
+GBC/Kanji Boy 3 (Japan)	-	150	0	-
+GBC/Kanji de Puzzle (Japan) (GB Compatible)	-	150	0	-
+GBC/Kanzume Monsters Parfait (Japan) (SGB Enhanced) (GB Compatible)	-	150	0	-
+GBC/Karamuchou wa Oosawagi! - Okawari! (Japan) (SGB Enhanced, GB Compatible) (NP)	-	162	0	-
+GBC/Karamuchou wa Oosawagi! - Polinkies to Okashina Nakama-tachi (Japan) (SGB Enhanced) (GB Compatible)	-	162	0	-
+GBC/Kaseki Sousei Reborn II - Monster Digger (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Katou Hifumi Kudan - Shougi Kyoushitsu (Japan) (SGB Enhanced) (GB Compatible)	-	114	0	-
+GBC/Kawaii Pet Shop Monogatari (Japan) (SGB Enhanced) (GB Compatible)	-	0	84	-
+GBC/Kawaii Pet Shop Monogatari 2 (Japan) (GB Compatible)	-	0	162	-
+GBC/Kawaii Pet Shop Monogatari 2 (Japan) (Rev 1) (GB Compatible)	-	0	162	-
+GBC/Keibajou e Ikou! Wide (Japan) (GB Compatible)	-	138	0	-
+GBC/Keitai Denjuu Telefang - Power Version (Japan) (GB Compatible)	-	156	136	-
+GBC/Keitai Denjuu Telefang - Speed Version (Japan) (GB Compatible)	-	156	136	-
+GBC/Kettou Transformers Beast Wars - Beast Senshi Saikyou Ketteisen (Japan) (SGB Enhanced) (GB Compatible)	-	162	0	-
+GBC/Kidou Senkan Nadesico - Ruri Ruri Mahjong (Japan)	-	156	0	-
+GBC/Kikansha Thomas - Sodor-tou no Nakama-tachi (Japan)	-	204	0	-
+GBC/Kindaichi Shounen no Jikenbo - 10 Nenme no Shoutaijou (Japan) (SGB Enhanced) (GB Compatible)	-	150	0	-
+GBC/Kinniku Banzuke GB - Chousensha wa Kimida! (Japan) (SGB Enhanced) (GB Compatible)	-	162	0	-
+GBC/Kinniku Banzuke GB 2 - Mezase! Muscle Champion (Japan) (SGB Enhanced) (GB Compatible)	-	162	0	-
+GBC/Kinniku Banzuke GB 3 - Shinseiki Survival Retsuden! (Japan)	-	156	0	-
+GBC/Kisekae Series 2 - Oshare Nikki (Japan)	-	132	0	-
+GBC/Kisekae Series 2 - Oshare Nikki (Japan) (Rev 1)	-	132	0	-
+GBC/Kisekae Series 3 - Kisekae Hamster (Japan)	-	150	0	-
+GBC/Knockout Kings (USA, Europe)	L	0	0	-
+GBC/Koguru Guruguru - Guruguru to Nakayoshi (Japan) (SGB Enhanced, GB Compatible) (NP)	R	0	0	-
+GBC/Konchuu Fighters (Japan)	-	96	0	-
+GBC/Konchuu Hakase 2 (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)	-	156	0	-
+GBC/Konchuu Hakase 2 (Japan) (SGB Enhanced) (GB Compatible)	-	156	0	-
+GBC/Konchuu Hakase 3 (Japan)	-	138	0	-
+GBC/Koto Battle - Tengai no Moribito (Japan)	-	0	156	-
+GBC/Koushien Pocket (Japan) (SGB Enhanced) (GB Compatible)	-	144	0	-
+GBC/LNF Stars 2001 (France)	-	174	0	-
+GBC/Le Mans 24 Hours (Europe) (En,Fr,De,Es,It)	L	162	162	-
+GBC/Legend of the River King GBC (USA) (SGB Enhanced) (GB Compatible)	-	150	0	-
+GBC/Lemmings & Oh No! More Lemmings (USA)	-	138	0	-
+GBC/Lemmings VS (Japan)	-	150	0	-
+GBC/Little Magic (Japan)	-	0	156	-
+GBC/Lode Runner - Domudomu Dan no Yabou (Japan) (GB Compatible)	-	144	0	-
+GBC/Lodoss-tou Senki - Eiyuu Kishiden GB (Japan) (SGB Enhanced) (GB Compatible)	-	156	0	-
+GBC/Looney Tunes Collector - Martian Revenge! (Europe) (En,Fr,De,Es,It,Nl)	-	138	0	-
+GBC/Loppi Puzzle Magazine - Hirameku Puzzle Dai-2-gou (Japan) (Rev 1) (SGB Enhanced, GB Compatible) (NP)	-	156	0	-
+GBC/Loppi Puzzle Magazine - Hirameku Puzzle Dai-2-gou (Japan) (SGB Enhanced, GB Compatible) (NP)	-	156	0	-
+GBC/Loppi Puzzle Magazine - Hirameku Puzzle Dai-3-gou (Japan) (Rev 1) (SGB Enhanced, GB Compatible) (NP)	-	156	0	-
+GBC/Loppi Puzzle Magazine - Hirameku Puzzle Dai-3-gou (Japan) (SGB Enhanced, GB Compatible) (NP)	-	156	0	-
+GBC/Loppi Puzzle Magazine - Hirameku Puzzle Soukangou (Japan) (Rev 1) (SGB Enhanced, GB Compatible) (NP)	-	156	0	-
+GBC/Loppi Puzzle Magazine - Hirameku Puzzle Soukangou (Japan) (SGB Enhanced, GB Compatible) (NP)	-	156	0	-
+GBC/Loppi Puzzle Magazine - Kangaeru Puzzle Dai-2-gou (Japan) (Rev 1) (SGB Enhanced, GB Compatible) (NP)	-	156	0	-
+GBC/Loppi Puzzle Magazine - Kangaeru Puzzle Dai-2-gou (Japan) (SGB Enhanced, GB Compatible) (NP)	-	156	0	-
+GBC/Loppi Puzzle Magazine - Kangaeru Puzzle Dai-3-gou (Japan) (Rev 1) (SGB Enhanced, GB Compatible) (NP)	-	156	0	-
+GBC/Loppi Puzzle Magazine - Kangaeru Puzzle Dai-3-gou (Japan) (SGB Enhanced, GB Compatible) (NP)	-	156	0	-
+GBC/Loppi Puzzle Magazine - Kangaeru Puzzle Soukangou (Japan) (Rev 1) (SGB Enhanced, GB Compatible) (NP)	-	156	0	-
+GBC/Loppi Puzzle Magazine - Kangaeru Puzzle Soukangou (Japan) (SGB Enhanced, GB Compatible) (NP)	-	156	0	-
+GBC/Love Hina Party (Japan)	-	150	0	-
+GBC/Love Hina Pocket (Japan)	-	138	0	-
+GBC/Love Hina Pocket (Japan) (Rev 1)	-	138	0	-
+GBC/Luca no Puzzle de Daibouken! (Japan) (SGB Enhanced) (GB Compatible)	-	144	0	-
+GBC/Macross 7 - Ginga no Heart o Furuwasero!! (Japan)	-	156	0	-
+GBC/Magical Chase GB - Minarai Mahoutsukai Kenja no Tani e (Japan)	-	156	0	-
+GBC/Mahjong Joou (Japan) (SGB Enhanced) (GB Compatible)	-	150	0	-
+GBC/Mahjong Quest (Japan) (SGB Enhanced) (GB Compatible)	-	150	0	-
+GBC/Majokko Mari-chan no Kisekae Monogatari (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)	-	144	0	-
+GBC/Majokko Mari-chan no Kisekae Monogatari (Japan) (SGB Enhanced) (GB Compatible)	-	144	0	-
+GBC/Marie no Atelier GB (Japan) (SGB Enhanced) (GB Compatible)	-	0	190	-
+GBC/Mario Golf GB (Japan)	-	136	0	-
+GBC/Mario Tennis GB (Japan)	-	150	0	-
+GBC/Maus, Die - Verrueckte Olympiade (Germany)	-	138	0	-
+GBC/McDonald's Monogatari - Honobono Tenchou Ikusei Game (Japan)	-	156	0	-
+GBC/Medarot 2 - Kabuto Version (Japan) (SGB Enhanced) (GB Compatible)	L	108	108	-
+GBC/Medarot 2 - Kuwagata Version (Japan) (SGB Enhanced) (GB Compatible)	-	0	168	-
+GBC/Medarot 2 - Parts Collection (Japan) (SGB Enhanced) (GB Compatible)	-	156	0	-
+GBC/Medarot 3 - Kabuto Version (Japan)	-	192	0	-
+GBC/Medarot 3 - Kuwagata Version (Japan)	-	0	114	-
+GBC/Medarot 3 - Parts Collection - Z kara no Chousenjou (Japan)	-	156	0	-
+GBC/Medarot 4 - Kabuto Version (Japan)	-	162	0	-
+GBC/Medarot 4 - Kuwagata Version (Japan)	-	156	0	-
+GBC/Medarot 5 - Susutake Mura no Tenkousei - Kabuto (Japan)	-	162	0	-
+GBC/Medarot 5 - Susutake Mura no Tenkousei - Kuwagata (Japan)	-	162	0	-
+GBC/Medarot Cardrobottle - Kabuto Version (Japan) (SGB Enhanced) (GB Compatible)	-	96	168	-
+GBC/Medarot Cardrobottle - Kuwagata Version (Japan) (SGB Enhanced) (GB Compatible)	-	0	180	-
+GBC/Megami Tensei Gaiden - Last Bible (Japan) (SGB Enhanced) (GB Compatible)	-	168	0	-
+GBC/Megami Tensei Gaiden - Last Bible II (Japan) (SGB Enhanced) (GB Compatible)	-	144	0	-
+GBC/Meitantei Conan - Karakuri Jiin Satsujin Jiken (Japan) (SGB Enhanced) (GB Compatible)	-	0	144	-
+GBC/Meitantei Conan - Kigantou Hihou Densetsu (Japan) (SGB Enhanced) (GB Compatible)	-	0	138	-
+GBC/Meitantei Conan - Norowareta Kouro (Japan) (SGB Enhanced) (GB Compatible)	-	156	0	-
+GBC/MetaFight EX (Japan)	-	96	136	-
+GBC/Metamode (Japan)	-	0	138	-
+GBC/Microsoft Pinball Arcade (Europe)	-	96	0	-
+GBC/Microsoft Pinball Arcade (USA)	-	96	0	-
+GBC/Minna no Shougi - Shokyuu Hen (Japan) (GB Compatible)	-	0	156	-
+GBC/Minna no Shougi - Shokyuu Hen (Japan) (Rev 1) (GB Compatible)	-	0	156	-
+GBC/Minnie & Friends - Yume no Kuni o Sagashite (Japan)	-	0	156	-
+GBC/Mizuki Shigeru no Shin Youkaiden (Japan)	-	0	156	-
+GBC/Mobile Golf (Japan)	-	0	150	-
+GBC/Mobile Trainer (Japan)	-	0	138	-
+GBC/Momotarou Densetsu 1-2 (Japan)	-	190	0	-
+GBC/Monster Farm Battle Card GB (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Monster Race 2 (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Monster Traveler (Japan) (Rev 1)	-	0	132	-
+GBC/Moorhuhn 2 - Die Jagd geht weiter (Germany)	-	138	0	-
+GBC/Moorhuhn 3 - ...Es Gibt Huhn! (Europe) (En,Fr,De,Es,It)	-	0	102	-
+GBC/Mortal Kombat 4 (Germany) (En) (SGB Enhanced) (GB Compatible)	-	0	0	soft
+GBC/Mortal Kombat 4 (USA, Europe) (SGB Enhanced) (GB Compatible)	-	0	0	soft
+GBC/Ms. Pac-Man - Special Colour Edition (Europe) (SGB Enhanced) (GB Compatible)	-	0	126	-
+GBC/Muteki Ou Tri-Zenon (Japan)	-	0	156	-
+GBC/NBA Jam 99 (USA, Europe) (GB Compatible)	-	0	0	soft
+GBC/Nakayoshi Cooking Series 1 - Oishii Cake-ya-san (Japan)	-	0	156	-
+GBC/Nakayoshi Cooking Series 2 - Oishii Panya-san (Japan)	-	0	150	-
+GBC/Nakayoshi Cooking Series 3 - Tanoshii Obentou (Japan)	-	0	150	-
+GBC/Nakayoshi Cooking Series 4 - Tanoshii Dessert (Japan)	-	0	156	-
+GBC/Nakayoshi Cooking Series 5 - Cake o Tsukurou (Japan)	-	0	156	-
+GBC/Nakayoshi Pet Series 1 - Kawaii Hamster (Japan) (GB Compatible)	L	0	0	-
+GBC/Nakayoshi Pet Series 2 - Kawaii Usagi (Japan) (GB Compatible)	-	0	150	-
+GBC/Nakayoshi Pet Series 3 - Kawaii Koinu (Japan)	-	0	150	-
+GBC/Nakayoshi Pet Series 4 - Kawaii Koneko (Japan)	-	0	150	-
+GBC/Nakayoshi Pet Series 5 - Kawaii Hamster 2 (Japan)	-	0	150	-
+GBC/Naminori Yarou! (Japan) (NP)	-	138	0	-
+GBC/Net de Get - Minigame @ 100 (Japan)	-	0	156	-
+GBC/Network Boukenki Bugsite - Alpha Version (Japan)	L	0	0	-
+GBC/Ninja JaJaMaru - The Great World Adventure DX (USA, Europe) (Ninja JaJaMaru Retro Collection) (Switch)	-	136	0	-
+GBC/Nintama Rantarou - Ninjutsu Gakuen ni Nyuugaku Shiyou no Dan (Japan)	-	0	162	-
+GBC/Nisemon Puzzle da Mon! - Feromon Kyuushutsu Daisakusen! (Japan)	-	0	162	-
+GBC/Nobunaga no Yabou - Game Boy Ban 2 (Japan) (SGB Enhanced) (GB Compatible)	-	0	132	-
+GBC/Nushi Tsuri Adventure - Kite no Bouken (Japan) (Rumble Version)	-	0	162	-
+GBC/Ohasuta Dance Dance Revolution GB (Japan)	-	162	0	-
+GBC/Ohasuta Yama-chan & Raymond (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Oide Rascal (Japan)	-	0	144	-
+GBC/Ojarumaru - Mangan Jinja no Ennichi de Ojaru! (Japan) (GB Compatible)	-	0	156	-
+GBC/Ojarumaru - Tsukiyo ga Ike no Takaramono (Japan) (GB Compatible)	-	0	156	-
+GBC/Original Moorhuhn Jagd, Die (Germany)	-	0	138	-
+GBC/Othello Millennium (Japan) (GB Compatible)	-	0	144	-
+GBC/Other Life - Azure Dreams GB (Japan) (SGB Enhanced) (GB Compatible)	-	0	102	-
+GBC/Ottifanten - Kommando Stoertebeker (Germany)	-	0	204	-
+GBC/Ou Dorobou Jing - Angel Version (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Ou Dorobou Jing - Devil Version (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Owarai Yoiko no Geemumichi - Oyaji Sagashite 3 Choume (Japan) (SGB Enhanced) (GB Compatible)	-	96	0	-
+GBC/Pac-Man - Special Color Edition (USA) (SGB Enhanced) (GB Compatible)	-	136	60	-
+GBC/Pac-Man - Special Colour Edition (Europe) (SGB Enhanced) (GB Compatible)	-	0	138	-
+GBC/Pachinko CR Mouretsu Genshijin T (Japan) (GB Compatible)	-	0	162	-
+GBC/Pachinko Hisshou Guide - Data no Ousama (Japan) (GB Compatible)	-	0	156	-
+GBC/Pachipachi Pachisurou - New Pulsar Hen (Japan) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Paperboy (USA, Europe)	-	136	136	-
+GBC/Papyrus (Europe) (En,Fr,De,Es,It,Nl)	-	108	0	-
+GBC/Perfect Choro Q (Japan)	-	0	156	-
+GBC/Phantom Zona (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Pia Carrot e Youkoso!! 2.2 (Japan)	-	198	0	-
+GBC/Pitfall GB (Japan) (GB Compatible)	-	0	162	-
+GBC/Pocket Billiards - Funk the 9 Ball (Japan)	-	0	162	-
+GBC/Pocket Color Billiards (Japan)	-	0	162	-
+GBC/Pocket Color Block (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Pocket Color Mahjong (Japan) (GB Compatible)	-	0	162	-
+GBC/Pocket Color Trump (Japan) (GB Compatible)	-	0	162	-
+GBC/Pocket Cooking (Japan)	R	0	0	-
+GBC/Pocket Densha 2 (Japan) (SGB Enhanced) (GB Compatible)	-	0	144	-
+GBC/Pocket Family GB 2 (Japan)	-	0	162	-
+GBC/Pocket GI Stable (Japan) (SGB Enhanced) (GB Compatible)	-	0	138	-
+GBC/Pocket GT (Japan)	-	0	150	-
+GBC/Pocket Hanafuda (Japan)	-	0	156	-
+GBC/Pocket King (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Pocket Lure Boy (Japan)	-	0	156	-
+GBC/Pocket Pro Wrestling - Perfect Wrestler (Japan)	-	0	138	-
+GBC/Pocket Pro Yakyuu (Japan)	-	0	126	-
+GBC/Pocket Puyo Puyo Sun (Japan) (SGB Enhanced) (GB Compatible)	-	0	162	-
+GBC/Pocket Puyo Puyo-n (Japan)	-	0	150	-
+GBC/Pocket Puyo Puyo-n (Japan) (Rev 1)	-	0	162	-
+GBC/Pocket Puyo Puyo-n (Japan) (Rev 2)	-	0	162	-
+GBC/Pokemon Card GB (Japan) (SGB Enhanced) (GB Compatible)	L	190	190	-
+GBC/Pokemon Card GB 2 - GR Dan Sanjou! (Japan)	-	0	162	-
+GBC/Pokemon Puzzle Challenge (Europe) (En,Fr,De,Es,It)	-	0	162	-
+GBC/Pokemon Puzzle Challenge (USA, Australia)	-	0	162	-
+GBC/Pokemon de Panepon (Japan)	-	0	162	-
+GBC/Pop'n Music GB (Japan)	-	0	162	-
+GBC/Pop'n Music GB - Animation Melody (Japan)	-	0	162	-
+GBC/Pop'n Music GB - Disney Tunes (Japan)	-	0	162	-
+GBC/Power Pro Kun Pocket (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Power Pro Kun Pocket (Japan) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Power Pro Kun Pocket 2 (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Powerpuff Girls, The - Bulle Contre Lui (France)	-	0	150	-
+GBC/Pro Foot (France) (En,Fr,De,Es,It,Nl,Sv) (GB Compatible)	-	0	136	-
+GBC/Pro Mahjong Kiwame II GB (Japan) (SGB Enhanced) (GB Compatible)	L	0	0	-
+GBC/Pro Mahjong Tsuwamono GB (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Pro Mahjong Tsuwamono GB 2 (Japan)	-	0	162	-
+GBC/Pumuckls Abenteuer im Geisterschloss (Germany)	-	0	150	-
+GBC/Puyo Puyo Gaiden - Puyo Wars (Japan) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Puzz Loop (Japan) (GB Compatible)	-	132	0	-
+GBC/Puzzle Bobble 4 (Japan) (GB Compatible)	L	0	0	-
+GBC/Puzzle de Shoubuyo! - Wootama-chan (Japan) (GB Compatible)	-	0	156	-
+GBC/Qui Qui (Japan) (GB Compatible)	-	0	150	-
+GBC/RPG Tsukuru GB (Japan)	-	0	156	-
+GBC/Racin' Ratz (USA)	-	0	144	-
+GBC/Raku x Raku - Cut Shuu (Japan)	-	0	162	-
+GBC/Raku x Raku - Mishin (Japan) (GB Compatible)	-	0	132	-
+GBC/Raku x Raku - Moji (Japan)	-	0	156	-
+GBC/Ready 2 Rumble Boxing (Europe)	-	0	0	soft
+GBC/Ready 2 Rumble Boxing (USA) (Rumble Version)	-	0	0	soft
+GBC/Real Pro Yakyuu! - Central League Hen (Japan) (SGB Enhanced) (GB Compatible)	-	66	156	-
+GBC/Real Pro Yakyuu! - Pacific League Hen (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Reservoir Rat (Europe) (En,Fr,De,Es,It) (GB Compatible)	-	0	126	-
+GBC/Resident Evil (World) (Proto 1)	-	136	116	-
+GBC/Resident Evil Gaiden (Europe) (En,Fr,De,Es,It)	L	0	0	-
+GBC/Resident Evil Gaiden (USA)	L	0	0	-
+GBC/Robot Poncots - Comic Bom Bom Special Version (Japan) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Robot Poncots - Moon Version (Japan) (SGB Enhanced) (GB Compatible)	-	0	162	-
+GBC/Robot Poncots - Star Version (Japan) (SGB Enhanced) (GB Compatible)	-	0	162	-
+GBC/Robot Poncots - Sun Version (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Rokumon Tengai Mon-Colle-Knight GB (Japan)	-	0	156	-
+GBC/Roland Garros French Open (Europe) (En,Fr,De,Es,It,Nl)	R	180	180	-
+GBC/SD Hiryuu no Ken EX (Japan) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Sakata Gorou Kudan no Renju Kyoushitsu (Japan) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Sakura Taisen GB - Geki Hana Gumi Nyuutai! (Japan)	-	0	144	-
+GBC/Sakura Taisen GB 2 - Thunderbolt Sakusen (Japan)	-	0	138	-
+GBC/Samurai Kid (Japan)	-	0	150	-
+GBC/Sangokushi - Game Boy Ban 2 (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Sanrio Timenet - Kako Hen (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Sanrio Timenet - Kako Hen (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Sanrio Timenet - Mirai Hen (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Sanrio Timenet - Mirai Hen (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Sei Hai Densetsu (Japan) (SGB Enhanced) (GB Compatible)	-	0	126	-
+GBC/Seme COM Dungeon - Drururuaga (Japan) (GB Compatible)	-	0	150	-
+GBC/Senkai Ibunroku Juntei Taisen - TV Animation Senkaiden Houshin Engi Yori (Japan) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Sesame Street - The Adventures of Elmo in Grouchland (Europe) (GB Compatible)	-	190	0	-
+GBC/Sesame Street - The Adventures of Elmo in Grouchland (USA) (GB Compatible)	-	190	0	-
+GBC/Sewing Machine Operation Software (Europe) (En,Fr,De,It) (GB Compatible)	-	0	144	-
+GBC/Sewing Machine Operation Software (USA) (En,Fr,Es) (GB Compatible)	-	0	144	-
+GBC/Shadowgate Return (Japan) (GB Compatible)	-	0	132	-
+GBC/Shaman King Card Game - Chou Senjiryakketsu - Funbari Hen (Japan)	-	0	156	-
+GBC/Shaman King Card Game - Chou Senjiryakketsu - Meramera Hen (Japan)	-	0	156	-
+GBC/Shelly Club (Europe) (En,Fr,De,Es,It)	-	0	174	-
+GBC/Shin Megami Tensei Devil Children - Aka no Sho (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)	-	0	144	-
+GBC/Shin Megami Tensei Devil Children - Aka no Sho (Japan) (SGB Enhanced) (GB Compatible)	-	0	144	-
+GBC/Shin Megami Tensei Devil Children - Kuro no Sho (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)	-	0	114	-
+GBC/Shin Megami Tensei Devil Children - Kuro no Sho (Japan) (SGB Enhanced) (GB Compatible)	-	0	114	-
+GBC/Shin Megami Tensei Devil Children - Shiro no Sho (Japan)	-	0	138	-
+GBC/Shin Megami Tensei Trading Card - Card Summoner (Japan)	-	0	162	-
+GBC/Shinseiki Evangelion - Mahjong Hokan Keikaku (Japan)	-	0	156	-
+GBC/Shougi 2 (Japan) (GB Compatible)	-	0	156	-
+GBC/Shougi 3 (Japan) (GB Compatible)	-	0	162	-
+GBC/Shutokou Racing, The (Japan) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Snobow Champion (Japan)	-	162	0	-
+GBC/Snoopy Tennis (Europe) (En,Fr,De,Es,It,Nl)	-	162	0	-
+GBC/Snoopy Tennis (Japan)	-	162	0	-
+GBC/Snoopy Tennis (USA) (En,Fr,Es)	-	162	0	-
+GBC/SnowCross (Europe) (En,Fr,De,Es,It,Pt)	-	0	84	-
+GBC/Soreike! Anpanman - 5-tsu no Tou no Ousama (Japan)	-	0	138	-
+GBC/Soreike! Anpanman - Fushigi na Nikoniko Album (Japan) (SGB Enhanced) (GB Compatible)	-	0	138	-
+GBC/Soukoban Densetsu - Hikari to Yami no Kuni (Japan) (SGB Enhanced) (GB Compatible)	-	0	138	-
+GBC/Soul Getter - Houkago Bouken RPG (Japan) (GB Compatible)	-	0	126	-
+GBC/Space Invaders X (Japan) (En) (GB Compatible)	L	0	0	-
+GBC/Space Marauder (USA)	-	162	0	-
+GBC/Space-Net - Cosmo Blue (Japan)	-	0	156	-
+GBC/Space-Net - Cosmo Red (Japan)	-	0	156	-
+GBC/Speedy Gonzales - Aztec Adventure (USA, Europe) (GB Compatible)	-	168	0	-
+GBC/Spider-Man 2 - The Sinister Six (USA, Europe)	-	114	0	-
+GBC/SpongeBob SquarePants - Legend of the Lost Spatula (USA, Europe)	R	198	198	-
+GBC/Star Ocean - Blue Sphere (Japan) (SGB Enhanced) (GB Compatible)	-	0	126	-
+GBC/Star Wars - Yoda Stories (USA, Europe) (GB Compatible)	-	0	138	-
+GBC/Stranded Kids (Europe) (En,Fr,De) (SGB Enhanced) (GB Compatible)	-	0	120	-
+GBC/Super Black Bass - Real Fight (Japan) (Rumble Version)	-	0	150	-
+GBC/Super Black Bass Pocket 3 (Japan) (SGB Enhanced) (GB Compatible)	-	190	0	-
+GBC/Super Bombliss DX (Japan) (En) (SGB Enhanced) (GB Compatible)	-	0	162	-
+GBC/Super Breakout! (Europe) (En,Fr,De,Es,It,Nl) (GB Compatible)	R	0	0	-
+GBC/Super Chinese Fighter EX (Japan)	-	0	162	-
+GBC/Super Doll Licca-chan - Kisekae Daisakusen (Japan)	-	0	156	-
+GBC/Super Gals! Kotobuki Ran (Japan)	-	0	150	-
+GBC/Super Gals! Kotobuki Ran 2 - Miracle Getting (Japan)	-	0	150	-
+GBC/Super Me-Mail GB - Me-Mail Bear no Happy Mail Town (Japan)	-	0	156	-
+GBC/Super Real Fishing (Japan) (Rumble Version)	-	156	0	-
+GBC/Super Robot Pinball (Japan)	-	0	156	-
+GBC/Super Robot Taisen - Link Battler (Japan) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Supreme Snowboarding (Europe) (En,Fr,De)	-	0	210	-
+GBC/Survival Kids 2 - Dasshutsu!! Futago-Jima! (Japan) (Rev 1) (Possible Proto) (SGB Enhanced, GB Compatible) (NP)	-	0	156	-
+GBC/Sweet Ange (Japan) (SGB Enhanced) (GB Compatible)	-	0	138	-
+GBC/Swing (Germany)	-	0	126	-
+GBC/Sylvanian Families - Otogi no Kuni no Pendant (Japan) (SGB Enhanced) (GB Compatible)	-	0	102	-
+GBC/Sylvanian Families 2 - Irozuku Mori no Fantasy (Japan)	-	0	150	-
+GBC/Sylvanian Families 3 - Hoshi Furu Yoru no Sunadokei (Japan)	-	0	156	-
+GBC/Sylvanian Melodies - Mori no Nakama to Odori Masho! (Japan) (SGB Enhanced) (GB Compatible)	-	0	132	-
+GBC/Sylvester & Tweety - Breakfast on the Run (Europe) (En,Fr,De,Es,It,Nl) (GB Compatible)	-	0	136	-
+GBC/TG Rally 2 (United Kingdom)	-	0	150	-
+GBC/TNN Outdoors Fishing Champ (USA) (SGB Enhanced) (GB Compatible)	-	190	0	-
+GBC/Tabaluga (Germany) (GB Compatible)	-	0	126	-
+GBC/Taisen Tsume Shougi (Japan) (NP) (GB Compatible)	-	190	0	-
+GBC/Taito Memorial - Bubble Bobble (Japan) (SGB Enhanced) (GB Compatible)	-	0	168	-
+GBC/Tales of Phantasia - Narikiri Dungeon (Japan) (SGB Enhanced) (GB Compatible)	-	0	144	-
+GBC/Tanimura Hitoshi Ryuu Pachinko Kouryaku Daisakusen - Don Quijote ga Iku (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Tech Deck Skateboarding (USA, Europe)	R	0	0	-
+GBC/Tetris Adventure - Susume Mickey to Nakama-tachi (Japan)	-	0	162	-
+GBC/Tetris Adventure - Susume Mickey to Nakama-tachi (Japan) (Rev 1)	-	0	162	-
+GBC/Tetris DX (World) (SGB Enhanced) (GB Compatible)	R	0	0	-
+GBC/Three Lions (United Kingdom) (En,Fr,De,Es,It,Nl,Sv) (GB Compatible)	-	0	136	-
+GBC/Tiger Woods PGA Tour 2000 (USA, Europe) (GB Compatible)	R	0	0	-
+GBC/Tintin au Tibet (Europe) (En,Fr,De,Es,It,Nl,Sv)	-	156	0	-
+GBC/Tiny Toon Adventures - Buster Saves the Day (Europe) (En,Fr,De,Es,It)	-	136	0	-
+GBC/Tiny Toon Adventures - Buster Saves the Day (USA)	-	136	0	-
+GBC/Titi - Le Tour du Monde en 80 Chats (France)	-	0	162	-
+GBC/Toki Tori (USA, Europe) (En,Ja,Fr,De,Es)	-	136	136	-
+GBC/Tokimeki Memorial Pocket - Culture Hen - Komorebi no Melody (Japan) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Tokimeki Memorial Pocket - Sport Hen - Koutei no Photograph (Japan) (SGB Enhanced) (GB Compatible)	-	0	150	-
+GBC/Tokoro-san no Setagaya C.C. (Japan) (GB Compatible)	-	0	156	-
+GBC/Tom Clancy's Rainbow Six (USA, Europe) (En,Fr,De)	-	162	0	-
+GBC/Tom and Jerry (USA, Europe)	-	136	0	-
+GBC/Tom and Jerry - Mouse Hunt (USA) (En,Fr,Es)	R	138	138	-
+GBC/Tom and Jerry - Mousehunt (Europe) (En,Fr,De,Es,It)	R	138	138	-
+GBC/Tom and Jerry - Mousehunt (Europe) (En,Fr,De,Es,It) (Rev 1)	R	138	138	-
+GBC/Tom and Jerry in - Mouse Attacks! (Europe) (En,Fr,De,Es,It,Nl,Da)	R	0	0	-
+GBC/Tom and Jerry in - Mouse Attacks! (USA)	R	0	0	-
+GBC/Tom and Jerry in - Mouse Attacks! (USA) (Rev 1)	R	0	0	-
+GBC/Tonka Construction Site (USA)	R	0	0	-
+GBC/Tonka Raceway (Europe)	-	0	136	-
+GBC/Tonka Raceway (USA)	-	0	136	-
+GBC/Tonka Raceway (USA) (Rumble Version)	-	0	136	-
+GBC/Tony Hawk's Pro Skater (USA, Europe)	R	0	0	-
+GBC/Tony Hawk's Pro Skater 2 (USA, Europe)	-	156	0	-
+GBC/Tony Hawk's Pro Skater 3 (USA, Europe)	-	150	0	-
+GBC/Toobin' (USA)	-	186	0	-
+GBC/Toonsylvania (Europe) (En,Fr,De,Es,It,Nl)	-	0	126	-
+GBC/Toonsylvania (USA)	-	0	126	-
+GBC/Top Gear Pocket (Japan) (En) (Rumble Version)	-	132	0	-
+GBC/Top Gear Pocket (USA) (Rumble Version)	-	132	0	-
+GBC/Top Gear Pocket 2 (Japan) (Rumble Version)	-	0	150	-
+GBC/Top Gear Pocket 2 (USA)	-	0	150	-
+GBC/Top Gear Rally (Europe) (Rumble Version)	-	132	0	-
+GBC/Top Gear Rally 2 (Europe)	-	0	150	-
+GBC/Top Gun - Fire Storm (USA, Europe) (En,Fr,De,Es,It,Nl)	L	0	0	-
+GBC/Totsugeki! Papparatai (Japan) (SGB Enhanced) (GB Compatible)	-	0	108	-
+GBC/Tottoko Hamutarou - Tomodachi Daisakusen Dechu (Japan)	-	0	156	-
+GBC/Tottoko Hamutarou - Tomodachi Daisakusen Dechu (Japan) (Rev 1)	-	0	156	-
+GBC/Tottoko Hamutarou 2 - Hamu-chan Zu Daishuugou Dechu (Japan)	-	0	162	-
+GBC/Towers - Lord Baniff's Deceit (USA, Europe)	R	0	0	-
+GBC/Toy Story 2 (USA, Europe) (SGB Enhanced) (GB Compatible)	-	162	0	-
+GBC/Trade & Battle Card Hero (Japan) (Rev 1) (3DS Virtual Console) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Trade & Battle Card Hero (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Trick Boarder (Europe)	-	114	0	-
+GBC/Trick Boarder (USA)	-	114	0	-
+GBC/Trickboarder GP (Japan)	-	114	0	-
+GBC/Trip World DX (World) (Limited Run Games)	-	0	136	-
+GBC/Trouballs (USA)	-	190	0	-
+GBC/Tsuri Sensei 2 (Japan) (SGB Enhanced) (GB Compatible)	-	0	144	-
+GBC/Tsuriiko!! (Japan)	-	0	144	-
+GBC/Turok 3 - Shadow of Oblivion (USA, Europe) (En,Fr,De,Es)	-	120	0	-
+GBC/Tweenies - Doodles' Bones (Europe) (En,De,Es,It)	R	0	0	-
+GBC/Tweenies - Doodles' Bones (Europe) (En,Nl,Sv,No,Da)	R	0	0	-
+GBC/Tweety Sekaiisshuu - 80 Hiki no Neko o Sagase! (Japan)	-	0	162	-
+GBC/Tweety's High-Flying Adventure (Europe) (En,Es,It)	-	0	162	-
+GBC/Tweety's High-Flying Adventure (Europe) (En,Fr,De)	-	0	162	-
+GBC/Tweety's High-Flying Adventure (USA)	-	0	162	-
+GBC/UEFA 2000 (Europe) (En,Fr,De,Es,It,Nl)	-	0	162	-
+GBC/Uchuujin Tanaka Tarou de - RPG Tsukuru GB 2 (Japan)	-	0	156	-
+GBC/Ultimate Fighting Championship (Europe)	-	120	0	-
+GBC/Ultimate Fighting Championship (USA)	-	120	0	-
+GBC/Ultimate Paintball (USA, Europe)	-	190	0	-
+GBC/Ultimate Surfing (Europe)	-	138	0	-
+GBC/Ultimate Surfing (USA)	-	138	0	-
+GBC/Uno (Europe) (En,Fr,De,Es,It,Nl) (GB Compatible)	-	210	0	-
+GBC/Uno (USA) (GB Compatible)	-	210	0	-
+GBC/V-Rally - Championship Edition (Europe) (En,Fr,De,Es)	R	0	0	-
+GBC/V-Rally - Championship Edition (Japan)	R	0	0	-
+GBC/V-Rally - Edition 99 (USA) (En,Fr,Es)	R	0	0	-
+GBC/VIP (Europe) (En,Fr,De,Es,It)	R	0	0	-
+GBC/VIP (USA) (En,Fr,Es)	R	0	0	-
+GBC/Vegas Games (Europe) (En,Fr,De)	L	0	0	-
+GBC/Vegas Games (USA)	L	0	0	-
+GBC/Vigilante 8 (USA) (Rumble Version)	-	0	180	-
+GBC/WCW Mayhem (USA, Europe)	-	0	90	-
+GBC/WDL - World Destruction League - Thunder Tanks (USA) (En,Fr,De)	-	0	190	-
+GBC/WWF Attitude (USA, Europe)	-	0	190	soft
+GBC/WWF Betrayal (USA, Europe)	-	0	136	-
+GBC/WWF WrestleMania 2000 (USA, Europe) (GB Compatible)	-	90	0	-
+GBC/Wacky Races (Europe) (En,Fr,De,Es,It,Nl)	-	102	0	-
+GBC/Wacky Races (USA) (En,Fr,Es)	-	102	0	-
+GBC/Walt Disney World Quest - Magical Racing Tour (Europe) (Fr,De,Es)	R	0	0	-
+GBC/Walt Disney World Quest - Magical Racing Tour (USA, Europe)	R	0	0	-
+GBC/Warau Inu no Bouken - Silly Go Lucky! (Japan)	-	0	174	-
+GBC/Wario Land 2 (Japan) (SGB Enhanced) (GB Compatible)	-	0	114	-
+GBC/Wario Land 3 (World) (En,Ja)	R	0	0	-
+GBC/Wario Land II (USA, Europe) (SGB Enhanced) (GB Compatible)	-	126	0	-
+GBC/Warlocked (USA)	-	144	0	-
+GBC/Warriors of Might and Magic (USA) (En,Fr,De)	-	0	190	-
+GBC/Watashi no Kitchen (Japan)	-	0	156	-
+GBC/Watashi no Kitchen (Japan) (Rev 1)	-	0	156	-
+GBC/Watashi no Restaurant (Japan)	-	0	156	-
+GBC/Wendy - Der Traum von Arizona (Germany)	-	0	150	-
+GBC/Wendy - Every Witch Way (USA, Europe)	-	0	136	-
+GBC/Wetrix (Europe) (En,Fr,De)	-	0	138	-
+GBC/Wetrix GB (Japan) (SGB Enhanced) (GB Compatible)	R	0	0	-
+GBC/Who Wants to Be a Millionaire - 2nd Edition (USA)	-	136	0	-
+GBC/Wild Thornberrys, The - Rambler (USA)	-	150	0	-
+GBC/Wings of Fury (Europe) (En,Fr,De) (GB Compatible)	R	0	0	-
+GBC/Wings of Fury (USA) (GB Compatible)	R	0	0	-
+GBC/Winnie the Pooh - Adventures in the 100 Acre Wood (Europe) (En,Fr,De,Es,It,Nl,Da)	-	162	0	-
+GBC/Winnie the Pooh - Adventures in the 100 Acre Wood (USA)	-	162	0	-
+GBC/Wizardry Empire (Japan)	-	0	132	-
+GBC/Wizardry Empire (Japan) (Rev 1)	-	0	132	-
+GBC/Wizardry Empire - Fukkatsu no Tsue (Japan)	-	0	190	-
+GBC/Wizardry I - Proving Grounds of the Mad Overlord (Japan)	-	0	132	-
+GBC/Wizardry II - Llylgamyn no Isan (Japan)	-	0	126	-
+GBC/Wizardry III - Diamond no Kishi (Japan)	-	0	114	-
+GBC/Woody Woodpecker (Europe) (En,Fr,De,Es,It)	-	108	0	-
+GBC/Woody Woodpecker (USA)	-	108	0	-
+GBC/Woody Woodpecker Racing (Europe)	R	0	0	-
+GBC/Woody Woodpecker Racing (USA)	R	0	0	-
+GBC/Woody Woodpecker no Go! Go! Racing (Japan)	R	0	0	-
+GBC/World Soccer GB 2000 (Japan)	L	0	0	-
+GBC/Worms Armageddon (Europe) (En,Fr,De,Es,It,Nl)	R	0	0	-
+GBC/Worms Armageddon (USA) (En,Fr,Es)	R	0	0	-
+GBC/X-Men - Mutant Academy (Japan)	-	190	0	-
+GBC/X-Men - Mutant Academy (USA, Europe)	-	190	0	-
+GBC/X-Men - Mutant Academy (USA, Europe) (Rev 1)	-	190	0	-
+GBC/X-Men - Mutant Wars (USA, Europe)	-	186	0	-
+GBC/X-Men - Wolverine's Rage (Europe)	-	136	0	-
+GBC/X-Men - Wolverine's Rage (USA)	-	136	0	-
+GBC/Xena - Warrior Princess (USA, Europe) (En,Fr,De,Es,It,Nl)	-	0	138	-
+GBC/Xtreme Sports (USA)	-	0	138	-
+GBC/Xtreme Sports (World) (Switch)	-	0	138	-
+GBC/Xtreme Wheels (Europe)	-	132	96	-
+GBC/Xtreme Wheels (USA)	-	132	96	-
+GBC/Yakouchuu GB (Japan)	L	0	0	-
+GBC/Yars' Revenge (USA, Europe) (GB Compatible)	-	198	0	-
+GBC/Yogi Bear - Great Balloon Blast (USA)	R	0	0	-
+GBC/Yu-Gi-Oh! - Monster Capsule GB (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Yu-Gi-Oh! Duel Monsters 4 - Battle of Great Duelist - Jounouchi Deck (Japan)	-	0	156	-
+GBC/Yu-Gi-Oh! Duel Monsters 4 - Battle of Great Duelist - Kaiba Deck (Japan)	-	0	156	-
+GBC/Yu-Gi-Oh! Duel Monsters 4 - Battle of Great Duelist - Yuugi Deck (Japan)	-	0	156	-
+GBC/Yu-Gi-Oh! Duel Monsters II - Dark Duel Stories (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Zebco Fishing! (USA) (Rumble Version)	-	168	0	-
+GBC/Zen-Nihon Shounen Soccer Taikai - Mezase Nihon Ichi! (Japan)	-	0	156	-
+GBC/Zoboomafoo - Playtime in Zobooland (USA)	R	0	0	-
+GBC/Zoids - Jashin Fukkatsu! Genobreaker Hen (Japan) (Rev 1) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Zoids - Jashin Fukkatsu! Genobreaker Hen (Japan) (SGB Enhanced) (GB Compatible)	-	0	156	-
+GBC/Zoids - Shirogane no Juukishin Liger Zero (Japan)	-	0	120	-
+GBC/Zok Zok Heroes (Japan)	-	0	156	-
